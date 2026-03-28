@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarketLink — P2P Social Commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090F;--surf:#10121C;--card:#161928;--card2:#1C2035;
+  --bdr:#252A40;--acc:#5B8AF0;--gold:#F5C542;--grn:#2ED47A;
+  --pink:#FF4B7B;--pur:#9B6EF3;--cyan:#00D4C8;--org:#FF8C42;
+  --txt:#EEF2FF;--sub:#8A93B2;--mut:#3E4668;
+  --fh:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:var(--fb);overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:3px;}
+
+/* ─ DESKTOP SHELL ─ */
+.desktop{min-height:100vh;display:flex;flex-direction:column;}
+.top-header{padding:16px 28px;border-bottom:1px solid var(--bdr);background:var(--surf);display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--pur));display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:900;font-size:17px;color:#fff;flex-shrink:0;}
+.app-title{font-family:var(--fh);font-size:19px;font-weight:800;letter-spacing:.5px;}
+.app-sub{font-size:11px;color:var(--sub);margin-top:1px;}
+.view-btns{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;}
+.vbtn{padding:6px 14px;border-radius:9px;border:1px solid var(--bdr);background:var(--card);color:var(--sub);font-size:11px;font-weight:700;cursor:pointer;font-family:var(--fb);transition:all .2s;}
+.vbtn.active{background:var(--acc);border-color:var(--acc);color:#fff;}
+.legend{padding:10px 28px;border-bottom:1px solid var(--bdr);display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub);}
+.leg-dot{width:7px;height:7px;border-radius:50%;}
+.phones-stage{padding:32px 28px;display:flex;gap:28px;justify-content:center;flex-wrap:wrap;}
+
+/* ─ PHONE FRAME ─ */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.phone-label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;}
+.phone-role-dot{width:7px;height:7px;border-radius:50%;}
+.platform-badge{padding:1px 8px;border-radius:8px;font-size:10px;font-weight:700;}
+.phone-frame{width:295px;height:615px;border-radius:44px;position:relative;flex-shrink:0;}
+.phone-frame.ios{background:linear-gradient(145deg,#2a2a2a,#1a1a1a);box-shadow:0 0 0 2px #3a3a3a,0 0 0 4px #111,0 40px 70px rgba(0,0,0,.6);}
+.phone-frame.android{background:linear-gradient(145deg,#1c2433,#0d1420);box-shadow:0 0 0 1px #2a3a50,0 0 0 3px #0a1018,0 40px 70px rgba(0,0,0,.6);border-radius:32px;}
+.ios-notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:106px;height:26px;background:#000;border-radius:15px;z-index:30;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;gap:5px;}
+.ios-notch .cam-dot{width:8px;height:8px;border-radius:50%;background:#1a1a1a;border:1px solid #333;}
+.ios-notch .cam-big{width:11px;height:11px;border-radius:50%;background:#1a1a1a;border:1px solid #333;}
+.and-cam{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#1a2433;border:1px solid #2a3a50;z-index:30;}
+.ios .btn-vol1{position:absolute;left:-3px;top:85px;width:3px;height:25px;background:#2a2a2a;border-radius:3px 0 0 3px;}
+.ios .btn-vol2{position:absolute;left:-3px;top:122px;width:3px;height:42px;background:#2a2a2a;border-radius:3px 0 0 3px;}
+.ios .btn-vol3{position:absolute;left:-3px;top:178px;width:3px;height:42px;background:#2a2a2a;border-radius:3px 0 0 3px;}
+.ios .btn-pwr{position:absolute;right:-3px;top:132px;width:3px;height:64px;background:#2a2a2a;border-radius:0 3px 3px 0;}
+.android .btn-pwr{position:absolute;right:-2px;top:115px;width:2px;height:44px;background:#2a3a50;border-radius:0 2px 2px 0;}
+.android .btn-vol{position:absolute;right:-2px;top:172px;width:2px;height:28px;background:#2a3a50;border-radius:0 2px 2px 0;}
+.phone-screen{position:absolute;top:10px;left:10px;right:10px;bottom:10px;border-radius:36px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;}
+.android .phone-screen{top:7px;left:5px;right:5px;bottom:7px;border-radius:26px;}
+.status-bar{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;flex-shrink:0;font-size:11px;font-weight:700;}
+.status-bar.android{height:24px;}
+.status-icons{display:flex;gap:4px;align-items:center;font-size:10px;}
+.home-indicator{height:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.home-bar{width:88px;height:4px;border-radius:2px;background:var(--mut);}
+.app-screen{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+.page{display:none;flex-direction:column;height:100%;}
+.page.active{display:flex;}
+.page-scroll{flex:1;overflow-y:auto;scrollbar-width:none;}
+.page-scroll::-webkit-scrollbar{display:none;}
+.bottom-nav{display:flex;background:var(--surf);border-top:1px solid var(--bdr);flex-shrink:0;}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 3px;background:none;border:none;cursor:pointer;position:relative;}
+.nav-icon-wrap{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s;}
+.nav-icon-wrap.active{background:var(--acc);}
+.nav-lbl{font-size:8px;font-weight:700;font-family:var(--fb);color:var(--mut);transition:color .2s;}
+.nav-item.active .nav-lbl{color:var(--acc);}
+.nav-badge{position:absolute;top:4px;right:calc(50% - 19px);width:12px;height:12px;border-radius:6px;background:var(--pink);color:#fff;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+/* ─ SHARED UI ─ */
+.top-bar{padding:9px 13px;display:flex;align-items:center;gap:8px;background:var(--surf);border-bottom:1px solid var(--bdr);flex-shrink:0;}
+.top-bar-title{font-family:var(--fh);font-size:14px;font-weight:800;letter-spacing:.4px;flex:1;}
+.back-btn{background:none;border:none;color:var(--sub);font-size:22px;cursor:pointer;line-height:1;padding:0 3px;}
+.icon-btn{background:var(--card);border:1px solid var(--bdr);border-radius:9px;width:28px;height:28px;cursor:pointer;color:var(--sub);font-size:13px;display:flex;align-items:center;justify-content:center;position:relative;border:none;}
+.chip{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:20px;font-size:9px;font-weight:700;}
+.chip-acc{color:var(--acc);background:rgba(91,138,240,.15);}
+.chip-gold{color:var(--gold);background:rgba(245,197,66,.15);}
+.chip-grn{color:var(--grn);background:rgba(46,212,122,.15);}
+.chip-pink{color:var(--pink);background:rgba(255,75,123,.15);}
+.chip-pur{color:var(--pur);background:rgba(155,110,243,.15);}
+.chip-mut{color:var(--sub);background:rgba(62,70,104,.4);}
+.chip-org{color:var(--org);background:rgba(255,140,66,.15);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:none;cursor:pointer;font-family:var(--fb);font-weight:700;border-radius:9px;transition:all .15s;white-space:nowrap;}
+.btn-primary{background:var(--acc);color:#fff;}
+.btn-gold{background:var(--gold);color:#000;}
+.btn-grn{background:var(--grn);color:#000;}
+.btn-org{background:var(--org);color:#fff;}
+.btn-outline{background:transparent;color:var(--sub);border:1px solid var(--bdr)!important;}
+.btn-dark{background:var(--card2);color:var(--txt);border:1px solid var(--bdr)!important;}
+.btn-ghost{background:transparent;color:var(--mut);}
+.btn-pur{background:var(--pur);color:#fff;}
+.btn-xs{padding:3px 9px;font-size:10px;}
+.btn-sm{padding:5px 12px;font-size:11px;}
+.btn-md{padding:8px 16px;font-size:12px;}
+.btn-full{width:100%!important;}
+.ava{border-radius:50%;object-fit:cover;display:block;flex-shrink:0;}
+.ava-wrap{position:relative;flex-shrink:0;}
+.online-dot{position:absolute;bottom:1px;right:1px;width:9px;height:9px;border-radius:50%;background:var(--grn);border:2px solid var(--card);}
+.offline-dot{position:absolute;bottom:1px;right:1px;width:9px;height:9px;border-radius:50%;background:var(--mut);border:2px solid var(--card);}
+.stars{color:var(--gold);font-size:10px;}
+.tabs-row{display:flex;border-bottom:1px solid var(--bdr);flex-shrink:0;}
+.tab-btn{flex:1;padding:9px 0;background:none;border:none;color:var(--sub);font-family:var(--fb);font-weight:700;font-size:9px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;}
+.tab-btn.active{color:var(--acc);border-bottom-color:var(--acc);}
+
+/* ─ ROLE SWITCH BANNER ─ */
+.role-switch-banner{margin:10px 13px;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.rsb-vendor{background:linear-gradient(135deg,rgba(155,110,243,.15),rgba(91,138,240,.1));border:1px solid rgba(155,110,243,.3);}
+.rsb-customer{background:linear-gradient(135deg,rgba(91,138,240,.15),rgba(0,212,200,.1));border:1px solid rgba(91,138,240,.3);}
+.rsb-icon{font-size:24px;}
+.rsb-title{font-family:var(--fh);font-size:13px;font-weight:800;}
+.rsb-sub{font-size:10px;color:var(--sub);margin-top:2px;}
+
+/* ─ STORIES ─ */
+.stories-row{display:flex;gap:10px;overflow-x:auto;padding:10px 13px 6px;scrollbar-width:none;}
+.stories-row::-webkit-scrollbar{display:none;}
+.story-bubble{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex-shrink:0;}
+.story-ring{padding:2px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--pur),var(--pink));}
+.story-img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);display:block;}
+.story-name{font-size:8px;color:var(--sub);max-width:44px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* ─ FEED POST ─ */
+.post-card{background:var(--card);border-bottom:1px solid var(--bdr);margin-bottom:5px;}
+.post-header{padding:9px 13px 6px;display:flex;align-items:center;gap:7px;}
+.post-vendor-name{font-size:11px;font-weight:700;display:flex;align-items:center;gap:4px;}
+.post-vendor-loc{font-size:9px;color:var(--sub);}
+.post-img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;cursor:pointer;}
+.post-img-wrap{position:relative;}
+.post-trending-badge{position:absolute;top:8px;left:8px;}
+.post-soldout-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;}
+.post-actions{padding:7px 13px 4px;display:flex;gap:4px;align-items:center;}
+.action-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;font-size:11px;font-family:var(--fb);padding:4px 5px;border-radius:7px;}
+.action-btn-icon{font-size:16px;}
+.post-caption{padding:0 13px 9px;font-size:11px;}
+.post-caption strong{font-weight:700;}
+
+/* ─ STORE FOLLOW PAGE ─ */
+.store-follow-header{padding:12px 13px;background:linear-gradient(135deg,rgba(91,138,240,.12),rgba(155,110,243,.08));border-bottom:1px solid var(--bdr);}
+.store-follow-search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:7px 11px;margin-top:8px;}
+.store-follow-search input{flex:1;background:none;border:none;outline:none;color:var(--txt);font-family:var(--fb);font-size:11px;}
+.store-follow-search input::placeholder{color:var(--mut);}
+.sfc-tabs{display:flex;gap:5px;overflow-x:auto;padding:8px 13px;border-bottom:1px solid var(--bdr);flex-shrink:0;scrollbar-width:none;}
+.sfc-tabs::-webkit-scrollbar{display:none;}
+.sfc-pill{padding:4px 12px;border-radius:20px;border:1px solid var(--bdr);background:var(--card);color:var(--sub);font-size:10px;font-weight:700;cursor:pointer;font-family:var(--fb);white-space:nowrap;transition:all .2s;}
+.sfc-pill.active{border-color:var(--acc);background:var(--acc);color:#fff;}
+.store-card-full{background:var(--card);border:1px solid var(--bdr);border-radius:14px;margin:0 13px 10px;overflow:hidden;}
+.scf-cover{height:60px;position:relative;}
+.scf-cover-overlay{position:absolute;inset:0;}
+.scf-body{padding:0 12px 12px;}
+.scf-avatar-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-24px;}
+.scf-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid var(--card);}
+.scf-name{font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px;margin-top:7px;}
+.scf-handle{font-size:10px;color:var(--sub);margin-top:1px;}
+.scf-bio{font-size:10px;color:var(--sub);margin-top:4px;line-height:1.4;}
+.scf-stats{display:flex;gap:12px;margin-top:8px;}
+.scf-stat-val{font-family:var(--fh);font-size:14px;}
+.scf-stat-lbl{font-size:8px;color:var(--sub);}
+.scf-actions{display:flex;gap:6px;margin-top:8px;}
+.store-mini-card{display:flex;align-items:center;gap:10px;padding:10px 13px;border-bottom:1px solid var(--bdr);cursor:pointer;transition:background .15s;}
+.store-mini-card:hover{background:rgba(91,138,240,.06);}
+.smc-info{flex:1;}
+.smc-name{font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;}
+.smc-sub{font-size:10px;color:var(--sub);margin-top:1px;}
+.smc-tags{display:flex;gap:4px;margin-top:3px;}
+
+/* ─ TRENDING ─ */
+.trend-card{display:flex;background:var(--card);border-radius:13px;margin-bottom:9px;overflow:hidden;border:1px solid var(--bdr);cursor:pointer;}
+.trend-rank{font-family:var(--fh);font-size:28px;color:var(--mut);width:48px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.trend-img{width:76px;height:76px;object-fit:cover;flex-shrink:0;}
+.trend-body{padding:9px;flex:1;}
+.trend-title{font-size:11px;font-weight:700;}
+.trend-vendor-row{display:flex;align-items:center;gap:5px;margin-top:3px;}
+.trend-vendor-ava{width:15px;height:15px;border-radius:50%;object-fit:cover;}
+.trend-vendor-name{font-size:9px;color:var(--sub);}
+.trend-stats{display:flex;gap:8px;margin-top:3px;}
+.trend-stat{font-size:9px;color:var(--sub);}
+.trend-price{font-family:var(--fh);font-size:13px;color:var(--gold);margin-top:2px;}
+.trend-bar{width:4px;flex-shrink:0;}
+
+/* ─ MAP ─ */
+.map-container{flex:1;position:relative;overflow:hidden;background:#07090F;}
+.map-grid{position:absolute;inset:0;opacity:.07;}
+.map-pulse{position:absolute;transform:translate(-50%,-50%);}
+.pulse-ring{position:absolute;border-radius:50%;border:1px solid var(--acc);opacity:.2;top:50%;left:50%;transform:translate(-50%,-50%);}
+.you-dot{width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px var(--acc);position:relative;z-index:2;}
+.you-label{position:absolute;top:13px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--acc);font-weight:700;white-space:nowrap;}
+.map-pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;z-index:5;transition:all .2s;}
+.map-pin.active-pin{z-index:10;}
+.pin-bubble{background:var(--card);border-radius:9px;padding:5px 8px;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.6);transition:transform .2s;}
+.pin-bubble.pin-open{border:2px solid var(--acc);}
+.pin-bubble.pin-closed{border:2px solid var(--mut);}
+.map-pin.active-pin .pin-bubble,.pin-bubble:hover{transform:scale(1.05);}
+.pin-ava{width:22px;height:22px;border-radius:50%;object-fit:cover;}
+.pin-name{font-size:10px;font-weight:700;}
+.pin-status{font-size:8px;}
+.pin-tail{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;margin:0 auto;}
+.pin-tail-open{border-top:6px solid var(--acc);}
+.pin-tail-closed{border-top:6px solid var(--mut);}
+.map-popup{position:absolute;bottom:10px;left:10px;right:10px;background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:12px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.7);}
+.map-list{border-top:1px solid var(--bdr);max-height:165px;overflow-y:auto;}
+.map-list-item{display:flex;align-items:center;gap:10px;padding:9px 13px;border-bottom:1px solid var(--bdr);cursor:pointer;transition:background .15s;}
+.map-list-item:hover,.map-list-item.active{background:rgba(91,138,240,.08);}
+.map-store-ava{width:32px;height:32px;border-radius:9px;object-fit:cover;}
+
+/* ─ CHAT ─ */
+.chat-item{display:flex;gap:10px;padding:10px 13px;border-bottom:1px solid var(--bdr);cursor:pointer;transition:background .15s;}
+.chat-item:hover,.chat-item.active{background:rgba(91,138,240,.08);}
+.chat-item-info{flex:1;min-width:0;}
+.chat-item-name{font-size:11px;font-weight:700;}
+.chat-item-msg{font-size:10px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px;}
+.chat-item-time{font-size:9px;color:var(--mut);}
+.unread-badge{width:15px;height:15px;border-radius:8px;background:var(--pink);color:#fff;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;align-self:center;flex-shrink:0;}
+.order-tag{font-size:9px;padding:2px 6px;border-radius:8px;background:rgba(91,138,240,.15);color:var(--acc);font-weight:700;margin-top:3px;display:inline-block;}
+.tracker-strip{padding:8px 13px;background:rgba(91,138,240,.06);border-bottom:1px solid var(--bdr);flex-shrink:0;}
+.tracker-label{font-size:9px;color:var(--acc);font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.tracker-steps{display:flex;align-items:center;gap:2px;margin-top:5px;}
+.t-step{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.t-dot{width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:var(--bg);}
+.t-dot.done{background:var(--grn);}
+.t-dot.current{background:var(--acc);}
+.t-dot.pending{background:var(--mut);color:var(--sub);}
+.t-line{height:2px;width:12px;flex-shrink:0;}
+.t-line.done{background:var(--grn);}
+.t-line.pending{background:var(--bdr);}
+.t-label{font-size:7px;color:var(--sub);max-width:32px;text-align:center;}
+.messages-area{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:9px;scrollbar-width:none;}
+.messages-area::-webkit-scrollbar{display:none;}
+.msg-row{display:flex;gap:5px;max-width:82%;}
+.msg-row.mine{align-self:flex-end;flex-direction:row-reverse;}
+.msg-ava{width:22px;height:22px;border-radius:50%;object-fit:cover;align-self:flex-end;}
+.msg-bubble{padding:7px 11px;border-radius:13px;font-size:11px;line-height:1.5;}
+.msg-row.theirs .msg-bubble{background:var(--card);border-bottom-left-radius:3px;}
+.msg-row.mine .msg-bubble{background:var(--acc);color:#fff;border-bottom-right-radius:3px;}
+.msg-time{font-size:9px;color:var(--mut);margin-top:2px;}
+.msg-row.mine .msg-time{text-align:right;}
+.msg-product-card{background:var(--card2);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;max-width:155px;margin-top:4px;}
+.msg-product-img{width:100%;height:66px;object-fit:cover;}
+.msg-product-body{padding:5px 7px;}
+.msg-product-name{font-size:10px;font-weight:600;}
+.msg-product-price{font-family:var(--fh);font-size:12px;color:var(--gold);}
+.chat-input-bar{padding:7px 11px;border-top:1px solid var(--bdr);display:flex;gap:5px;align-items:flex-end;flex-shrink:0;background:var(--surf);}
+.chat-textarea{flex:1;background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:7px 10px;color:var(--txt);font-family:var(--fb);font-size:11px;outline:none;resize:none;line-height:1.5;max-height:70px;}
+.send-btn{width:32px;height:32px;border-radius:9px;background:var(--acc);border:none;cursor:pointer;font-size:14px;color:#fff;display:flex;align-items:center;justify-content:center;}
+
+/* ─ PROFILE ─ */
+.profile-cover{height:95px;position:relative;}
+.profile-cover-overlay{position:absolute;inset:0;}
+.profile-avatar-section{padding:0 13px 13px;border-bottom:1px solid var(--bdr);}
+.profile-avatar-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-38px;}
+.profile-avatar{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);}
+.vendor-online-dot{position:absolute;bottom:4px;right:1px;width:13px;height:13px;border-radius:50%;background:var(--grn);border:2px solid var(--bg);}
+.profile-name{font-family:var(--fh);font-size:18px;font-weight:800;margin-top:7px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.profile-handle{font-size:10px;color:var(--sub);margin-top:1px;}
+.profile-bio{font-size:11px;color:var(--txt);line-height:1.5;margin-top:5px;}
+.profile-stats{display:flex;gap:12px;margin-top:10px;overflow-x:auto;scrollbar-width:none;}
+.profile-stat{flex-shrink:0;}
+.stat-val{font-family:var(--fh);font-size:16px;}
+.stat-lbl{font-size:8px;color:var(--sub);margin-top:1px;}
+.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:13px;}
+.product-card{background:var(--card);border:1px solid var(--bdr);border-radius:11px;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+.product-card:hover{border-color:var(--acc);}
+.product-card img{width:100%;aspect-ratio:1;object-fit:cover;}
+.product-card-body{padding:6px 8px;}
+.product-card-name{font-size:10px;font-weight:600;}
+.product-card-price{font-family:var(--fh);font-size:13px;color:var(--gold);}
+.product-card-meta{font-size:8px;color:var(--sub);margin-top:2px;}
+.product-card-img-wrap{position:relative;}
+.order-card{background:var(--card);border:1px solid var(--bdr);border-radius:13px;margin-bottom:9px;overflow:hidden;}
+.order-card-inner{display:flex;gap:9px;padding:11px 11px 7px;}
+.order-thumb{width:50px;height:50px;border-radius:9px;object-fit:cover;}
+.order-info-name{font-size:11px;font-weight:700;}
+.order-info-sub{font-size:9px;color:var(--sub);margin-top:1px;}
+.order-info-price{font-family:var(--fh);font-size:13px;color:var(--gold);margin-top:2px;}
+.order-steps{padding:0 11px 7px;display:flex;align-items:center;gap:2px;}
+.order-step-dot{width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;color:var(--bg);font-weight:700;}
+.order-step-dot.done{background:var(--grn);}
+.order-step-dot.pend{background:var(--bdr);}
+.order-step-line{width:10px;height:2px;}
+.order-step-line.done{background:var(--grn);}
+.order-step-line.pend{background:var(--bdr);}
+.order-actions{padding:0 11px 9px;display:flex;gap:5px;}
+.review-card{background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:10px;margin-bottom:8px;}
+.review-header{display:flex;gap:7px;margin-bottom:6px;}
+.review-text{font-size:11px;color:var(--txt);line-height:1.5;}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:13px 13px 0;}
+.kpi-card{background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:11px;}
+.kpi-icon{font-size:17px;}
+.kpi-val{font-family:var(--fh);font-size:20px;margin-top:3px;}
+.kpi-footer{display:flex;justify-content:space-between;align-items:center;margin-top:2px;}
+.kpi-lbl{font-size:9px;color:var(--sub);}
+.kpi-delta{font-size:9px;color:var(--grn);font-weight:700;}
+.bars{display:flex;align-items:flex-end;gap:4px;height:74px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bar-fill{width:100%;border-radius:3px 3px 0 0;min-height:3px;background:linear-gradient(180deg,var(--acc),var(--pur));}
+.bar-day{font-size:8px;color:var(--sub);}
+.upload-area{height:120px;background:var(--card);border:2px dashed var(--bdr);border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;margin-bottom:12px;}
+.form-label{font-size:10px;font-weight:700;color:var(--sub);margin-bottom:4px;}
+.form-input{width:100%;background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:9px 11px;color:var(--txt);font-family:var(--fb);font-size:11px;outline:none;}
+.form-textarea{width:100%;background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:9px 11px;color:var(--txt);font-family:var(--fb);font-size:11px;outline:none;resize:none;}
+.cat-pills{display:flex;gap:5px;flex-wrap:wrap;}
+.cat-pill{padding:4px 10px;border-radius:20px;border:1px solid var(--bdr);background:var(--card);color:var(--sub);font-size:9px;font-weight:700;cursor:pointer;font-family:var(--fb);}
+.cat-pill.selected{border-color:var(--acc);background:var(--acc);color:#fff;}
+.filter-row{display:flex;gap:5px;overflow-x:auto;padding:7px 13px;border-bottom:1px solid var(--bdr);flex-shrink:0;scrollbar-width:none;}
+.filter-row::-webkit-scrollbar{display:none;}
+.filter-pill{padding:4px 11px;border-radius:20px;border:1px solid var(--bdr);background:var(--card);color:var(--sub);font-size:10px;font-weight:700;cursor:pointer;font-family:var(--fb);white-space:nowrap;transition:all .2s;}
+.filter-pill.active{border-color:var(--acc);background:var(--acc);color:#fff;}
+.active-order-banner{margin:9px 13px 0;background:rgba(91,138,240,.08);border:1px solid rgba(91,138,240,.25);border-radius:11px;padding:9px 11px;}
+.aob-label{font-size:9px;color:var(--acc);font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.aob-title{font-size:11px;font-weight:700;margin-top:2px;}
+.vendor-order-card{background:var(--card);border:1px solid var(--bdr);border-radius:13px;padding:11px;margin-bottom:9px;}
+.vo-header{display:flex;justify-content:space-between;margin-bottom:7px;}
+.vo-id{font-size:9px;color:var(--acc);font-weight:700;}
+.vo-date{font-size:8px;color:var(--sub);}
+.vo-body{display:flex;gap:8px;margin-bottom:7px;}
+.product-modal{display:none;position:absolute;inset:0;background:rgba(0,0,0,.8);z-index:50;align-items:flex-end;backdrop-filter:blur(4px);}
+.product-modal.open{display:flex;}
+.product-modal-inner{background:var(--card);border-radius:17px 17px 0 0;width:100%;max-height:88%;overflow-y:auto;border:1px solid var(--bdr);}
+.modal-product-img{width:100%;aspect-ratio:16/9;object-fit:cover;}
+.modal-body{padding:14px;}
+.modal-title{font-family:var(--fh);font-size:20px;font-weight:800;}
+.modal-price{font-family:var(--fh);font-size:26px;color:var(--gold);margin-top:3px;}
+.modal-chips{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;}
+.vendor-info-row{display:flex;align-items:center;gap:9px;margin-top:12px;padding:9px;background:var(--surf);border-radius:10px;}
+.vendor-info-name{font-weight:700;font-size:11px;}
+.vendor-info-sub{font-size:10px;color:var(--sub);}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px;}
+
+/* ─ AUNTY HAFSAT SPECIAL ─ */
+.hafsat-badge{background:linear-gradient(135deg,var(--gold),var(--org));color:#000;font-weight:800;padding:2px 8px;border-radius:20px;font-size:9px;}
+.hafsat-cover{background:linear-gradient(135deg,#3d1f00 0%,#8B4513 30%,#5D2E0C 60%,#2C1000 100%);}
+.thrift-badge{background:linear-gradient(135deg,rgba(255,140,66,.2),rgba(245,197,66,.15));border:1px solid rgba(255,140,66,.4);color:var(--org);font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:3px;}
+
+/* ─ FOLLOW CARD ─ */
+.follow-card{background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:11px;margin-bottom:8px;display:flex;gap:9px;align-items:center;}
+
+/* ─ HIDDEN ─ */
+.hidden{display:none!important;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.page.active .post-card,.page.active .trend-card,.page.active .store-card-full,.page.active .order-card{animation:fadeUp .22s ease both;}
+</style>
+</head>
+<body>
+<div class="desktop">
+
+<!-- HEADER -->
+<div class="top-header">
+  <div class="logo-mark">ML</div>
+  <div><div class="app-title">MarketLink P2P Commerce</div><div class="app-sub">Vendor + Customer · iOS + Android · All Pages Active</div></div>
+  <div class="view-btns">
+    <button class="vbtn active" onclick="setView('all',this)">All (4)</button>
+    <button class="vbtn" onclick="setView('ios',this)">iOS</button>
+    <button class="vbtn" onclick="setView('android',this)">Android</button>
+    <button class="vbtn" onclick="setView('vendor',this)">Vendor</button>
+    <button class="vbtn" onclick="setView('customer',this)">Customer</button>
+  </div>
+</div>
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot" style="background:var(--pur)"></div>Vendor: Feed·Orders·Add·Analytics·Profile (with switch to Customer)</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--acc)"></div>Customer: Feed·Trending·Near Me·Stores Follow·Chat·Profile (with switch to Vendor)</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--org)"></div>Aunty Hafsat's Thrift Wear — featured vendor</div>
+</div>
+
+<div class="phones-stage">
+
+<!-- ══════════════════════════════════════
+     PHONE 1 — VENDOR iOS (Aunty Hafsat)
+══════════════════════════════════════ -->
+<div class="phone-wrap" data-view="vendor ios" id="phone-vendor-ios">
+  <div class="phone-label">
+    <div class="phone-role-dot" style="background:var(--pur)"></div>
+    <span>Aunty Hafsat — Vendor iOS</span>
+    <span class="platform-badge" style="background:rgba(0,212,200,.15);color:var(--cyan)">iOS</span>
+  </div>
+  <div class="phone-frame ios">
+    <div class="ios-notch"><div class="cam-dot"></div><div class="cam-big"></div></div>
+    <div class="btn-vol1"></div><div class="btn-vol2"></div><div class="btn-vol3"></div><div class="btn-pwr"></div>
+    <div class="phone-screen">
+      <div class="status-bar"><span>9:41</span><div class="status-icons"><span>●●●●</span><span>WiFi</span><span>🔋</span></div></div>
+      <div class="app-screen" id="vas">
+        <div class="page active" id="vas-feed">
+          <div class="top-bar"><div class="logo-mark" style="width:24px;height:24px;font-size:11px;border-radius:7px;">ML</div><div class="top-bar-title">MarketLink</div><button class="icon-btn" onclick="navTo('vas','vas-chat')">✉<div class="nav-badge">3</div></button></div>
+          <div class="page-scroll"><div class="stories-row" id="vas-stories"></div><div id="vas-feed-posts"></div></div>
+        </div>
+        <div class="page" id="vas-orders">
+          <div class="top-bar"><div class="top-bar-title">📦 Orders</div></div>
+          <div class="filter-row" id="vas-order-filters"></div>
+          <div class="page-scroll"><div id="vas-orders-list" style="padding:10px 13px;"></div></div>
+        </div>
+        <div class="page" id="vas-add">
+          <div class="top-bar"><button class="back-btn" onclick="navTo('vas','vas-profile')">‹</button><div class="top-bar-title">Add Product</div><button class="btn btn-primary btn-xs" onclick="navTo('vas','vas-profile')">Publish</button></div>
+          <div class="page-scroll"><div id="vas-add-form" style="padding:13px;"></div></div>
+        </div>
+        <div class="page" id="vas-analytics">
+          <div class="top-bar"><button class="back-btn" onclick="navTo('vas','vas-feed')">‹</button><div class="top-bar-title">📊 Analytics</div></div>
+          <div class="page-scroll"><div id="vas-analytics-content"></div></div>
+        </div>
+        <div class="page" id="vas-profile">
+          <div class="top-bar"><div class="top-bar-title">My Store</div><div style="display:flex;gap:4px;"><button class="btn btn-dark btn-xs" onclick="navTo('vas','vas-analytics')">📊</button><button class="btn btn-primary btn-xs" onclick="navTo('vas','vas-add')">＋ Add</button></div></div>
+          <div class="page-scroll"><div id="vas-profile-content"></div></div>
+        </div>
+        <div class="page" id="vas-chat">
+          <div id="vas-chat-list-view"><div class="top-bar"><div class="top-bar-title">Messages</div></div><div id="vas-aob"></div><div class="page-scroll"><div id="vas-chat-list"></div></div></div>
+          <div id="vas-chat-window" class="hidden" style="display:flex;flex-direction:column;height:100%;"></div>
+        </div>
+        <div class="page" id="vas-following">
+          <div class="top-bar"><button class="back-btn" onclick="navTo('vas','vas-profile')">‹</button><div class="top-bar-title">Network</div></div>
+          <div class="tabs-row" id="vas-ftabs"></div>
+          <div class="page-scroll"><div id="vas-fcontent" style="padding:13px;"></div></div>
+        </div>
+        <!-- SWITCH TO CUSTOMER MODE PAGE -->
+        <div class="page" id="vas-switchmode">
+          <div class="top-bar"><button class="back-btn" onclick="navTo('vas','vas-profile')">‹</button><div class="top-bar-title">Switch Mode</div></div>
+          <div class="page-scroll"><div id="vas-switchmode-content" style="padding:13px;"></div></div>
+        </div>
+      </div>
+      <div class="bottom-nav" id="vas-nav">
+        <button class="nav-item active" onclick="navTo('vas','vas-feed')" id="vas-nav-feed"><div class="nav-icon-wrap active">⌂</div><span class="nav-lbl">Feed</span></button>
+        <button class="nav-item" onclick="navTo('vas','vas-orders')" id="vas-nav-orders"><div class="nav-icon-wrap">📦</div><span class="nav-lbl">Orders</span></button>
+        <button class="nav-item" onclick="navTo('vas','vas-add')" id="vas-nav-add"><div class="nav-icon-wrap">＋</div><span class="nav-lbl">Add</span></button>
+        <button class="nav-item" onclick="navTo('vas','vas-analytics')" id="vas-nav-analytics"><div class="nav-icon-wrap">📊</div><span class="nav-lbl">Stats</span></button>
+        <button class="nav-item" onclick="navTo('vas','vas-profile')" id="vas-nav-profile"><div class="nav-icon-wrap">👤</div><span class="nav-lbl">Store</span></button>
+      </div>
+      <div class="product-modal" id="vas-modal" onclick="closeModal('vas-modal')"><div class="product-modal-inner" onclick="event.stopPropagation()"><img id="vas-modal-img" class="modal-product-img" src="" alt=""><div class="modal-body"><div id="vas-modal-title" class="modal-title"></div><div id="vas-modal-price" class="modal-price"></div><div id="vas-modal-chips" class="modal-chips"></div><div id="vas-modal-vendor" class="vendor-info-row"></div><div class="modal-actions"><button class="btn btn-primary btn-md btn-full" onclick="closeModal('vas-modal');navTo('vas','vas-chat')">🛒 Buy Now</button><button class="btn btn-outline btn-md btn-full" onclick="closeModal('vas-modal')">♥ Save</button></div><button class="btn btn-ghost btn-xs btn-full" onclick="closeModal('vas-modal')" style="margin-top:5px;color:var(--mut)">✕ Close</button></div></div></div>
+      <div class="home-indicator"><div class="home-bar"></div></div>
+    </div>
+  </div>
+</div><!-- /phone vendor ios -->
+
+<!-- ══════════════════════════════════════
+     PHONE 2 — CUSTOMER Android (Adaeze)
+══════════════════════════════════════ -->
+<div class="phone-wrap" data-view="customer android" id="phone-customer-android">
+  <div class="phone-label">
+    <div class="phone-role-dot" style="background:var(--acc)"></div>
+    <span>Adaeze — Customer Android</span>
+    <span class="platform-badge" style="background:rgba(46,212,122,.15);color:var(--grn)">Android</span>
+  </div>
+  <div class="phone-frame android">
+    <div class="and-cam"></div>
+    <div class="btn-pwr"></div><div class="btn-vol"></div>
+    <div class="phone-screen">
+      <div class="status-bar android"><span>9:41</span><div class="status-icons"><span>●●●●</span><span>📶</span><span>🔋</span></div></div>
+      <div class="app-screen" id="cas">
+        <div class="page active" id="cas-feed">
+          <div class="top-bar"><div class="logo-mark" style="width:24px;height:24px;font-size:11px;border-radius:7px;">ML</div><div class="top-bar-title">MarketLink</div><button class="icon-btn" onclick="navTo('cas','cas-chat')">✉<div class="nav-badge">3</div></button></div>
+          <div class="page-scroll"><div class="stories-row" id="cas-stories"></div><div id="cas-feed-posts"></div></div>
+        </div>
+        <div class="page" id="cas-trending">
+          <div class="top-bar"><div class="top-bar-title">⚡ Trending</div><div style="display:flex;gap:4px;"><button class="btn btn-primary btn-xs" onclick="setPeriod('cas','today')">Today</button><button class="btn btn-dark btn-xs" onclick="setPeriod('cas','week')">Week</button><button class="btn btn-dark btn-xs" onclick="setPeriod('cas','month')">Month</button></div></div>
+          <div class="page-scroll"><div id="cas-trending-content" style="padding:11px 13px 0;"></div></div>
+        </div>
+        <div class="page" id="cas-nearme">
+          <div class="top-bar"><div class="top-bar-title">◈ Near Me</div></div>
+          <div class="filter-row" id="cas-map-filters"></div>
+          <div class="map-container" id="cas-map-area"></div>
+          <div class="map-list" id="cas-map-list"></div>
+        </div>
+        <!-- STORE FOLLOW PAGE — NEW -->
+        <div class="page" id="cas-stores">
+          <div class="top-bar"><div class="top-bar-title">🏪 Stores</div></div>
+          <div id="cas-stores-content" style="display:flex;flex-direction:column;height:100%;"></div>
+        </div>
+        <div class="page" id="cas-chat">
+          <div id="cas-chat-list-view"><div class="top-bar"><div class="top-bar-title">Messages</div></div><div id="cas-aob"></div><div class="page-scroll"><div id="cas-chat-list"></div></div></div>
+          <div id="cas-chat-window" class="hidden" style="display:flex;flex-direction:column;height:100%;"></div>
+        </div>
+        <div class="page" id="cas-profile">
+          <div class="top-bar"><div class="top-bar-title">My Profile</div><button class="btn btn-dark btn-xs">⚙</button></div>
+          <div class="page-scroll"><div id="cas-profile-content"></div></div>
+        </div>
+        <div class="page" id="cas-following">
+          <div class="top-bar"><button class="back-btn" onclick="navTo('cas','cas-profile')">‹</button><div class="top-bar-title">Network</div></div>
+          <div class="tabs-row" id="cas-ftabs"></div>
+          <div class="page-scroll"><div id="cas-fcontent" style="padding:13px;"></div></div>
+        </div>
+        <!-- SWITCH TO VENDOR MODE PAGE -->
+        <div class="page" id="cas-switchmode">
+          <div class="top-bar"><button class="back-btn" onclick="navTo('cas','cas-profile')">‹</button><div class="top-bar-title">Switch Mode</div></div>
+          <div class="page-scroll"><div id="cas-switchmode-content" style="padding:13px;"></div></div>
+        </div>
+        <!-- STORE DETAIL (Aunty Hafsat) -->
+        <div class="page" id="cas-storedetail">
+          <div class="top-bar"><button class="back-btn" onclick="navTo('cas','cas-stores')">‹</button><div class="top-bar-title">Store Profile</div><button class="btn btn-dark btn-xs" onclick="navTo('cas','cas-chat')">💬</button></div>
+          <div class="page-scroll"><div id="cas-storedetail-content"></div></div>
+        </div>
+      </div>
+      <div class="bottom-nav" id="cas-nav">
+        <button class="nav-item active" onclick="navTo('cas','cas-feed')" id="cas-nav-feed"><div class="nav-icon-wrap active">⌂</div><span class="nav-lbl">Feed</span></button>
+        <button class="nav-item" onclick="navTo('cas','cas-trending')" id="cas-nav-trending"><div class="nav-icon-wrap">⚡</div><span class="nav-lbl">Hot</span></button>
+        <button class="nav-item" onclick="navTo('cas','cas-nearme')" id="cas-nav-nearme"><div class="nav-icon-wrap">◈</div><span class="nav-lbl">Near</span></button>
+        <button class="nav-item" onclick="navTo('cas','cas-stores')" id="cas-nav-stores"><div class="nav-icon-wrap">🏪</div><span class="nav-lbl">Stores</span></button>
+        <button class="nav-item" onclick="navTo('cas','cas-chat')" id="cas-nav-chat"><div class="nav-icon-wrap">✉</div><span class="nav-lbl">Chat</span><div class="nav-badge">3</div></button>
+        <button class="nav-item" onclick="navTo('cas','cas-profile')" id="cas-nav-profile"><div class="nav-icon-wrap">👤</div><span class="nav-lbl">Me</span></button>
+      </div>
+      <div class="product-modal" id="cas-modal" onclick="closeModal('cas-modal')"><div class="product-modal-inner" onclick="event.stopPropagation()"><img id="cas-modal-img" class="modal-product-img" src="" alt=""><div class="modal-body"><div id="cas-modal-title" class="modal-title"></div><div id="cas-modal-price" class="modal-price"></div><div id="cas-modal-chips" class="modal-chips"></div><div id="cas-modal-vendor" class="vendor-info-row"></div><div class="modal-actions"><button class="btn btn-primary btn-md btn-full" onclick="closeModal('cas-modal');navTo('cas','cas-chat')">🛒 Buy Now</button><button class="btn btn-outline btn-md btn-full" onclick="closeModal('cas-modal')">♥ Save</button></div><button class="btn btn-ghost btn-xs btn-full" onclick="closeModal('cas-modal')" style="margin-top:5px;color:var(--mut)">✕ Close</button></div></div></div>
+    </div>
+  </div>
+</div><!-- /phone customer android -->
+
+<!-- ══════════════════════════════════════
+     PHONE 3 — VENDOR Android (Aunty Hafsat)
+══════════════════════════════════════ -->
+<div class="phone-wrap" data-view="vendor android" id="phone-vendor-android">
+  <div class="phone-label">
+    <div class="phone-role-dot" style="background:var(--pur)"></div>
+    <span>Aunty Hafsat — Vendor Android</span>
+    <span class="platform-badge" style="background:rgba(46,212,122,.15);color:var(--grn)">Android</span>
+  </div>
+  <div class="phone-frame android">
+    <div class="and-cam"></div><div class="btn-pwr"></div><div class="btn-vol"></div>
+    <div class="phone-screen">
+      <div class="status-bar android"><span>9:41</span><div class="status-icons"><span>●●●●</span><span>📶</span><span>🔋</span></div></div>
+      <div class="app-screen" id="va2">
+        <div class="page active" id="va2-feed"><div class="top-bar"><div class="logo-mark" style="width:24px;height:24px;font-size:11px;border-radius:7px;">ML</div><div class="top-bar-title">MarketLink</div><button class="icon-btn" onclick="navTo('va2','va2-chat')">✉<div class="nav-badge">2</div></button></div><div class="page-scroll"><div class="stories-row" id="va2-stories"></div><div id="va2-feed-posts"></div></div></div>
+        <div class="page" id="va2-orders"><div class="top-bar"><div class="top-bar-title">📦 Orders</div></div><div class="filter-row" id="va2-order-filters"></div><div class="page-scroll"><div id="va2-orders-list" style="padding:10px 13px;"></div></div></div>
+        <div class="page" id="va2-add"><div class="top-bar"><button class="back-btn" onclick="navTo('va2','va2-profile')">‹</button><div class="top-bar-title">Add Product</div><button class="btn btn-primary btn-xs" onclick="navTo('va2','va2-profile')">Publish</button></div><div class="page-scroll"><div id="va2-add-form" style="padding:13px;"></div></div></div>
+        <div class="page" id="va2-analytics"><div class="top-bar"><button class="back-btn" onclick="navTo('va2','va2-feed')">‹</button><div class="top-bar-title">📊 Analytics</div></div><div class="page-scroll"><div id="va2-analytics-content"></div></div></div>
+        <div class="page" id="va2-profile"><div class="top-bar"><div class="top-bar-title">My Store</div><div style="display:flex;gap:4px;"><button class="btn btn-dark btn-xs" onclick="navTo('va2','va2-analytics')">📊</button><button class="btn btn-primary btn-xs" onclick="navTo('va2','va2-add')">＋ Add</button></div></div><div class="page-scroll"><div id="va2-profile-content"></div></div></div>
+        <div class="page" id="va2-chat"><div id="va2-chat-list-view"><div class="top-bar"><div class="top-bar-title">Messages</div></div><div id="va2-aob"></div><div class="page-scroll"><div id="va2-chat-list"></div></div></div><div id="va2-chat-window" class="hidden" style="display:flex;flex-direction:column;height:100%;"></div></div>
+        <div class="page" id="va2-following"><div class="top-bar"><button class="back-btn" onclick="navTo('va2','va2-profile')">‹</button><div class="top-bar-title">Network</div></div><div class="tabs-row" id="va2-ftabs"></div><div class="page-scroll"><div id="va2-fcontent" style="padding:13px;"></div></div></div>
+        <div class="page" id="va2-switchmode"><div class="top-bar"><button class="back-btn" onclick="navTo('va2','va2-profile')">‹</button><div class="top-bar-title">Switch Mode</div></div><div class="page-scroll"><div id="va2-switchmode-content" style="padding:13px;"></div></div></div>
+      </div>
+      <div class="bottom-nav" id="va2-nav">
+        <button class="nav-item active" onclick="navTo('va2','va2-feed')" id="va2-nav-feed"><div class="nav-icon-wrap active">⌂</div><span class="nav-lbl">Feed</span></button>
+        <button class="nav-item" onclick="navTo('va2','va2-orders')" id="va2-nav-orders"><div class="nav-icon-wrap">📦</div><span class="nav-lbl">Orders</span></button>
+        <button class="nav-item" onclick="navTo('va2','va2-add')" id="va2-nav-add"><div class="nav-icon-wrap">＋</div><span class="nav-lbl">Add</span></button>
+        <button class="nav-item" onclick="navTo('va2','va2-analytics')" id="va2-nav-analytics"><div class="nav-icon-wrap">📊</div><span class="nav-lbl">Stats</span></button>
+        <button class="nav-item" onclick="navTo('va2','va2-profile')" id="va2-nav-profile"><div class="nav-icon-wrap">👤</div><span class="nav-lbl">Store</span></button>
+      </div>
+      <div class="product-modal" id="va2-modal" onclick="closeModal('va2-modal')"><div class="product-modal-inner" onclick="event.stopPropagation()"><img id="va2-modal-img" class="modal-product-img" src="" alt=""><div class="modal-body"><div id="va2-modal-title" class="modal-title"></div><div id="va2-modal-price" class="modal-price"></div><div id="va2-modal-chips" class="modal-chips"></div><div id="va2-modal-vendor" class="vendor-info-row"></div><div class="modal-actions"><button class="btn btn-primary btn-md btn-full" onclick="closeModal('va2-modal');navTo('va2','va2-chat')">🛒 Buy Now</button><button class="btn btn-outline btn-md btn-full" onclick="closeModal('va2-modal')">♥ Save</button></div><button class="btn btn-ghost btn-xs btn-full" onclick="closeModal('va2-modal')" style="margin-top:5px;color:var(--mut)">✕ Close</button></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PHONE 4 — CUSTOMER iOS (Adaeze)
+══════════════════════════════════════ -->
+<div class="phone-wrap" data-view="customer ios" id="phone-customer-ios">
+  <div class="phone-label">
+    <div class="phone-role-dot" style="background:var(--acc)"></div>
+    <span>Adaeze — Customer iOS</span>
+    <span class="platform-badge" style="background:rgba(0,212,200,.15);color:var(--cyan)">iOS</span>
+  </div>
+  <div class="phone-frame ios">
+    <div class="ios-notch"><div class="cam-dot"></div><div class="cam-big"></div></div>
+    <div class="btn-vol1"></div><div class="btn-vol2"></div><div class="btn-vol3"></div><div class="btn-pwr"></div>
+    <div class="phone-screen">
+      <div class="status-bar"><span>9:41</span><div class="status-icons"><span>●●●●</span><span>WiFi</span><span>🔋</span></div></div>
+      <div class="app-screen" id="ca2">
+        <div class="page active" id="ca2-feed"><div class="top-bar"><div class="logo-mark" style="width:24px;height:24px;font-size:11px;border-radius:7px;">ML</div><div class="top-bar-title">MarketLink</div><button class="icon-btn" onclick="navTo('ca2','ca2-chat')">✉<div class="nav-badge">2</div></button></div><div class="page-scroll"><div class="stories-row" id="ca2-stories"></div><div id="ca2-feed-posts"></div></div></div>
+        <div class="page" id="ca2-trending"><div class="top-bar"><div class="top-bar-title">⚡ Trending</div><div style="display:flex;gap:4px;"><button class="btn btn-primary btn-xs" onclick="setPeriod('ca2','today')">Today</button><button class="btn btn-dark btn-xs" onclick="setPeriod('ca2','week')">Week</button><button class="btn btn-dark btn-xs" onclick="setPeriod('ca2','month')">Month</button></div></div><div class="page-scroll"><div id="ca2-trending-content" style="padding:11px 13px 0;"></div></div></div>
+        <div class="page" id="ca2-nearme"><div class="top-bar"><div class="top-bar-title">◈ Near Me</div></div><div class="filter-row" id="ca2-map-filters"></div><div class="map-container" id="ca2-map-area"></div><div class="map-list" id="ca2-map-list"></div></div>
+        <!-- STORE FOLLOW PAGE — NEW -->
+        <div class="page" id="ca2-stores">
+          <div class="top-bar"><div class="top-bar-title">🏪 Stores</div></div>
+          <div id="ca2-stores-content" style="display:flex;flex-direction:column;height:100%;"></div>
+        </div>
+        <div class="page" id="ca2-chat"><div id="ca2-chat-list-view"><div class="top-bar"><div class="top-bar-title">Messages</div></div><div id="ca2-aob"></div><div class="page-scroll"><div id="ca2-chat-list"></div></div></div><div id="ca2-chat-window" class="hidden" style="display:flex;flex-direction:column;height:100%;"></div></div>
+        <div class="page" id="ca2-profile"><div class="top-bar"><div class="top-bar-title">My Profile</div><button class="btn btn-dark btn-xs">⚙</button></div><div class="page-scroll"><div id="ca2-profile-content"></div></div></div>
+        <div class="page" id="ca2-following"><div class="top-bar"><button class="back-btn" onclick="navTo('ca2','ca2-profile')">‹</button><div class="top-bar-title">Network</div></div><div class="tabs-row" id="ca2-ftabs"></div><div class="page-scroll"><div id="ca2-fcontent" style="padding:13px;"></div></div></div>
+        <div class="page" id="ca2-switchmode"><div class="top-bar"><button class="back-btn" onclick="navTo('ca2','ca2-profile')">‹</button><div class="top-bar-title">Switch Mode</div></div><div class="page-scroll"><div id="ca2-switchmode-content" style="padding:13px;"></div></div></div>
+        <div class="page" id="ca2-storedetail"><div class="top-bar"><button class="back-btn" onclick="navTo('ca2','ca2-stores')">‹</button><div class="top-bar-title">Store Profile</div><button class="btn btn-dark btn-xs" onclick="navTo('ca2','ca2-chat')">💬</button></div><div class="page-scroll"><div id="ca2-storedetail-content"></div></div></div>
+      </div>
+      <div class="bottom-nav" id="ca2-nav">
+        <button class="nav-item active" onclick="navTo('ca2','ca2-feed')" id="ca2-nav-feed"><div class="nav-icon-wrap active">⌂</div><span class="nav-lbl">Feed</span></button>
+        <button class="nav-item" onclick="navTo('ca2','ca2-trending')" id="ca2-nav-trending"><div class="nav-icon-wrap">⚡</div><span class="nav-lbl">Hot</span></button>
+        <button class="nav-item" onclick="navTo('ca2','ca2-nearme')" id="ca2-nav-nearme"><div class="nav-icon-wrap">◈</div><span class="nav-lbl">Near</span></button>
+        <button class="nav-item" onclick="navTo('ca2','ca2-stores')" id="ca2-nav-stores"><div class="nav-icon-wrap">🏪</div><span class="nav-lbl">Stores</span></button>
+        <button class="nav-item" onclick="navTo('ca2','ca2-chat')" id="ca2-nav-chat"><div class="nav-icon-wrap">✉</div><span class="nav-lbl">Chat</span><div class="nav-badge">2</div></button>
+        <button class="nav-item" onclick="navTo('ca2','ca2-profile')" id="ca2-nav-profile"><div class="nav-icon-wrap">👤</div><span class="nav-lbl">Me</span></button>
+      </div>
+      <div class="product-modal" id="ca2-modal" onclick="closeModal('ca2-modal')"><div class="product-modal-inner" onclick="event.stopPropagation()"><img id="ca2-modal-img" class="modal-product-img" src="" alt=""><div class="modal-body"><div id="ca2-modal-title" class="modal-title"></div><div id="ca2-modal-price" class="modal-price"></div><div id="ca2-modal-chips" class="modal-chips"></div><div id="ca2-modal-vendor" class="vendor-info-row"></div><div class="modal-actions"><button class="btn btn-primary btn-md btn-full" onclick="closeModal('ca2-modal');navTo('ca2','ca2-chat')">🛒 Buy Now</button><button class="btn btn-outline btn-md btn-full" onclick="closeModal('ca2-modal')">♥ Save</button></div><button class="btn btn-ghost btn-xs btn-full" onclick="closeModal('ca2-modal')" style="margin-top:5px;color:var(--mut)">✕ Close</button></div></div></div>
+      <div class="home-indicator"><div class="home-bar"></div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /phones-stage -->
+</div><!-- /desktop -->
+
+<script>
+// ═══════════ DATA ═══════════════════════════════════════════════
+
+const AUNTY_HAFSAT = {
+  id:"vh1", role:"vendor",
+  name:"Aunty Hafsat Thrift", handle:"@aunty.hafsat.thrift",
+  avatar:"https://i.pravatar.cc/150?img=44",
+  cover:"hafsat",
+  category:"Thrift Wear & Pre-loved Fashion", location:"Bwari, Abuja",
+  bio:"Your favourite aunty that finds the finest pre-loved fits! 🧥✨ UK & US imports. Every piece is cleaned, pressed & ready to slay. DM to order. Delivery nationwide 🇳🇬",
+  verified:true, online:true, top:true,
+  followers:"9.2K", following:"412", products:203,
+  rating:4.9, sales:"₦6.8M", reviews:612,
+  badges:["Thrift Queen 👑","Verified Seller","Fast Shipper"],
+  joinDate:"Feb 2022"
+};
+
+const CUSTOMER_DATA = {
+  id:"c1", role:"customer",
+  name:"Adaeze Nwosu", handle:"@adaeze.n",
+  avatar:"https://i.pravatar.cc/150?img=56",
+  cover:"linear-gradient(135deg,#0a1f3d 0%,#0f3460 50%,#16213e 100%)",
+  location:"Lekki, Lagos",
+  bio:"Fashion lover & thrift queen 💜 | Abuja-born Lagos girl | Always finding deals 🔍",
+  online:true, followers:"429", following:"98", purchases:23,
+  rating:4.8, spent:"₦187,500", wishlist:14,
+  badges:["Verified Buyer","Thrift Lover","Loyal Customer"]
+};
+
+const THRIFT_PRODUCTS = [
+  {id:101,title:"Y2K Denim Jacket",price:"₦8,500",img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80",likes:892,comments:67,sold:134,inStock:true,trending:true,category:"Jackets"},
+  {id:102,title:"Vintage Floral Dress",price:"₦6,200",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&q=80",likes:743,comments:54,sold:211,inStock:true,trending:true,category:"Dresses"},
+  {id:103,title:"90s Windbreaker",price:"₦7,000",img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80",likes:512,comments:38,sold:98,inStock:true,trending:false,category:"Jackets"},
+  {id:104,title:"Linen Trouser Set",price:"₦9,500",img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80",likes:634,comments:42,sold:87,inStock:true,trending:true,category:"Sets"},
+  {id:105,title:"Leather Boots — UK6",price:"₦12,000",img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",likes:389,comments:29,sold:63,inStock:false,trending:false,category:"Shoes"},
+  {id:106,title:"Silk Blouse — M",price:"₦4,500",img:"https://images.unsplash.com/photo-1566479179817-c0a7db70e4a5?w=400&q=80",likes:267,comments:19,sold:145,inStock:true,trending:false,category:"Tops"},
+];
+
+const ALL_VENDORS = [
+  {id:"vh1",name:"Aunty Hafsat Thrift",handle:"@aunty.hafsat.thrift",avatar:"https://i.pravatar.cc/150?img=44",category:"Thrift Wear",location:"Bwari, Abuja",rating:4.9,followers:"9.2K",online:true,verified:true,isHafsat:true},
+  {id:"v1",name:"Zara Lagos Store",handle:"@zaralagosnig",avatar:"https://i.pravatar.cc/150?img=47",category:"Fashion",location:"VI, Lagos",rating:4.9,followers:"18.4K",online:true,verified:true},
+  {id:"v2",name:"TechNest Abuja",handle:"@technest.ng",avatar:"https://i.pravatar.cc/150?img=33",category:"Electronics",location:"Wuse 2, Abuja",rating:4.7,followers:"9.1K",online:false,verified:true},
+  {id:"v3",name:"GlowSkin Beauty",handle:"@glowskin.ng",avatar:"https://i.pravatar.cc/150?img=23",category:"Beauty",location:"Ikeja, Lagos",rating:4.8,followers:"22.3K",online:true,verified:true},
+  {id:"v4",name:"Adire Collective",handle:"@adirecollect",avatar:"https://i.pravatar.cc/150?img=15",category:"Culture",location:"Ibadan",rating:5.0,followers:"5.8K",online:true,verified:false},
+  {id:"v5",name:"Mama Chidi Kitchen",handle:"@mamachidi",avatar:"https://i.pravatar.cc/150?img=8",category:"Food",location:"Lekki",rating:4.9,followers:"3.4K",online:true,verified:false},
+];
+
+const NEARBY = [
+  {id:1,vendor:ALL_VENDORS[0],dist:"0.2km",open:true,x:30,y:42},
+  {id:2,vendor:ALL_VENDORS[1],dist:"0.8km",open:true,x:56,y:37},
+  {id:3,vendor:ALL_VENDORS[2],dist:"1.3km",open:false,x:24,y:61},
+  {id:4,vendor:ALL_VENDORS[3],dist:"1.9km",open:true,x:68,y:55},
+  {id:5,vendor:ALL_VENDORS[4],dist:"2.6km",open:true,x:62,y:71},
+];
+
+const ORDERS_CUSTOMER = [
+  {id:"ML-8821",product:THRIFT_PRODUCTS[0],vendor:AUNTY_HAFSAT,status:2,date:"Mar 24, 2025",total:"₦8,500"},
+  {id:"ML-8734",product:THRIFT_PRODUCTS[1],vendor:AUNTY_HAFSAT,status:3,date:"Mar 20, 2025",total:"₦6,200"},
+  {id:"ML-8610",product:THRIFT_PRODUCTS[4],vendor:AUNTY_HAFSAT,status:3,date:"Mar 15, 2025",total:"₦12,000"},
+];
+
+const VENDOR_ORDERS_LIST = [
+  {id:"ML-9021",buyer:"Adaeze Nwosu",buyerAva:"https://i.pravatar.cc/40?img=56",product:THRIFT_PRODUCTS[0],status:2,total:"₦8,500",date:"Today"},
+  {id:"ML-9018",buyer:"Tunde Balogun",buyerAva:"https://i.pravatar.cc/40?img=15",product:THRIFT_PRODUCTS[1],status:3,total:"₦6,200",date:"Mar 24"},
+  {id:"ML-9014",buyer:"Ngozi Okafor",buyerAva:"https://i.pravatar.cc/40?img=16",product:THRIFT_PRODUCTS[3],status:1,total:"₦9,500",date:"Mar 23"},
+  {id:"ML-9008",buyer:"Emeka Styles",buyerAva:"https://i.pravatar.cc/40?img=17",product:THRIFT_PRODUCTS[2],status:3,total:"₦7,000",date:"Mar 22"},
+];
+
+const CHAT_MSGS = {
+  1:[
+    {id:1,from:"vendor",text:"Salam Adaeze! 🤩 Your Y2K jacket is packed and ready — smell fresh too!",time:"10:12 AM"},
+    {id:2,from:"vendor",text:"Take a look at what's coming your way:",time:"10:13 AM",product:THRIFT_PRODUCTS[0]},
+    {id:3,from:"me",text:"Aunty Hafsat!!! I'm so excited 😩🙌 When will it arrive?",time:"10:21 AM"},
+    {id:4,from:"vendor",text:"Already dispatched! Courier says today 3–6pm 🚚. I sprayed your special cologne on it 😄",time:"10:24 AM"},
+    {id:5,from:"vendor",text:"Your package is out for delivery! 🚚 Track am!",time:"Just now"},
+  ],
+  2:[
+    {id:1,from:"vendor",text:"Hello darling! 😊 What are you looking for today?",time:"9:00 AM"},
+    {id:2,from:"me",text:"Aunty do you have size 8 shoes?",time:"9:05 AM"},
+    {id:3,from:"vendor",text:"I just got fresh UK boots in size 8! Reserved for you ❤️",time:"9:10 AM"},
+  ]
+};
+
+const CHATS = [
+  {id:1,vendor:AUNTY_HAFSAT,orderId:"ML-8821",orderStatus:2,unread:3,lastMsg:"Your package is out for delivery! 🚚",time:"2m"},
+  {id:2,vendor:ALL_VENDORS[1],orderId:"ML-8734",orderStatus:1,unread:1,lastMsg:"Reserved for you ❤️",time:"1h"},
+];
+
+const STEP_LABELS = ["Confirmed","Packed","In Transit","Delivered"];
+
+// ═══════════ STATE ═══════════════════════════════════════════════
+const ST = {
+  liked:{},
+  likeCounts: Object.fromEntries([...THRIFT_PRODUCTS].map(p=>[p.id,p.likes])),
+  following:{vas:["vh1","v1"],cas:["vh1","v3"],va2:["vh1","v2"],ca2:["vh1","v1"]},
+  activePins:{cas:null,ca2:null},
+  chatMsgs:{
+    vas:JSON.parse(JSON.stringify(CHAT_MSGS)),
+    cas:JSON.parse(JSON.stringify(CHAT_MSGS)),
+    va2:JSON.parse(JSON.stringify(CHAT_MSGS)),
+    ca2:JSON.parse(JSON.stringify(CHAT_MSGS))
+  },
+  activeChat:{vas:null,cas:null,va2:null,ca2:null},
+  profileTab:{vas:"products",cas:"orders",va2:"products",ca2:"orders"},
+  followTab:{vas:"following",cas:"following",va2:"following",ca2:"following"},
+  storeTab:{cas:"all",ca2:"all"},
+};
+
+// ═══════════ NAV ═══════════════════════════════════════════════
+function navTo(sc, pageId) {
+  document.querySelectorAll(`#${sc} > .page`).forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById(pageId);
+  if(el) el.classList.add('active');
+  const name = pageId.replace(sc+'-','');
+  document.querySelectorAll(`#${sc}-nav .nav-item`).forEach(b=>{b.classList.remove('active');b.querySelector('.nav-icon-wrap')?.classList.remove('active');});
+  const nb = document.getElementById(`${sc}-nav-${name}`);
+  if(nb){nb.classList.add('active');nb.querySelector('.nav-icon-wrap')?.classList.add('active');}
+  if(name==='chat'){
+    const lv=document.getElementById(`${sc}-chat-list-view`);
+    const wv=document.getElementById(`${sc}-chat-window`);
+    if(lv)lv.style.display='block';
+    if(wv)wv.classList.add('hidden');
+    ST.activeChat[sc]=null;
+  }
+}
+
+function setView(v,btn){
+  document.querySelectorAll('.vbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.phone-wrap').forEach(p=>{
+    const dv=p.dataset.view||'';
+    p.style.display=(v==='all'||dv.includes(v))?'flex':'none';
+  });
+}
+
+// ═══════════ BUILDERS ═══════════════════════════════════════════
+
+function buildStories(id){
+  const el=document.getElementById(id);if(!el)return;
+  el.innerHTML=ALL_VENDORS.map(v=>`<div class="story-bubble"><div class="story-ring"><img class="story-img" src="${v.avatar}"></div><div class="story-name">${v.name.split(' ')[0]}</div></div>`).join('');
+}
+
+function hafImg(p){
+  // map thrift product images to representative urls
+  return p.img;
+}
+
+function buildFeedPosts(id,sc){
+  const el=document.getElementById(id);if(!el)return;
+  el.innerHTML=THRIFT_PRODUCTS.map(p=>`
+  <div class="post-card">
+    <div class="post-header">
+      <div class="ava-wrap"><img src="${AUNTY_HAFSAT.avatar}" class="ava" style="width:32px;height:32px;"><div class="online-dot"></div></div>
+      <div style="flex:1;">
+        <div class="post-vendor-name">${AUNTY_HAFSAT.name} <span style="color:var(--acc);font-size:10px;">✓</span> <span class="chip chip-org">Thrift</span></div>
+        <div class="post-vendor-loc">${AUNTY_HAFSAT.location} · ${p.category}</div>
+      </div>
+      <button class="btn btn-xs ${ST.following[sc]?.includes('vh1')?'btn-outline':'btn-primary'}" onclick="toggleFollow('${sc}','vh1',this)">${ST.following[sc]?.includes('vh1')?'✓ Following':'+ Follow'}</button>
+    </div>
+    <div class="post-img-wrap">
+      <img src="${p.img}" class="post-img" onclick="openModal('${sc}',${p.id})">
+      ${p.trending?'<div class="post-trending-badge"><span class="chip chip-pink">🔥 Trending</span></div>':''}
+      ${!p.inStock?'<div class="post-soldout-overlay"><span class="chip chip-mut">Sold Out</span></div>':''}
+    </div>
+    <div class="post-actions">
+      <button class="action-btn" onclick="toggleLike('${sc}',${p.id},this)" style="color:${ST.liked[sc+p.id]?'var(--pink)':'var(--sub)'}">
+        <span class="action-btn-icon">${ST.liked[sc+p.id]?'♥':'♡'}</span>
+        <span id="${sc}-lc-${p.id}">${ST.likeCounts[p.id].toLocaleString()}</span>
+      </button>
+      <button class="action-btn" style="color:var(--sub)"><span class="action-btn-icon">💬</span>${p.comments}</button>
+      <div style="flex:1;"></div>
+      <button class="btn btn-org btn-xs" onclick="openModal('${sc}',${p.id})">🛒 ${p.price}</button>
+    </div>
+    <div class="post-caption"><strong>${AUNTY_HAFSAT.name}</strong> ${p.title} ${p.inStock?'<span class="chip chip-grn">In Stock</span>':'<span class="chip chip-mut">Sold Out</span>'}</div>
+  </div>`).join('');
+}
+
+// ─ STORE FOLLOW PAGE ─
+function buildStorePage(contentId, sc){
+  const el=document.getElementById(contentId);if(!el)return;
+  el.innerHTML=`
+  <div class="store-follow-header">
+    <div style="font-family:var(--fh);font-size:13px;font-weight:800;">Discover & Follow Stores</div>
+    <div style="font-size:10px;color:var(--sub);margin-top:2px;">Find vendors you love and never miss a drop</div>
+    <div class="store-follow-search"><span style="font-size:14px;color:var(--mut);">🔍</span><input placeholder="Search stores, categories…" id="${sc}-store-search" oninput="filterStores('${sc}')"></div>
+  </div>
+  <div class="sfc-tabs" id="${sc}-sfc-tabs">
+    ${["All","Thrift","Fashion","Beauty","Electronics","Food","Culture"].map((c,i)=>`<button class="sfc-pill ${i===0?'active':''}" onclick="setStoreCatFilter('${sc}','${c}',this)">${c}</button>`).join('')}
+  </div>
+  <div class="page-scroll" style="flex:1;">
+    <div style="padding:12px 0 0;" id="${sc}-store-list">
+      ${buildStoreCards(sc)}
+    </div>
+  </div>`;
+}
+
+function buildStoreCards(sc){
+  return ALL_VENDORS.map(v=>`
+  <div class="store-card-full" id="${sc}-sc-${v.id}">
+    <div class="scf-cover ${v.isHafsat?'hafsat-cover':''}" style="${!v.isHafsat?`background:linear-gradient(135deg,#1a0533,#2d1052,#0e2050)`:``}">
+      <div class="scf-cover-overlay" style="background:radial-gradient(ellipse at 70% 40%,rgba(${v.isHafsat?'255,140,66':'155,110,243'},.25),transparent 70%);"></div>
+    </div>
+    <div class="scf-body">
+      <div class="scf-avatar-row">
+        <div class="ava-wrap"><img src="${v.avatar}" class="scf-avatar">${v.online?'<div class="online-dot"></div>':''}</div>
+        <button class="btn ${ST.following[sc]?.includes(v.id)?'btn-outline':'btn-primary'} btn-xs" onclick="toggleFollow('${sc}','${v.id}',this)" style="margin-bottom:4px;">
+          ${ST.following[sc]?.includes(v.id)?'✓ Following':'+ Follow'}
+        </button>
+      </div>
+      <div class="scf-name">${v.name} ${v.verified?'<span style="color:var(--acc);font-size:10px;">✓</span>':''} ${v.isHafsat?'<span class="hafsat-badge">Thrift Queen 👑</span>':''}</div>
+      <div class="scf-handle">${v.handle} · 📍 ${v.location}</div>
+      ${v.isHafsat?`<div class="scf-bio">Your favourite aunty for pre-loved fits! UK & US imports. Every piece cleaned & pressed ✨</div>`:`<div class="scf-bio">${v.category} vendor · Fast delivery nationwide</div>`}
+      <div class="scf-stats">
+        <div><div class="scf-stat-val">${v.followers}</div><div class="scf-stat-lbl">Followers</div></div>
+        <div><div class="scf-stat-val">⭐${v.rating}</div><div class="scf-stat-lbl">Rating</div></div>
+      </div>
+      <div class="scf-actions">
+        ${v.isHafsat?`<button class="btn btn-org btn-xs" onclick="${sc.startsWith('c')?'navTo':'navTo'}('${sc}','${sc}-storedetail');buildHafsatStoreDetail('${sc}-storedetail-content','${sc}')">View Store</button>`:
+        `<button class="btn btn-dark btn-xs" onclick="navTo('${sc}','${sc}-feed')">View Posts</button>`}
+        <button class="btn btn-outline btn-xs" onclick="navTo('${sc}','${sc}-chat')">💬 Message</button>
+        <span class="chip ${v.online?'chip-grn':'chip-mut'}">${v.online?'● Online':'○ Offline'}</span>
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+function setStoreCatFilter(sc, cat, btn){
+  document.querySelectorAll(`#${sc}-sfc-tabs .sfc-pill`).forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function filterStores(sc){}
+
+// ─ HAFSAT STORE DETAIL ─
+function buildHafsatStoreDetail(containerId, sc){
+  const el=document.getElementById(containerId);if(!el)return;
+  el.innerHTML=`
+  <div class="profile-cover hafsat-cover" style="height:100px;">
+    <div class="profile-cover-overlay" style="background:radial-gradient(ellipse at 70% 30%,rgba(255,140,66,.3),transparent 60%);"></div>
+    <div style="position:absolute;bottom:10px;right:12px;font-size:22px;">👗🧥✨</div>
+  </div>
+  <div class="profile-avatar-section">
+    <div class="profile-avatar-row">
+      <div style="position:relative;">
+        <img src="${AUNTY_HAFSAT.avatar}" class="profile-avatar">
+        <div class="vendor-online-dot"></div>
+      </div>
+      <div style="display:flex;gap:5px;margin-bottom:4px;">
+        <button class="btn ${ST.following[sc]?.includes('vh1')?'btn-outline':'btn-org'} btn-xs" onclick="toggleFollowByScope('${sc}','vh1',this)">
+          ${ST.following[sc]?.includes('vh1')?'✓ Following':'+ Follow Store'}
+        </button>
+        <button class="btn btn-dark btn-xs" onclick="navTo('${sc}','${sc}-chat')">💬 Chat</button>
+      </div>
+    </div>
+    <div class="profile-name">${AUNTY_HAFSAT.name} <span style="color:var(--acc);font-size:14px;">✓</span></div>
+    <div class="profile-handle">${AUNTY_HAFSAT.handle} · 📍 ${AUNTY_HAFSAT.location}</div>
+    <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;">
+      <span class="thrift-badge">👗 Thrift Wear</span>
+      <span class="chip chip-org">🇬🇧 UK Imports</span>
+      <span class="chip chip-org">🇺🇸 US Imports</span>
+    </div>
+    <div class="profile-bio">${AUNTY_HAFSAT.bio}</div>
+    <div style="display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;">
+      ${AUNTY_HAFSAT.badges.map(b=>`<span class="chip chip-gold">${b}</span>`).join('')}
+    </div>
+    <div class="profile-stats">
+      <div class="profile-stat"><div class="stat-val">${AUNTY_HAFSAT.followers}</div><div class="stat-lbl">Followers</div></div>
+      <div class="profile-stat"><div class="stat-val">${AUNTY_HAFSAT.products}</div><div class="stat-lbl">Items</div></div>
+      <div class="profile-stat"><div class="stat-val">⭐${AUNTY_HAFSAT.rating}</div><div class="stat-lbl">Rating</div></div>
+      <div class="profile-stat"><div class="stat-val">${AUNTY_HAFSAT.reviews}</div><div class="stat-lbl">Reviews</div></div>
+    </div>
+    <div style="margin-top:10px;background:rgba(255,140,66,.08);border:1px solid rgba(255,140,66,.3);border-radius:10px;padding:9px 11px;">
+      <div style="font-size:9px;color:var(--org);font-weight:700;text-transform:uppercase;letter-spacing:1px;">🔔 Aunty's Promise</div>
+      <div style="font-size:11px;color:var(--txt);margin-top:4px;line-height:1.5;">Every item is hand-picked, properly washed and ironed before dispatch. Quality guaranteed or full refund. Joined MarketLink ${AUNTY_HAFSAT.joinDate} 🙏</div>
+    </div>
+  </div>
+  <div class="tabs-row">
+    <button class="tab-btn active" onclick="switchHafsatTab('${sc}','items')">🛍 Items</button>
+    <button class="tab-btn" onclick="switchHafsatTab('${sc}','reviews')">⭐ Reviews</button>
+    <button class="tab-btn" onclick="switchHafsatTab('${sc}','about')">ℹ About</button>
+  </div>
+  <div id="${sc}-hafsat-tab-content">
+    ${buildHafsatItems(sc)}
+  </div>`;
+}
+
+function switchHafsatTab(sc, tab){
+  document.querySelectorAll(`#${sc}-storedetail .tab-btn`).forEach((b,i)=>{b.classList.toggle('active',['items','reviews','about'][i]===tab);});
+  const el=document.getElementById(`${sc}-hafsat-tab-content`);
+  if(!el)return;
+  if(tab==='items') el.innerHTML=buildHafsatItems(sc);
+  else if(tab==='reviews') el.innerHTML=buildHafsatReviews();
+  else el.innerHTML=buildHafsatAbout();
+}
+
+function buildHafsatItems(sc){
+  return `<div class="products-grid">${THRIFT_PRODUCTS.map(p=>`
+  <div class="product-card" onclick="openModal('${sc}',${p.id})">
+    <div class="product-card-img-wrap">
+      <img src="${p.img}" alt="">
+      ${!p.inStock?'<div class="post-soldout-overlay"><span class="chip chip-mut" style="font-size:9px;">Sold Out</span></div>':''}
+      ${p.trending?'<div style="position:absolute;top:5px;left:5px;"><span class="chip chip-pink">🔥</span></div>':''}
+    </div>
+    <div class="product-card-body">
+      <div class="product-card-name">${p.title}</div>
+      <div class="product-card-price">${p.price}</div>
+      <div class="product-card-meta">🛒 ${p.sold} sold · ♥ ${p.likes}</div>
+    </div>
+  </div>`).join('')}</div>`;
+}
+
+function buildHafsatReviews(){
+  return `<div style="padding:10px 13px;">
+  <div style="display:flex;align-items:center;gap:14px;padding:13px;background:var(--card);border-radius:11px;margin-bottom:11px;border:1px solid var(--bdr);">
+    <div style="text-align:center;"><div class="fh" style="font-family:var(--fh);font-size:36px;color:var(--gold);">4.9</div><div class="stars">★★★★★</div><div style="font-size:9px;color:var(--sub);margin-top:2px;">612 reviews</div></div>
+    <div style="flex:1;">${[5,4,3].map(s=>`<div style="display:flex;align-items:center;gap:5px;margin-bottom:4px;"><span style="font-size:9px;color:var(--sub);width:6px;">${s}</span><div style="flex:1;height:5px;background:var(--bdr);border-radius:3px;overflow:hidden;"><div style="height:100%;background:var(--gold);width:${s===5?'88%':s===4?'9%':'2%'};"></div></div></div>`).join('')}</div>
+  </div>
+  ${[
+    {name:"Adaeze N.",ava:"https://i.pravatar.cc/40?img=56",r:5,text:"Aunty Hafsat is the BEST! My jacket came pressed and smelling amazing 🧥❤️",date:"Mar 24"},
+    {name:"Bola K.",ava:"https://i.pravatar.cc/40?img=25",r:5,text:"I've ordered 5 times already. Quality is always top notch for thrift prices!",date:"Mar 18"},
+    {name:"Fatima A.",ava:"https://i.pravatar.cc/40?img=30",r:5,text:"My dress arrived same day! She packaged it beautifully. 10/10 vendor 👏",date:"Mar 10"},
+    {name:"Chisom O.",ava:"https://i.pravatar.cc/40?img=36",r:4,text:"Great items, fast delivery. The windbreaker was slightly faded but still nice.",date:"Mar 5"},
+  ].map(r=>`<div class="review-card"><div class="review-header"><img src="${r.ava}" class="ava" style="width:28px;height:28px;"><div style="flex:1;"><div style="font-size:11px;font-weight:700;">${r.name}</div><div style="font-size:9px;color:var(--sub);">${r.date}</div></div><div class="stars">${'★'.repeat(r.r)}</div></div><div class="review-text">${r.text}</div></div>`).join('')}
+  </div>`;
+}
+
+function buildHafsatAbout(){
+  return `<div style="padding:13px;">
+  <div style="background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:13px;margin-bottom:10px;">
+    <div style="font-size:12px;font-weight:700;margin-bottom:8px;">🏪 About the Store</div>
+    <div style="font-size:11px;color:var(--sub);line-height:1.6;">Aunty Hafsat Thrift Wear has been selling pre-loved fashion since 2022. Based in Bwari, Abuja, every piece is personally sourced from the UK and US, washed, ironed and quality-checked before listing.</div>
+  </div>
+  <div style="background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:13px;margin-bottom:10px;">
+    <div style="font-size:12px;font-weight:700;margin-bottom:8px;">📦 Shipping Policy</div>
+    ${[["Same-day Abuja","Orders before 2pm get same-day dispatch"],["Nationwide 2-3 days","GIG & DHL partnerships"],["Packaging","Items pressed + wrapped in tissue"],["Returns","7-day return policy — no hassle"]].map(([t,d])=>`<div style="display:flex;gap:8px;margin-bottom:7px;"><span style="color:var(--grn);font-size:12px;">✓</span><div><div style="font-size:11px;font-weight:600;">${t}</div><div style="font-size:10px;color:var(--sub);">${d}</div></div></div>`).join('')}
+  </div>
+  <div style="background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:13px;">
+    <div style="font-size:12px;font-weight:700;margin-bottom:8px;">📞 Contact</div>
+    <div style="font-size:11px;color:var(--sub);">Instagram: @aunty.hafsat.thrift</div>
+    <div style="font-size:11px;color:var(--sub);margin-top:3px;">WhatsApp: Via MarketLink Chat</div>
+  </div>
+  </div>`;
+}
+
+// ─ TRENDING ─
+function buildTrending(id, sc){
+  const el=document.getElementById(id);if(!el)return;
+  const trending=THRIFT_PRODUCTS.filter(p=>p.trending);
+  el.innerHTML=`
+  <div style="font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">🏆 Top Thrift Picks</div>
+  ${trending.map((p,i)=>`
+  <div class="trend-card" onclick="openModal('${sc}',${p.id})">
+    <div class="trend-bar" style="background:${i===0?'var(--gold)':i===1?'var(--org)':'var(--bdr)'}"></div>
+    <div class="trend-rank">#${i+1}</div>
+    <img src="${p.img}" class="trend-img">
+    <div class="trend-body">
+      <div class="trend-title">${p.title}</div>
+      <div class="trend-vendor-row"><img src="${AUNTY_HAFSAT.avatar}" class="trend-vendor-ava"><span class="trend-vendor-name">${AUNTY_HAFSAT.name}</span></div>
+      <div class="trend-stats"><span class="trend-stat">♥ ${p.likes.toLocaleString()}</span><span class="trend-stat">🛒 ${p.sold}</span></div>
+      <div class="trend-price">${p.price}</div>
+    </div>
+  </div>`).join('')}
+  <div style="font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin:11px 0 8px;">🏪 Trending Stores</div>
+  ${ALL_VENDORS.slice(0,4).map((v,i)=>`
+  <div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--bdr);">
+    <span style="font-family:var(--fh);font-size:16px;color:${i===0?'var(--gold)':'var(--mut)'};width:22px;">#${i+1}</span>
+    <div class="ava-wrap"><img src="${v.avatar}" class="ava" style="width:34px;height:34px;">${v.online?'<div class="online-dot"></div>':''}</div>
+    <div style="flex:1;"><div style="font-size:12px;font-weight:700;">${v.name}</div><div class="stars">★★★★★</div></div>
+    ${i===0?'<span>👑</span>':''}
+  </div>`).join('')}
+  <div style="font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin:11px 0 7px;">🏷️ Hot Tags</div>
+  <div style="display:flex;flex-wrap:wrap;gap:5px;padding-bottom:14px;">
+    ${["#thriftwear","#preloved","#y2k","#vintagefashion","#ukthrif","#abujafashion","#thriftqueen","#madeinnaija"].map(t=>`<span style="padding:4px 10px;border-radius:20px;font-size:10px;background:var(--card);border:1px solid var(--bdr);color:var(--sub);cursor:pointer;">${t}</span>`).join('')}
+  </div>`;
+}
+
+// ─ MAP ─
+function buildMap(areaId, listId, filtersId, sc){
+  const fEl=document.getElementById(filtersId);
+  if(fEl) fEl.innerHTML=["All","Thrift","Fashion","Electronics","Food","Beauty"].map((f,i)=>`<button class="filter-pill ${i===0?'active':''}" onclick="setFilterPill(this,'${filtersId}')">${f}</button>`).join('');
+  const mapEl=document.getElementById(areaId);if(!mapEl)return;
+  mapEl.innerHTML=`
+  <svg class="map-grid" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="gp${sc}" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M 35 0 L 0 0 0 35" fill="none" stroke="#5B8AF0" stroke-width=".5"/></pattern></defs><rect width="100%" height="100%" fill="url(#gp${sc})"/></svg>
+  <div class="map-pulse" style="left:42%;top:48%;">
+    <div class="pulse-ring" style="width:100px;height:100px;"></div>
+    <div class="pulse-ring" style="width:180px;height:180px;"></div>
+    <div class="pulse-ring" style="width:260px;height:260px;"></div>
+    <div class="you-dot"></div><div class="you-label">You</div>
+  </div>
+  ${NEARBY.map(s=>`
+  <div class="map-pin ${s.vendor.isHafsat?'hafsat-pin':''}" id="${sc}-pin-${s.id}" style="left:${s.x}%;top:${s.y}%;" onclick="activatePin('${sc}',${s.id})">
+    <div class="pin-bubble ${s.open?'pin-open':'pin-closed'}" style="${s.vendor.isHafsat?'border-color:var(--org)!important;':''}">
+      <img src="${s.vendor.avatar}" class="pin-ava">
+      <div><div class="pin-name">${s.vendor.name.split(' ')[0]}</div><div class="pin-status" style="color:${s.open?'var(--grn)':'var(--sub)'}">${s.open?'●':'○'} ${s.dist}</div></div>
+    </div>
+    <div class="pin-tail ${s.open?'pin-tail-open':'pin-tail-closed'}" style="${s.vendor.isHafsat?'border-top-color:var(--org)!important;':''}"></div>
+  </div>`).join('')}
+  <div class="map-popup hidden" id="${sc}-map-popup"></div>`;
+  const listEl=document.getElementById(listId);
+  if(listEl) listEl.innerHTML=NEARBY.map(s=>`
+  <div class="map-list-item" id="${sc}-mli-${s.id}" onclick="activatePin('${sc}',${s.id})">
+    <img src="${s.vendor.avatar}" class="map-store-ava">
+    <div style="flex:1;"><div style="font-size:11px;font-weight:600;">${s.vendor.name} ${s.vendor.isHafsat?'👑':''}</div><div style="font-size:9px;color:var(--sub);">${s.vendor.category} · ${s.dist}</div></div>
+    <span class="chip ${s.open?'chip-grn':'chip-mut'}">${s.open?'Open':'Closed'}</span>
+  </div>`).join('');
+}
+
+function activatePin(sc, pinId){
+  document.querySelectorAll(`[id^="${sc}-pin-"]`).forEach(p=>p.classList.remove('active-pin'));
+  document.querySelectorAll(`[id^="${sc}-mli-"]`).forEach(p=>p.classList.remove('active'));
+  document.getElementById(`${sc}-pin-${pinId}`)?.classList.add('active-pin');
+  document.getElementById(`${sc}-mli-${pinId}`)?.classList.add('active');
+  const s=NEARBY.find(x=>x.id===pinId);if(!s)return;
+  const popup=document.getElementById(`${sc}-map-popup`);if(!popup)return;
+  popup.classList.remove('hidden');
+  popup.innerHTML=`
+  <div style="display:flex;gap:9px;margin-bottom:8px;">
+    <img src="${s.vendor.avatar}" style="width:40px;height:40px;border-radius:9px;object-fit:cover;">
+    <div><div style="font-weight:700;font-size:12px;">${s.vendor.name} ${s.vendor.isHafsat?'👑':''}</div><div style="font-size:9px;color:var(--sub);">${s.vendor.category}</div><div style="font-size:9px;color:${s.open?'var(--grn)':'var(--sub)'};">${s.open?'● Open':'○ Closed'} · ${s.dist}</div></div>
+    <div style="margin-left:auto;font-size:11px;color:var(--gold);">⭐${s.vendor.rating}</div>
+  </div>
+  <div style="display:flex;gap:7px;">
+    <button class="btn btn-outline btn-xs btn-full" onclick="navTo('${sc}','${sc}-chat')">💬 Message</button>
+    ${s.vendor.isHafsat?`<button class="btn btn-org btn-xs btn-full" onclick="navTo('${sc}','${sc}-storedetail');buildHafsatStoreDetail('${sc}-storedetail-content','${sc}')">👗 View Store</button>`:`<button class="btn btn-primary btn-xs btn-full" onclick="navTo('${sc}','${sc}-feed')">🏪 Visit</button>`}
+  </div>`;
+}
+
+function setFilterPill(btn,containerId){
+  document.querySelectorAll(`#${containerId} .filter-pill`).forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ─ CHAT ─
+function buildChatList(containerId, aobId, sc){
+  const aob=document.getElementById(aobId);
+  if(aob) aob.innerHTML=`
+  <div class="active-order-banner">
+    <div class="aob-label">📦 Active Order · #ML-8821</div>
+    <div class="aob-title">Y2K Denim Jacket × 1 — ETA Today</div>
+    <div class="tracker-steps" style="margin-top:7px;">
+      ${STEP_LABELS.map((s,i)=>`<div class="t-step"><div class="t-dot ${i<2?'done':i===2?'current':'pending'}">${i<2?'✓':i===2?'🚚':''}</div><div class="t-label">${s}</div></div>${i<3?`<div class="t-line ${i<2?'done':'pending'}"></div>`:''}`).join('')}
+    </div>
+  </div>`;
+  const el=document.getElementById(containerId);if(!el)return;
+  el.innerHTML=CHATS.map(c=>`
+  <div class="chat-item" onclick="openChatWin('${sc}',${c.id})">
+    <div class="ava-wrap"><img src="${c.vendor.avatar}" class="ava" style="width:40px;height:40px;">${c.vendor.online?'<div class="online-dot"></div>':''}</div>
+    <div class="chat-item-info">
+      <div class="chat-item-name">${c.vendor.name} ${c.vendor.isHafsat?'👑':''}</div>
+      <div class="chat-item-msg">${c.lastMsg}</div>
+      <span class="order-tag">📦 #${c.orderId}</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;">
+      <div class="chat-item-time">${c.time}</div>
+      ${c.unread>0?`<div class="unread-badge">${c.unread}</div>`:''}
+    </div>
+  </div>`).join('');
+}
+
+function openChatWin(sc, chatId){
+  const chat=CHATS.find(c=>c.id===chatId);if(!chat)return;
+  ST.activeChat[sc]=chatId;
+  document.getElementById(`${sc}-chat-list-view`).style.display='none';
+  const wv=document.getElementById(`${sc}-chat-window`);
+  wv.classList.remove('hidden');
+  wv.innerHTML=`
+  <div class="top-bar">
+    <button class="back-btn" onclick="closeChatWin('${sc}')">‹</button>
+    <div class="ava-wrap"><img src="${chat.vendor.avatar}" class="ava" style="width:32px;height:32px;">${chat.vendor.online?'<div class="online-dot"></div>':''}</div>
+    <div style="flex:1;margin-left:7px;"><div style="font-size:12px;font-weight:700;">${chat.vendor.name} ${chat.vendor.isHafsat?'👑':''}</div><div style="font-size:9px;color:${chat.vendor.online?'var(--grn)':'var(--sub)'};">${chat.vendor.online?'● Online':'Last seen recently'}</div></div>
+    <div style="display:flex;gap:4px;">
+      <button style="background:var(--card);border:1px solid var(--bdr);border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;">📞</button>
+      <button style="background:var(--card);border:1px solid var(--bdr);border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;">📹</button>
+    </div>
+  </div>
+  <div class="tracker-strip">
+    <div class="tracker-label">📦 Order #${chat.orderId}</div>
+    <div class="tracker-steps">${STEP_LABELS.map((s,i)=>`<div class="t-step"><div class="t-dot ${i<chat.orderStatus?'done':i===chat.orderStatus?'current':'pending'}">${i<chat.orderStatus?'✓':i===chat.orderStatus?'🚚':i+1}</div><div class="t-label">${s}</div></div>${i<3?`<div class="t-line ${i<chat.orderStatus?'done':'pending'}"></div>`:''}`).join('')}</div>
+  </div>
+  <div class="messages-area" id="${sc}-msgs-${chatId}"></div>
+  <div class="chat-input-bar">
+    <button style="background:var(--card);border:1px solid var(--bdr);border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:12px;color:var(--sub);display:flex;align-items:center;justify-content:center;">📎</button>
+    <textarea class="chat-textarea" id="${sc}-chat-input" placeholder="Type a message…" rows="1" onkeydown="handleKey(event,'${sc}',${chatId})"></textarea>
+    <button class="send-btn" onclick="sendMsg('${sc}',${chatId})">➤</button>
+  </div>`;
+  renderMsgs(sc, chatId);
+}
+
+function renderMsgs(sc, chatId){
+  const area=document.getElementById(`${sc}-msgs-${chatId}`);if(!area)return;
+  const msgs=ST.chatMsgs[sc][chatId]||[];
+  const chat=CHATS.find(c=>c.id===chatId);
+  area.innerHTML=msgs.map(m=>`
+  <div class="msg-row ${m.from==='me'?'mine':'theirs'}">
+    <img src="${m.from==='me'?CUSTOMER_DATA.avatar:chat.vendor.avatar}" class="msg-ava">
+    <div>
+      <div class="msg-bubble">${m.text}</div>
+      ${m.product?`<div class="msg-product-card"><img src="${m.product.img}" class="msg-product-img"><div class="msg-product-body"><div class="msg-product-name">${m.product.title}</div><div class="msg-product-price">${m.product.price}</div></div></div>`:''}
+      <div class="msg-time">${m.time}</div>
+    </div>
+  </div>`).join('');
+  area.scrollTop=area.scrollHeight;
+}
+
+function closeChatWin(sc){
+  document.getElementById(`${sc}-chat-list-view`).style.display='block';
+  document.getElementById(`${sc}-chat-window`).classList.add('hidden');
+  ST.activeChat[sc]=null;
+}
+
+function handleKey(e,sc,chatId){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg(sc,chatId);}}
+
+function sendMsg(sc,chatId){
+  const inp=document.getElementById(`${sc}-chat-input`);if(!inp||!inp.value.trim())return;
+  const text=inp.value.trim();inp.value='';
+  if(!ST.chatMsgs[sc][chatId])ST.chatMsgs[sc][chatId]=[];
+  ST.chatMsgs[sc][chatId].push({id:Date.now(),from:'me',text,time:'Just now'});
+  renderMsgs(sc,chatId);
+  setTimeout(()=>{
+    const replies=["Yes darling! 😊 Anything for you!","Coming right up! 🚀","Let me check for you 🔍","Already packaged! 📦","Done! Check your order tab ✅"];
+    ST.chatMsgs[sc][chatId].push({id:Date.now()+1,from:'vendor',text:replies[Math.floor(Math.random()*replies.length)],time:'Just now'});
+    renderMsgs(sc,chatId);
+  },1000);
+}
+
+// ─ VENDOR PROFILE (Aunty Hafsat) ─
+function buildVendorProfile(containerId, sc){
+  const el=document.getElementById(containerId);if(!el)return;
+  const tab=ST.profileTab[sc]||'products';
+  el.innerHTML=`
+  <div class="profile-cover hafsat-cover" style="height:95px;">
+    <div class="profile-cover-overlay" style="background:radial-gradient(ellipse at 70% 30%,rgba(255,140,66,.3),transparent 60%);"></div>
+    <div style="position:absolute;bottom:8px;right:10px;font-size:20px;">👗🧥</div>
+  </div>
+  <div class="profile-avatar-section">
+    <div class="profile-avatar-row">
+      <div style="position:relative;"><img src="${AUNTY_HAFSAT.avatar}" class="profile-avatar"><div class="vendor-online-dot"></div></div>
+      <div style="display:flex;gap:4px;margin-bottom:4px;">
+        <button class="btn btn-dark btn-xs" onclick="buildSwitchMode('${sc}-switchmode-content','vendor');navTo('${sc}','${sc}-switchmode')">⇄ Switch Role</button>
+        <button class="btn btn-primary btn-xs" onclick="navTo('${sc}','${sc}-add')">＋ Add</button>
+      </div>
+    </div>
+    <div class="profile-name">${AUNTY_HAFSAT.name} <span style="color:var(--acc);font-size:13px;">✓</span> <span class="hafsat-badge">Thrift Queen 👑</span></div>
+    <div class="profile-handle">${AUNTY_HAFSAT.handle} · 📍 ${AUNTY_HAFSAT.location}</div>
+    <div style="margin-top:5px;display:flex;gap:4px;flex-wrap:wrap;"><span class="thrift-badge">👗 Thrift Wear</span><span class="chip chip-org">🇬🇧 UK Imports</span></div>
+    <div class="profile-bio">${AUNTY_HAFSAT.bio}</div>
+    <div style="display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;">${AUNTY_HAFSAT.badges.map(b=>`<span class="chip chip-gold">${b}</span>`).join('')}<span class="chip chip-pur">🏪 Vendor</span></div>
+    <div class="profile-stats">
+      <div class="profile-stat"><div class="stat-val">${AUNTY_HAFSAT.followers}</div><div class="stat-lbl">Followers</div></div>
+      <div class="profile-stat"><div class="stat-val">${AUNTY_HAFSAT.following}</div><div class="stat-lbl">Following</div></div>
+      <div class="profile-stat"><div class="stat-val">${AUNTY_HAFSAT.products}</div><div class="stat-lbl">Items</div></div>
+      <div class="profile-stat"><div class="stat-val">⭐${AUNTY_HAFSAT.rating}</div><div class="stat-lbl">Rating</div></div>
+      <div class="profile-stat"><div class="stat-val">${AUNTY_HAFSAT.sales}</div><div class="stat-lbl">Revenue</div></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;border-bottom:1px solid var(--bdr);">
+    ${[{icon:"👗",v:"203",l:"Items"},{icon:"⭐",v:"612",l:"Reviews"},{icon:"🚚",v:"99%",l:"On-time"}].map(s=>`<div style="padding:9px 0;display:flex;flex-direction:column;align-items:center;background:var(--card);gap:2px;"><span style="font-size:15px;">${s.icon}</span><span style="font-family:var(--fh);font-size:15px;font-weight:800;">${s.v}</span><span style="font-size:8px;color:var(--sub);">${s.l}</span></div>`).join('')}
+  </div>
+  <div class="tabs-row">
+    ${[["products","👗 Items"],["orders","📦 Orders"],["reviews","⭐ Reviews"],["analytics","📊 Stats"]].map(([t,l])=>`<button class="tab-btn ${tab===t?'active':''}" onclick="switchVendorTab('${sc}','${t}')">${l}</button>`).join('')}
+  </div>
+  <div id="${sc}-vprofile-tab"></div>`;
+  buildVendorTab(sc, tab);
+}
+
+function switchVendorTab(sc, tab){
+  ST.profileTab[sc]=tab;
+  document.querySelectorAll(`#${sc}-profile .tab-btn`).forEach(b=>{b.classList.toggle('active',b.textContent.includes(tab.charAt(0).toUpperCase()));});
+  buildVendorTab(sc, tab);
+}
+
+function buildVendorTab(sc, tab){
+  const el=document.getElementById(`${sc}-vprofile-tab`);if(!el)return;
+  if(tab==='products') el.innerHTML=`<div class="products-grid">${THRIFT_PRODUCTS.map(p=>`<div class="product-card" onclick="openModal('${sc}',${p.id})"><div class="product-card-img-wrap"><img src="${p.img}" alt="">${!p.inStock?'<div class="post-soldout-overlay"><span class="chip chip-mut" style="font-size:9px;">Sold Out</span></div>':''}${p.trending?'<div style="position:absolute;top:4px;left:4px;"><span class="chip chip-pink">🔥</span></div>':''}</div><div class="product-card-body"><div class="product-card-name">${p.title}</div><div class="product-card-price">${p.price}</div><div class="product-card-meta">🛒 ${p.sold} · ♥ ${p.likes}</div><div style="display:flex;gap:3px;margin-top:5px;"><button class="btn btn-dark btn-xs btn-full">✏</button><button class="btn btn-primary btn-xs btn-full" onclick="openModal('${sc}',${p.id})">👁</button></div></div></div>`).join('')}</div>`;
+  else if(tab==='orders') el.innerHTML=`<div style="padding:10px 13px;">${VENDOR_ORDERS_LIST.map(o=>`<div class="vendor-order-card"><div class="vo-header"><span class="vo-id">#${o.id}</span><span class="vo-date">${o.date}</span></div><div class="vo-body"><img src="${o.product.img}" class="order-thumb"><div style="flex:1;"><div class="order-info-name">${o.product.title}</div><div style="display:flex;align-items:center;gap:4px;margin-top:2px;"><img src="${o.buyerAva}" style="width:14px;height:14px;border-radius:50%;object-fit:cover;"><span style="font-size:9px;color:var(--sub);">${o.buyer}</span></div><div class="order-info-price">${o.total}</div></div><span class="chip ${o.status===3?'chip-grn':o.status===2?'chip-acc':'chip-gold'}">${STEP_LABELS[o.status]}</span></div><div class="order-steps">${STEP_LABELS.map((s,i)=>`<div class="order-step-dot ${i<=o.status?'done':'pend'}">${i<=o.status?'✓':''}</div>${i<3?`<div class="order-step-line ${i<o.status?'done':'pend'}"></div>`:''}`).join('')}</div><div class="order-actions"><button class="btn btn-outline btn-xs" onclick="navTo('${sc}','${sc}-chat')">💬 Chat</button>${o.status<3?`<button class="btn btn-primary btn-xs">📦 Update</button>`:'<span class="chip chip-grn">✓ Done</span>'}</div></div>`).join('')}</div>`;
+  else if(tab==='reviews') el.innerHTML=buildHafsatReviews();
+  else if(tab==='analytics') buildAnalytics(`${sc}-vprofile-tab`);
+}
+
+function buildVendorOrders(listId, filtersId, sc){
+  const fEl=document.getElementById(filtersId);
+  if(fEl) fEl.innerHTML=["All","Pending","Packed","In Transit","Done"].map((f,i)=>`<button class="filter-pill ${i===0?'active':''}" onclick="setFilterPill(this,'${filtersId}')">${f}</button>`).join('');
+  const el=document.getElementById(listId);if(!el)return;
+  el.innerHTML=VENDOR_ORDERS_LIST.map(o=>`
+  <div class="vendor-order-card">
+    <div class="vo-header"><span class="vo-id">#${o.id}</span><span class="vo-date">${o.date}</span></div>
+    <div class="vo-body"><img src="${o.product.img}" class="order-thumb"><div style="flex:1;"><div class="order-info-name">${o.product.title}</div><div style="display:flex;align-items:center;gap:4px;margin-top:2px;"><img src="${o.buyerAva}" style="width:14px;height:14px;border-radius:50%;object-fit:cover;"><span style="font-size:9px;color:var(--sub);">${o.buyer}</span></div><div class="order-info-price">${o.total}</div></div><span class="chip ${o.status===3?'chip-grn':o.status===2?'chip-acc':'chip-gold'}">${STEP_LABELS[o.status]}</span></div>
+    <div class="order-steps">${STEP_LABELS.map((s,i)=>`<div class="order-step-dot ${i<=o.status?'done':'pend'}">${i<=o.status?'✓':''}</div>${i<3?`<div class="order-step-line ${i<o.status?'done':'pend'}"></div>`:''}`).join('')}</div>
+    <div class="order-actions"><button class="btn btn-outline btn-xs" onclick="navTo('${sc}','${sc}-chat')">💬 Chat</button>${o.status<3?`<button class="btn btn-primary btn-xs">📦 Update</button>`:'<span class="chip chip-grn">✓ Done</span>'}</div>
+  </div>`).join('');
+}
+
+function buildAnalytics(containerId){
+  const el=document.getElementById(containerId);if(!el)return;
+  el.innerHTML=`
+  <div class="kpi-grid">${[{icon:"💰",v:"₦6.8M",l:"Revenue",d:"+18%",c:"var(--gold)"},{icon:"🛒",v:"1,203",l:"Orders",d:"+12%",c:"var(--grn)"},{icon:"👁",v:"42.1K",l:"Views",d:"+31%",c:"var(--acc)"},{icon:"⭐",v:"4.9",l:"Rating",d:"+0.1",c:"var(--pur)"}].map(s=>`<div class="kpi-card"><div class="kpi-icon">${s.icon}</div><div class="kpi-val" style="color:${s.c};">${s.v}</div><div class="kpi-footer"><span class="kpi-lbl">${s.l}</span><span class="kpi-delta">${s.d}</span></div></div>`).join('')}</div>
+  <div style="padding:12px 13px 0;">
+    <div style="background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:11px;">
+      <div style="font-size:11px;font-weight:700;margin-bottom:8px;">📈 Weekly Sales</div>
+      <div class="bars">${[38,55,48,72,90,68,85].map((h,i)=>`<div class="bar-col"><div class="bar-fill" style="height:${h}%;background:linear-gradient(180deg,var(--org),var(--gold));"></div><div class="bar-day">${["M","T","W","T","F","S","S"][i]}</div></div>`).join('')}</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--bdr);border-radius:11px;padding:11px;margin-top:10px;margin-bottom:13px;">
+      <div style="font-size:11px;font-weight:700;margin-bottom:8px;">🔥 Best Thrift Picks</div>
+      ${THRIFT_PRODUCTS.sort((a,b)=>b.sold-a.sold).slice(0,4).map((p,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bdr);"><span style="font-family:var(--fh);font-size:13px;color:var(--mut);width:18px;">#${i+1}</span><img src="${p.img}" style="width:28px;height:28px;border-radius:7px;object-fit:cover;"><div style="flex:1;"><div style="font-size:10px;font-weight:600;">${p.title}</div><div style="font-size:8px;color:var(--sub);">${p.sold} sold</div></div><div style="font-family:var(--fh);font-size:11px;color:var(--gold);">${p.price}</div></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildAddForm(containerId){
+  const el=document.getElementById(containerId);if(!el)return;
+  el.innerHTML=`
+  <div class="upload-area"><span style="font-size:30px;">📷</span><span style="font-size:11px;color:var(--sub);">Add thrift item photos</span><span style="font-size:9px;color:var(--mut);">Up to 6 photos · Before & after cleaning</span></div>
+  ${[{l:"Item Title",pl:"e.g. Y2K Denim Jacket (UK 10)"},{l:"Price (₦)",pl:"e.g. 8500"}].map(f=>`<div style="margin-bottom:11px;"><div class="form-label">${f.l}</div><input class="form-input" placeholder="${f.pl}"></div>`).join('')}
+  <div style="margin-bottom:11px;"><div class="form-label">Category</div><div class="cat-pills">${["Jackets","Dresses","Tops","Trousers","Shoes","Bags","Sets"].map((c,i)=>`<button class="cat-pill ${i===0?'selected':''}" onclick="selectCat(this)">${c}</button>`).join('')}</div></div>
+  <div style="margin-bottom:11px;"><div class="form-label">Condition</div><div class="cat-pills">${["Like New","Good","Fair"].map((c,i)=>`<button class="cat-pill ${i===0?'selected':''}" onclick="selectCatGroup(this, 'condition')">${c}</button>`).join('')}</div></div>
+  <div style="margin-bottom:11px;"><div class="form-label">Size</div><input class="form-input" placeholder="e.g. UK 10, M, US 8"></div>
+  <div style="margin-bottom:11px;"><div class="form-label">Description</div><textarea class="form-textarea" placeholder="Where from, condition details, measurements…" rows="3"></textarea></div>
+  <button class="btn btn-org btn-md btn-full" onclick="">🛍 List Thrift Item</button>`;
+}
+
+function selectCat(btn){btn.closest('.cat-pills').querySelectorAll('.cat-pill').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
+function selectCatGroup(btn){btn.closest('.cat-pills').querySelectorAll('.cat-pill').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
+
+// ─ CUSTOMER PROFILE ─
+function buildCustomerProfile(containerId, sc){
+  const el=document.getElementById(containerId);if(!el)return;
+  const tab=ST.profileTab[sc]||'orders';
+  el.innerHTML=`
+  <div class="profile-cover" style="background:${CUSTOMER_DATA.cover};height:95px;"><div class="profile-cover-overlay" style="background:radial-gradient(ellipse at 30% 60%,rgba(91,138,240,.2),transparent 70%);"></div></div>
+  <div class="profile-avatar-section">
+    <div class="profile-avatar-row">
+      <img src="${CUSTOMER_DATA.avatar}" class="profile-avatar">
+      <div style="display:flex;gap:4px;margin-bottom:4px;">
+        <button class="btn btn-dark btn-xs" onclick="buildSwitchMode('${sc}-switchmode-content','customer');navTo('${sc}','${sc}-switchmode')">⇄ Switch to Vendor</button>
+        <button class="btn btn-primary btn-xs">✏ Edit</button>
+      </div>
+    </div>
+    <div class="profile-name">${CUSTOMER_DATA.name} ${CUSTOMER_DATA.online?'<span style="width:7px;height:7px;border-radius:50%;background:var(--grn);display:inline-block;"></span>':''}</div>
+    <div class="profile-handle">${CUSTOMER_DATA.handle} · 📍 ${CUSTOMER_DATA.location}</div>
+    <div class="profile-bio">${CUSTOMER_DATA.bio}</div>
+    <div style="display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;">${CUSTOMER_DATA.badges.map(b=>`<span class="chip chip-acc">${b}</span>`).join('')}<span class="chip chip-grn">👤 Customer</span></div>
+    <div class="profile-stats">
+      <div class="profile-stat"><div class="stat-val">${CUSTOMER_DATA.followers}</div><div class="stat-lbl">Followers</div></div>
+      <div class="profile-stat"><div class="stat-val">${CUSTOMER_DATA.following}</div><div class="stat-lbl">Following</div></div>
+      <div class="profile-stat"><div class="stat-val">${CUSTOMER_DATA.purchases}</div><div class="stat-lbl">Orders</div></div>
+      <div class="profile-stat"><div class="stat-val">⭐${CUSTOMER_DATA.rating}</div><div class="stat-lbl">Rating</div></div>
+      <div class="profile-stat"><div class="stat-val">${CUSTOMER_DATA.spent}</div><div class="stat-lbl">Spent</div></div>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:9px;">
+      <button class="btn btn-outline btn-xs" onclick="navTo('${sc}','${sc}-following')">👥 Network</button>
+      <button class="btn btn-primary btn-xs" onclick="navTo('${sc}','${sc}-stores')">🏪 Browse Stores</button>
+    </div>
+  </div>
+  <div class="tabs-row">
+    ${[["orders","📦 Orders"],["wishlist","♥ Saved"],["reviews","⭐ Reviews"]].map(([t,l])=>`<button class="tab-btn ${tab===t?'active':''}" onclick="switchCustomerTab('${sc}','${t}')">${l}</button>`).join('')}
+  </div>
+  <div id="${sc}-cprofile-tab"></div>`;
+  buildCustomerTab(sc, tab);
+}
+
+function switchCustomerTab(sc, tab){
+  ST.profileTab[sc]=tab;
+  document.querySelectorAll(`#${sc}-profile .tab-btn`).forEach(b=>{b.classList.toggle('active',b.textContent.includes(tab.charAt(0).toUpperCase()));});
+  buildCustomerTab(sc, tab);
+}
+
+function buildCustomerTab(sc, tab){
+  const el=document.getElementById(`${sc}-cprofile-tab`);if(!el)return;
+  if(tab==='orders') el.innerHTML=`<div style="padding:9px 13px;">${ORDERS_CUSTOMER.map(o=>`<div class="order-card"><div class="order-card-inner"><img src="${o.product.img}" class="order-thumb"><div style="flex:1;"><div class="order-info-name">${o.product.title}</div><div class="order-info-sub">${o.vendor.name} · ${o.date}</div><div class="order-info-price">${o.total}</div></div><span class="chip ${o.status===3?'chip-grn':o.status===2?'chip-acc':'chip-gold'}">${o.status===3?'Delivered':o.status===2?'In Transit':'Packed'}</span></div><div class="order-steps">${STEP_LABELS.map((s,i)=>`<div class="order-step-dot ${i<=o.status?'done':'pend'}">${i<=o.status?'✓':''}</div>${i<3?`<div class="order-step-line ${i<o.status?'done':'pend'}"></div>`:''}`).join('')}</div><div class="order-actions"><button class="btn btn-outline btn-xs" onclick="navTo('${sc}','${sc}-chat')">💬 Vendor</button>${o.status===3?'<button class="btn btn-gold btn-xs">⭐ Review</button>':''}</div></div>`).join('')}</div>`;
+  else if(tab==='wishlist') el.innerHTML=`<div class="products-grid">${THRIFT_PRODUCTS.slice(0,4).map(p=>`<div class="product-card" onclick="openModal('${sc}',${p.id})"><img src="${p.img}" alt=""><div class="product-card-body"><div class="product-card-name">${p.title}</div><div class="product-card-price">${p.price}</div><button class="btn btn-org btn-xs btn-full" style="margin-top:5px;">Buy Now</button></div></div>`).join('')}</div>`;
+  else if(tab==='reviews') el.innerHTML=`<div style="padding:9px 13px;">${[{vendor:AUNTY_HAFSAT,product:"Y2K Denim Jacket",r:5,text:"Aunty Hafsat is amazing! My jacket was pristine 🧥❤️",date:"Mar 24"},{vendor:ALL_VENDORS[1],product:"Linen Trouser Set",r:5,text:"Great quality for the price. Will buy again 100%",date:"Mar 18"}].map(rv=>`<div class="review-card"><div class="review-header"><img src="${rv.vendor.avatar}" class="ava" style="width:28px;height:28px;"><div style="flex:1;"><div style="font-size:11px;font-weight:700;">${rv.vendor.name}</div><div style="font-size:9px;color:var(--sub);">${rv.product} · ${rv.date}</div></div><div class="stars">${'★'.repeat(rv.r)}</div></div><div class="review-text">${rv.text}</div></div>`).join('')}</div>`;
+}
+
+// ─ SWITCH MODE PAGE ─
+function buildSwitchMode(containerId, currentRole){
+  const el=document.getElementById(containerId);if(!el)return;
+  const isVendor=currentRole==='vendor';
+  el.innerHTML=`
+  <div style="text-align:center;padding:20px 0 14px;">
+    <div style="font-size:40px;margin-bottom:8px;">${isVendor?'👗':'🏪'}</div>
+    <div style="font-family:var(--fh);font-size:18px;font-weight:800;">You're currently a</div>
+    <div style="font-family:var(--fh);font-size:22px;font-weight:800;color:${isVendor?'var(--pur)':'var(--acc)'};">${isVendor?'🏪 Vendor':'👤 Customer'}</div>
+  </div>
+  <div class="role-switch-banner ${isVendor?'rsb-customer':'rsb-vendor'}" style="margin-bottom:12px;">
+    <div class="rsb-icon">${isVendor?'👤':'🏪'}</div>
+    <div style="flex:1;">
+      <div class="rsb-title">Switch to ${isVendor?'Customer':'Vendor'} Mode</div>
+      <div class="rsb-sub">${isVendor?'Browse products, follow stores, track your orders':'Sell your items, manage orders & analytics'}</div>
+    </div>
+  </div>
+  <div style="background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:13px;margin-bottom:10px;">
+    <div style="font-size:11px;font-weight:700;margin-bottom:9px;">As a ${isVendor?'Customer':'Vendor'} you can:</div>
+    ${(isVendor?["Browse 1000s of products","Follow your favourite stores","Track orders in real-time","Chat directly with vendors","Save items to wishlist"]:["List your products for sale","Manage incoming orders","Chat with your buyers","View detailed analytics","Reach thousands of buyers"]).map(f=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:11px;"><span style="color:var(--grn);">✓</span>${f}</div>`).join('')}
+  </div>
+  <button class="btn ${isVendor?'btn-primary':'btn-pur'} btn-md btn-full" style="margin-bottom:8px;" onclick="alert('Switched! In the real app this would reload your dashboard.')">⇄ Switch to ${isVendor?'Customer':'Vendor'} Mode</button>
+  <button class="btn btn-dark btn-md btn-full">Keep Current Mode</button>`;
+}
+
+// ─ FOLLOWING ─
+function buildFollowing(tabsId, contentId, sc){
+  const el=document.getElementById(tabsId);if(!el)return;
+  const fCount=(ST.following[sc]||[]).length;
+  el.innerHTML=[["following",`Following (${fCount})`],["followers","Followers"],["discover","Discover"]].map(([id,lbl])=>`<button class="tab-btn ${ST.followTab[sc]===id?'active':''}" onclick="switchFollowTab('${sc}','${id}')">${lbl}</button>`).join('');
+  buildFollowContent(sc);
+}
+
+function switchFollowTab(sc, tab){
+  ST.followTab[sc]=tab;
+  buildFollowing(`${sc}-ftabs`,`${sc}-fcontent`,sc);
+}
+
+function buildFollowContent(sc){
+  const el=document.getElementById(`${sc}-fcontent`);if(!el)return;
+  const tab=ST.followTab[sc];
+  let vendors = tab==='following' ? ALL_VENDORS.filter(v=>(ST.following[sc]||[]).includes(v.id))
+    : tab==='discover' ? ALL_VENDORS : ALL_VENDORS.slice(0,4);
+  if(tab==='following'&&vendors.length===0){
+    el.innerHTML=`<div style="text-align:center;padding:36px;color:var(--mut);"><div style="font-size:30px;margin-bottom:7px;">◎</div><div style="margin-bottom:10px;font-size:12px;">Not following anyone yet</div><button class="btn btn-primary btn-sm" onclick="switchFollowTab('${sc}','discover')">Discover Stores</button></div>`;
+    return;
+  }
+  el.innerHTML=vendors.map(v=>`
+  <div class="follow-card">
+    <div class="ava-wrap"><img src="${v.avatar}" class="ava" style="width:40px;height:40px;">${v.online?'<div class="online-dot"></div>':''}</div>
+    <div style="flex:1;">
+      <div style="display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;">${v.name}${v.verified?'<span style="color:var(--acc);font-size:9px;">✓</span>':''}${v.isHafsat?'<span class="hafsat-badge">👑</span>':''}</div>
+      <div style="font-size:10px;color:var(--sub);">${v.category} · 📍 ${v.location}</div>
+      <div style="font-size:9px;color:var(--sub);">👥 ${v.followers} · ⭐${v.rating}</div>
+    </div>
+    <button class="btn ${(ST.following[sc]||[]).includes(v.id)?'btn-outline':'btn-primary'} btn-xs" onclick="toggleFollow('${sc}','${v.id}',this)">
+      ${(ST.following[sc]||[]).includes(v.id)?'Unfollow':'+ Follow'}
+    </button>
+  </div>`).join('');
+}
+
+// ─ MODAL ─
+function openModal(sc, productId){
+  const p=THRIFT_PRODUCTS.find(x=>x.id===productId);if(!p)return;
+  const modal=document.getElementById(`${sc}-modal`);if(!modal)return;
+  document.getElementById(`${sc}-modal-img`).src=p.img;
+  document.getElementById(`${sc}-modal-title`).textContent=p.title;
+  document.getElementById(`${sc}-modal-price`).textContent=p.price;
+  document.getElementById(`${sc}-modal-chips`).innerHTML=`${p.inStock?'<span class="chip chip-grn">✓ In Stock</span>':'<span class="chip chip-mut">Sold Out</span>'}${p.trending?'<span class="chip chip-pink">🔥 Trending</span>':''}<span class="chip chip-acc">♥ ${p.likes.toLocaleString()}</span><span class="chip chip-gold">🛒 ${p.sold} sold</span>`;
+  document.getElementById(`${sc}-modal-vendor`).innerHTML=`<img src="${AUNTY_HAFSAT.avatar}" class="ava" style="width:32px;height:32px;"><div style="flex:1;"><div class="vendor-info-name">${AUNTY_HAFSAT.name} 👑</div><div class="vendor-info-sub">⭐${AUNTY_HAFSAT.rating} · ${AUNTY_HAFSAT.followers} followers · Thrift Queen</div></div>`;
+  modal.classList.add('open');
+}
+
+function closeModal(id){document.getElementById(id)?.classList.remove('open');}
+
+// ─ INTERACTIONS ─
+function toggleLike(sc, productId, btn){
+  const key=sc+productId;const was=ST.liked[key];
+  ST.liked[key]=!was;
+  ST.likeCounts[productId]=was?ST.likeCounts[productId]-1:ST.likeCounts[productId]+1;
+  document.getElementById(`${sc}-lc-${productId}`)?.textContent.includes('') && (document.getElementById(`${sc}-lc-${productId}`).textContent=ST.likeCounts[productId].toLocaleString());
+  btn.style.color=ST.liked[key]?'var(--pink)':'var(--sub)';
+  btn.querySelector('.action-btn-icon').textContent=ST.liked[key]?'♥':'♡';
+  // update count
+  const countEl=document.getElementById(`${sc}-lc-${productId}`);
+  if(countEl)countEl.textContent=ST.likeCounts[productId].toLocaleString();
+}
+
+function toggleFollow(sc, vendorId, btn){
+  if(!ST.following[sc])ST.following[sc]=[];
+  const idx=ST.following[sc].indexOf(vendorId);
+  if(idx>-1){ST.following[sc].splice(idx,1);btn.className=btn.className.replace('btn-outline','btn-primary').replace('btn-primary','btn-outline');btn.textContent='+ Follow';}
+  else{ST.following[sc].push(vendorId);btn.className=btn.className.replace('btn-primary','btn-outline');btn.textContent='✓ Following';}
+}
+
+function toggleFollowByScope(sc, vendorId, btn){toggleFollow(sc,vendorId,btn);}
+
+function setPeriod(sc, period){}
+
+// ═══════════ INIT ═══════════════════════════════════════════════
+function initPhone(sc, role){
+  buildStories(`${sc}-stories`);
+  buildFeedPosts(`${sc}-feed-posts`, sc);
+  buildChatList(`${sc}-chat-list`, `${sc}-aob`, sc);
+  buildFollowing(`${sc}-ftabs`, `${sc}-fcontent`, sc);
+  if(role==='vendor'){
+    buildVendorProfile(`${sc}-profile-content`, sc);
+    buildVendorOrders(`${sc}-orders-list`, `${sc}-order-filters`, sc);
+    buildAddForm(`${sc}-add-form`);
+    buildAnalytics(`${sc}-analytics-content`);
+  } else {
+    buildCustomerProfile(`${sc}-profile-content`, sc);
+    buildTrending(`${sc}-trending-content`, sc);
+    buildMap(`${sc}-map-area`, `${sc}-map-list`, `${sc}-map-filters`, sc);
+    buildStorePage(`${sc}-stores-content`, sc);
+    // build hafsat detail in advance
+    buildHafsatStoreDetail(`${sc}-storedetail-content`, sc);
+  }
+}
+
+initPhone('vas','vendor');
+initPhone('cas','customer');
+initPhone('va2','vendor');
+initPhone('ca2','customer');
+</script>
+</body>
+</html>

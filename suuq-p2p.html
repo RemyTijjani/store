@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suuq — P2P African Social Commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF7F2; --surf:#FFFFFF; --card:#FFFCF8; --card2:#F5EDE0;
+  --bdr:#E8DDD0; --bdr2:#D4C4B0;
+  --ink:#1C1008; --ink2:#3D2E1E; --sub:#7A6555; --mut:#B8A898;
+  --acc:#C84B31;   /* terracotta red */
+  --acc2:#E8864E;  /* amber */
+  --grn:#2E7D52;   /* forest green */
+  --gold:#C49A1A;  /* warm gold */
+  --pur:#6B3FA0;   /* deep purple */
+  --sky:#1A6B8A;   /* teal */
+  --pink:#C4345A;  /* rose */
+  --fh:'Playfair Display',serif;
+  --fb:'Plus Jakarta Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--fb);overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:3px;}
+
+/* ─ DESKTOP SHELL ─ */
+.desktop{min-height:100vh;display:flex;flex-direction:column;}
+.top-header{padding:16px 28px;border-bottom:2px solid var(--ink);background:var(--ink);display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.logo-mark{width:38px;height:38px;border-radius:0;background:var(--acc);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:900;font-size:16px;color:#fff;flex-shrink:0;transform:rotate(-2deg);}
+.app-title{font-family:var(--fh);font-size:22px;font-weight:900;letter-spacing:-.5px;color:#fff;font-style:italic;}
+.app-sub{font-size:11px;color:rgba(255,255,255,.5);margin-top:1px;}
+.view-btns{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;}
+.vbtn{padding:6px 14px;border-radius:0;border:1px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.6);font-size:11px;font-weight:600;cursor:pointer;font-family:var(--fb);transition:all .2s;letter-spacing:.5px;text-transform:uppercase;}
+.vbtn.active{background:#fff;border-color:#fff;color:var(--ink);}
+.legend{padding:10px 28px;border-bottom:1px solid var(--bdr2);display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:var(--card2);}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub);}
+.leg-dot{width:7px;height:7px;border-radius:2px;}
+.phones-stage{padding:32px 28px;display:flex;gap:28px;justify-content:center;flex-wrap:wrap;background:var(--bg);}
+
+/* ─ PHONE FRAME ─ */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.phone-label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink2);}
+.phone-role-dot{width:7px;height:7px;border-radius:2px;}
+.platform-badge{padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:.5px;}
+.phone-frame{width:295px;height:615px;border-radius:44px;position:relative;flex-shrink:0;}
+.phone-frame.ios{background:linear-gradient(145deg,#E8E0D8,#D4C8BC);box-shadow:0 0 0 2px #C8BCB0,0 0 0 4px #B8ACA0,0 40px 80px rgba(28,16,8,.35),inset 0 1px 0 rgba(255,255,255,.5);}
+.phone-frame.android{background:linear-gradient(145deg,#2A2420,#1A1410);box-shadow:0 0 0 1px #3A2E28,0 0 0 3px #100C08,0 40px 80px rgba(28,16,8,.4);border-radius:32px;}
+.ios-notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:106px;height:26px;background:#1A1410;border-radius:15px;z-index:30;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;gap:5px;}
+.ios-notch .cam-dot{width:8px;height:8px;border-radius:50%;background:#2A2420;border:1px solid #3A3430;}
+.ios-notch .cam-big{width:11px;height:11px;border-radius:50%;background:#2A2420;border:1px solid #3A3430;}
+.and-cam{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#2A2420;border:1px solid #3A3028;z-index:30;}
+.ios .btn-vol1{position:absolute;left:-3px;top:85px;width:3px;height:25px;background:#C8BCB0;border-radius:3px 0 0 3px;}
+.ios .btn-vol2{position:absolute;left:-3px;top:122px;width:3px;height:42px;background:#C8BCB0;border-radius:3px 0 0 3px;}
+.ios .btn-vol3{position:absolute;left:-3px;top:178px;width:3px;height:42px;background:#C8BCB0;border-radius:3px 0 0 3px;}
+.ios .btn-pwr{position:absolute;right:-3px;top:132px;width:3px;height:64px;background:#C8BCB0;border-radius:0 3px 3px 0;}
+.android .btn-pwr{position:absolute;right:-2px;top:115px;width:2px;height:44px;background:#3A3028;border-radius:0 2px 2px 0;}
+.android .btn-vol{position:absolute;right:-2px;top:172px;width:2px;height:28px;background:#3A3028;border-radius:0 2px 2px 0;}
+.phone-screen{position:absolute;top:10px;left:10px;right:10px;bottom:10px;border-radius:36px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;}
+.android .phone-screen{top:7px;left:5px;right:5px;bottom:7px;border-radius:26px;}
+.status-bar{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;flex-shrink:0;font-size:11px;font-weight:700;color:var(--ink);}
+.status-bar.android{height:24px;}
+.status-icons{display:flex;gap:4px;align-items:center;font-size:10px;color:var(--ink2);}
+.home-indicator{height:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.home-bar{width:88px;height:4px;border-radius:2px;background:var(--bdr2);}
+.app-screen{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+.page{display:none;flex-direction:column;height:100%;}
+.page.active{display:flex;}
+.page-scroll{flex:1;overflow-y:auto;scrollbar-width:none;}
+.page-scroll::-webkit-scrollbar{display:none;}
+
+/* ─ BOTTOM NAV ─ */
+.bottom-nav{display:flex;background:var(--ink);flex-shrink:0;}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 4px;background:none;border:none;cursor:pointer;position:relative;}
+.nav-icon-wrap{width:30px;height:30px;border-radius:0;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s;}
+.nav-icon-wrap.active{background:var(--acc);}
+.nav-lbl{font-size:8px;font-weight:700;font-family:var(--fb);color:rgba(255,255,255,.4);transition:color .2s;text-transform:uppercase;letter-spacing:.5px;}
+.nav-item.active .nav-lbl{color:var(--acc);}
+.nav-badge{position:absolute;top:4px;right:calc(50% - 19px);width:12px;height:12px;border-radius:50%;background:var(--acc);color:#fff;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+/* ─ SHARED UI ─ */
+.top-bar{padding:10px 14px;display:flex;align-items:center;gap:8px;background:var(--surf);border-bottom:1px solid var(--bdr);flex-shrink:0;}
+.top-bar-title{font-family:var(--fh);font-size:16px;font-weight:800;flex:1;color:var(--ink);letter-spacing:-.3px;}
+.back-btn{background:none;border:none;color:var(--sub);font-size:22px;cursor:pointer;line-height:1;padding:0 3px;}
+.icon-btn{background:var(--card2);border:1px solid var(--bdr);border-radius:0;width:28px;height:28px;cursor:pointer;color:var(--sub);font-size:12px;display:flex;align-items:center;justify-content:center;position:relative;}
+.chip{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:2px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;}
+.chip-acc{color:var(--acc);background:rgba(200,75,49,.1);border:1px solid rgba(200,75,49,.2);}
+.chip-gold{color:var(--gold);background:rgba(196,154,26,.1);border:1px solid rgba(196,154,26,.2);}
+.chip-grn{color:var(--grn);background:rgba(46,125,82,.1);border:1px solid rgba(46,125,82,.2);}
+.chip-pink{color:var(--pink);background:rgba(196,52,90,.1);border:1px solid rgba(196,52,90,.2);}
+.chip-pur{color:var(--pur);background:rgba(107,63,160,.1);border:1px solid rgba(107,63,160,.2);}
+.chip-mut{color:var(--sub);background:rgba(122,101,85,.08);border:1px solid rgba(122,101,85,.15);}
+.chip-sky{color:var(--sky);background:rgba(26,107,138,.1);border:1px solid rgba(26,107,138,.2);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:none;cursor:pointer;font-family:var(--fb);font-weight:700;border-radius:0;transition:all .15s;white-space:nowrap;letter-spacing:.3px;}
+.btn-primary{background:var(--acc);color:#fff;}
+.btn-primary:hover{background:#A83A21;}
+.btn-gold{background:var(--gold);color:#fff;}
+.btn-grn{background:var(--grn);color:#fff;}
+.btn-ink{background:var(--ink);color:#fff;}
+.btn-outline{background:transparent;color:var(--ink2);border:1.5px solid var(--bdr2)!important;}
+.btn-outline:hover{border-color:var(--ink)!important;}
+.btn-card{background:var(--card2);color:var(--ink2);border:1px solid var(--bdr)!important;}
+.btn-ghost{background:transparent;color:var(--sub);}
+.btn-xs{padding:3px 9px;font-size:10px;}
+.btn-sm{padding:5px 12px;font-size:11px;}
+.btn-md{padding:8px 16px;font-size:12px;}
+.btn-full{width:100%!important;}
+.ava{border-radius:50%;object-fit:cover;display:block;flex-shrink:0;}
+.ava-wrap{position:relative;flex-shrink:0;}
+.online-dot{position:absolute;bottom:1px;right:1px;width:9px;height:9px;border-radius:50%;background:var(--grn);border:2px solid var(--surf);}
+.offline-dot{position:absolute;bottom:1px;right:1px;width:9px;height:9px;border-radius:50%;background:var(--mut);border:2px solid var(--surf);}
+.stars{color:var(--gold);font-size:10px;}
+.tabs-row{display:flex;border-bottom:1.5px solid var(--bdr2);flex-shrink:0;background:var(--surf);}
+.tab-btn{flex:1;padding:10px 0;background:none;border:none;color:var(--mut);font-family:var(--fb);font-weight:700;font-size:9px;cursor:pointer;border-bottom:2.5px solid transparent;transition:all .2s;text-transform:uppercase;letter-spacing:.5px;}
+.tab-btn.active{color:var(--acc);border-bottom-color:var(--acc);}
+.divider-ink{height:2px;background:var(--ink);width:24px;display:inline-block;}
+
+/* ─ ROLE SWITCH BANNER ─ */
+.role-switch-banner{margin:10px 13px;border-radius:0;padding:12px 14px;display:flex;align-items:center;gap:10px;border-left:3px solid var(--acc);}
+.rsb-vendor{background:rgba(200,75,49,.06);border:1px solid rgba(200,75,49,.2);border-left:3px solid var(--acc);}
+.rsb-customer{background:rgba(26,107,138,.06);border:1px solid rgba(26,107,138,.2);border-left:3px solid var(--sky);}
+.rsb-icon{font-size:24px;}
+.rsb-title{font-family:var(--fh);font-size:13px;font-weight:800;color:var(--ink);}
+.rsb-sub{font-size:10px;color:var(--sub);margin-top:1px;}
+
+/* ─ STORIES ─ */
+.stories-row{display:flex;gap:10px;overflow-x:auto;padding:12px 14px 8px;scrollbar-width:none;background:var(--surf);border-bottom:1px solid var(--bdr);}
+.stories-row::-webkit-scrollbar{display:none;}
+.story-bubble{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex-shrink:0;}
+.story-ring{padding:2px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2),var(--gold));}
+.story-img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);display:block;}
+.story-name{font-size:8px;color:var(--sub);max-width:46px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;}
+
+/* ─ FEED POST ─ */
+.post-card{background:var(--surf);border-bottom:1px solid var(--bdr);margin-bottom:4px;}
+.post-header{padding:10px 14px 7px;display:flex;align-items:center;gap:8px;}
+.post-vendor-name{font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;color:var(--ink);}
+.post-vendor-loc{font-size:9px;color:var(--sub);font-weight:500;}
+.post-img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;cursor:pointer;}
+.post-img-wrap{position:relative;}
+.post-trending-badge{position:absolute;top:8px;left:8px;}
+.post-soldout-overlay{position:absolute;inset:0;background:rgba(250,247,242,.7);display:flex;align-items:center;justify-content:center;}
+.post-actions{padding:8px 14px 5px;display:flex;gap:4px;align-items:center;background:var(--surf);}
+.action-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;font-size:11px;font-family:var(--fb);padding:4px 6px;border-radius:0;transition:all .15s;color:var(--sub);}
+.action-btn-icon{font-size:17px;}
+.post-caption{padding:0 14px 10px;font-size:11px;color:var(--ink2);}
+.post-caption strong{font-weight:700;color:var(--ink);}
+
+/* ─ STORE FOLLOW PAGE ─ */
+.store-follow-header{padding:12px 14px;background:var(--ink);border-bottom:1px solid rgba(255,255,255,.1);}
+.sfh-title{font-family:var(--fh);font-size:15px;font-weight:800;color:#fff;font-style:italic;}
+.sfh-sub{font-size:10px;color:rgba(255,255,255,.5);margin-top:2px;}
+.store-follow-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:0;padding:7px 11px;margin-top:8px;}
+.store-follow-search input{flex:1;background:none;border:none;outline:none;color:#fff;font-family:var(--fb);font-size:11px;}
+.store-follow-search input::placeholder{color:rgba(255,255,255,.4);}
+.sfc-tabs{display:flex;gap:5px;overflow-x:auto;padding:9px 14px;border-bottom:1px solid var(--bdr2);flex-shrink:0;background:var(--surf);scrollbar-width:none;}
+.sfc-tabs::-webkit-scrollbar{display:none;}
+.sfc-pill{padding:4px 12px;border-radius:0;border:1.5px solid var(--bdr2);background:transparent;color:var(--sub);font-size:10px;font-weight:700;cursor:pointer;font-family:var(--fb);white-space:nowrap;transition:all .2s;text-transform:uppercase;letter-spacing:.4px;}
+.sfc-pill.active{border-color:var(--acc);background:var(--acc);color:#fff;}
+.store-card-full{background:var(--surf);border-bottom:1px solid var(--bdr);margin-bottom:0;}
+.scf-cover{height:60px;position:relative;}
+.scf-body{padding:0 14px 13px;}
+.scf-avatar-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-24px;}
+.scf-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid var(--surf);}
+.scf-name{font-family:var(--fh);font-size:14px;font-weight:800;display:flex;align-items:center;gap:5px;margin-top:7px;color:var(--ink);}
+.scf-handle{font-size:10px;color:var(--sub);margin-top:1px;font-weight:500;}
+.scf-bio{font-size:10px;color:var(--ink2);margin-top:5px;line-height:1.5;}
+.scf-stats{display:flex;gap:14px;margin-top:8px;}
+.scf-stat-val{font-family:var(--fh);font-size:15px;color:var(--ink);}
+.scf-stat-lbl{font-size:8px;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;font-weight:600;}
+.scf-actions{display:flex;gap:6px;margin-top:9px;align-items:center;}
+
+/* ─ TRENDING ─ */
+.trend-card{display:flex;background:var(--surf);margin-bottom:1px;overflow:hidden;border-bottom:1px solid var(--bdr);cursor:pointer;}
+.trend-rank{font-family:var(--fh);font-size:28px;font-weight:900;color:var(--bdr2);width:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-style:italic;}
+.trend-img{width:76px;height:76px;object-fit:cover;flex-shrink:0;}
+.trend-body{padding:10px;flex:1;}
+.trend-title{font-size:12px;font-weight:700;color:var(--ink);}
+.trend-vendor-row{display:flex;align-items:center;gap:5px;margin-top:3px;}
+.trend-vendor-ava{width:14px;height:14px;border-radius:50%;object-fit:cover;}
+.trend-vendor-name{font-size:9px;color:var(--sub);font-weight:600;}
+.trend-stats{display:flex;gap:8px;margin-top:4px;}
+.trend-stat{font-size:9px;color:var(--sub);}
+.trend-price{font-family:var(--fh);font-size:14px;color:var(--acc);margin-top:3px;font-weight:800;}
+.trend-bar{width:3px;flex-shrink:0;}
+
+/* ─ MAP ─ */
+.map-container{flex:1;position:relative;overflow:hidden;background:#F0E8DC;}
+.map-grid{position:absolute;inset:0;opacity:.08;}
+.map-pulse{position:absolute;transform:translate(-50%,-50%);}
+.pulse-ring{position:absolute;border-radius:50%;border:1.5px solid var(--acc);opacity:.25;top:50%;left:50%;transform:translate(-50%,-50%);}
+.you-dot{width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 16px rgba(200,75,49,.5);position:relative;z-index:2;}
+.you-label{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--acc);font-weight:700;white-space:nowrap;font-family:var(--fb);}
+.map-pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;z-index:5;transition:all .2s;}
+.map-pin.active-pin{z-index:10;}
+.pin-bubble{background:var(--surf);border-radius:0;padding:5px 8px;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 4px 16px rgba(28,16,8,.2);transition:transform .2s;}
+.pin-bubble.pin-open{border:2px solid var(--acc);}
+.pin-bubble.pin-closed{border:2px solid var(--mut);}
+.map-pin.active-pin .pin-bubble{transform:scale(1.06);}
+.pin-ava{width:22px;height:22px;border-radius:50%;object-fit:cover;}
+.pin-name{font-size:10px;font-weight:700;color:var(--ink);}
+.pin-status{font-size:8px;}
+.pin-tail{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;margin:0 auto;}
+.pin-tail-open{border-top:6px solid var(--acc);}
+.pin-tail-closed{border-top:6px solid var(--mut);}
+.map-popup{position:absolute;bottom:10px;left:10px;right:10px;background:var(--surf);border:1.5px solid var(--bdr2);border-radius:0;padding:13px;z-index:20;box-shadow:0 8px 32px rgba(28,16,8,.2);}
+.map-list{border-top:1px solid var(--bdr);max-height:165px;overflow-y:auto;background:var(--surf);}
+.map-list-item{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--bdr);cursor:pointer;transition:background .15s;}
+.map-list-item:hover,.map-list-item.active{background:var(--card2);}
+.map-store-ava{width:32px;height:32px;border-radius:0;object-fit:cover;}
+
+/* ─ CHAT ─ */
+.chat-item{display:flex;gap:10px;padding:11px 14px;border-bottom:1px solid var(--bdr);cursor:pointer;transition:background .15s;background:var(--surf);}
+.chat-item:hover,.chat-item.active{background:var(--card2);}
+.chat-item-info{flex:1;min-width:0;}
+.chat-item-name{font-size:12px;font-weight:700;color:var(--ink);}
+.chat-item-msg{font-size:10px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;}
+.chat-item-time{font-size:9px;color:var(--mut);}
+.unread-badge{width:16px;height:16px;border-radius:50%;background:var(--acc);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;align-self:center;flex-shrink:0;}
+.order-tag{font-size:9px;padding:2px 7px;border-radius:2px;background:rgba(200,75,49,.1);color:var(--acc);font-weight:700;margin-top:4px;display:inline-block;text-transform:uppercase;letter-spacing:.3px;}
+.tracker-strip{padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--bdr);flex-shrink:0;}
+.tracker-label{font-size:9px;color:var(--acc);font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.tracker-steps{display:flex;align-items:center;gap:2px;margin-top:6px;}
+.t-step{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.t-dot{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;}
+.t-dot.done{background:var(--grn);color:#fff;}
+.t-dot.current{background:var(--acc);color:#fff;}
+.t-dot.pending{background:var(--bdr2);color:var(--sub);}
+.t-line{height:2px;width:12px;flex-shrink:0;}
+.t-line.done{background:var(--grn);}
+.t-line.pending{background:var(--bdr2);}
+.t-label{font-size:7px;color:var(--sub);max-width:32px;text-align:center;font-weight:600;}
+.messages-area{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;background:var(--bg);}
+.messages-area::-webkit-scrollbar{display:none;}
+.msg-row{display:flex;gap:6px;max-width:82%;}
+.msg-row.mine{align-self:flex-end;flex-direction:row-reverse;}
+.msg-ava{width:24px;height:24px;border-radius:50%;object-fit:cover;align-self:flex-end;}
+.msg-bubble{padding:9px 12px;border-radius:0;font-size:11px;line-height:1.6;}
+.msg-row.theirs .msg-bubble{background:var(--surf);border:1px solid var(--bdr);color:var(--ink);border-bottom-left-radius:0;}
+.msg-row.mine .msg-bubble{background:var(--ink);color:#fff;border-bottom-right-radius:0;}
+.msg-time{font-size:9px;color:var(--mut);margin-top:2px;font-weight:500;}
+.msg-row.mine .msg-time{text-align:right;}
+.msg-product-card{background:var(--card2);border:1px solid var(--bdr2);border-radius:0;overflow:hidden;max-width:158px;margin-top:5px;}
+.msg-product-img{width:100%;height:68px;object-fit:cover;}
+.msg-product-body{padding:6px 9px;}
+.msg-product-name{font-size:10px;font-weight:600;color:var(--ink);}
+.msg-product-price{font-family:var(--fh);font-size:13px;color:var(--acc);font-weight:800;}
+.chat-input-bar{padding:8px 12px;border-top:1.5px solid var(--bdr2);display:flex;gap:6px;align-items:flex-end;flex-shrink:0;background:var(--surf);}
+.chat-textarea{flex:1;background:var(--bg);border:1.5px solid var(--bdr2);border-radius:0;padding:8px 11px;color:var(--ink);font-family:var(--fb);font-size:11px;outline:none;resize:none;line-height:1.5;max-height:72px;}
+.chat-textarea:focus{border-color:var(--acc);}
+.send-btn{width:34px;height:34px;border-radius:0;background:var(--ink);border:none;cursor:pointer;font-size:14px;color:#fff;display:flex;align-items:center;justify-content:center;}
+
+/* ─ PROFILE ─ */
+.profile-cover{height:100px;position:relative;}
+.profile-cover-overlay{position:absolute;inset:0;}
+.profile-avatar-section{padding:0 14px 14px;border-bottom:1px solid var(--bdr);background:var(--surf);}
+.profile-avatar-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-38px;}
+.profile-avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--surf);}
+.profile-name{font-family:var(--fh);font-size:19px;font-weight:900;margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ink);}
+.profile-handle{font-size:10px;color:var(--sub);margin-top:1px;font-weight:600;}
+.profile-bio{font-size:11px;color:var(--ink2);line-height:1.6;margin-top:6px;}
+.profile-stats{display:flex;gap:14px;margin-top:11px;overflow-x:auto;scrollbar-width:none;}
+.profile-stat{flex-shrink:0;}
+.stat-val{font-family:var(--fh);font-size:17px;font-weight:800;color:var(--ink);}
+.stat-lbl{font-size:8px;color:var(--sub);margin-top:1px;text-transform:uppercase;letter-spacing:.4px;font-weight:600;}
+.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr);padding:1px;}
+.product-card{background:var(--surf);overflow:hidden;cursor:pointer;transition:all .2s;}
+.product-card:hover{background:var(--card2);}
+.product-card img{width:100%;aspect-ratio:1;object-fit:cover;}
+.product-card-body{padding:8px 9px;}
+.product-card-name{font-size:11px;font-weight:600;color:var(--ink);}
+.product-card-price{font-family:var(--fh);font-size:14px;color:var(--acc);font-weight:800;margin-top:2px;}
+.product-card-meta{font-size:8px;color:var(--sub);margin-top:2px;font-weight:500;}
+.product-card-img-wrap{position:relative;}
+.order-card{background:var(--surf);border-bottom:1px solid var(--bdr);overflow:hidden;}
+.order-card-inner{display:flex;gap:9px;padding:12px 14px 8px;}
+.order-thumb{width:52px;height:52px;border-radius:0;object-fit:cover;}
+.order-info-name{font-size:12px;font-weight:700;color:var(--ink);}
+.order-info-sub{font-size:9px;color:var(--sub);margin-top:1px;font-weight:500;}
+.order-info-price{font-family:var(--fh);font-size:14px;color:var(--acc);margin-top:3px;font-weight:800;}
+.order-steps{padding:0 14px 8px;display:flex;align-items:center;gap:2px;}
+.order-step-dot{width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;}
+.order-step-dot.done{background:var(--grn);color:#fff;}
+.order-step-dot.pend{background:var(--bdr2);color:var(--sub);}
+.order-step-line{width:10px;height:2px;}
+.order-step-line.done{background:var(--grn);}
+.order-step-line.pend{background:var(--bdr2);}
+.order-actions{padding:0 14px 11px;display:flex;gap:6px;}
+.review-card{background:var(--surf);border-bottom:1px solid var(--bdr);padding:12px 14px;}
+.review-header{display:flex;gap:8px;margin-bottom:7px;}
+.review-text{font-size:11px;color:var(--ink2);line-height:1.6;}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr);padding:1px;margin:1px;}
+.kpi-card{background:var(--surf);padding:12px 14px;}
+.kpi-icon{font-size:18px;}
+.kpi-val{font-family:var(--fh);font-size:22px;margin-top:4px;font-weight:800;}
+.kpi-footer{display:flex;justify-content:space-between;align-items:center;margin-top:3px;}
+.kpi-lbl{font-size:9px;color:var(--sub);font-weight:600;text-transform:uppercase;letter-spacing:.3px;}
+.kpi-delta{font-size:9px;color:var(--grn);font-weight:700;}
+.bars{display:flex;align-items:flex-end;gap:3px;height:70px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bar-fill{width:100%;border-radius:0;min-height:3px;background:var(--acc);}
+.bar-day{font-size:8px;color:var(--sub);font-weight:600;}
+.upload-area{height:120px;background:var(--card2);border:2px dashed var(--bdr2);border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;margin-bottom:12px;}
+.form-label{font-size:10px;font-weight:700;color:var(--sub);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;}
+.form-input{width:100%;background:var(--bg);border:1.5px solid var(--bdr2);border-radius:0;padding:9px 11px;color:var(--ink);font-family:var(--fb);font-size:11px;outline:none;}
+.form-input:focus{border-color:var(--acc);}
+.form-textarea{width:100%;background:var(--bg);border:1.5px solid var(--bdr2);border-radius:0;padding:9px 11px;color:var(--ink);font-family:var(--fb);font-size:11px;outline:none;resize:none;}
+.form-textarea:focus{border-color:var(--acc);}
+.cat-pills{display:flex;gap:5px;flex-wrap:wrap;}
+.cat-pill{padding:4px 10px;border-radius:0;border:1.5px solid var(--bdr2);background:transparent;color:var(--sub);font-size:9px;font-weight:700;cursor:pointer;font-family:var(--fb);text-transform:uppercase;letter-spacing:.3px;}
+.cat-pill.selected{border-color:var(--acc);background:var(--acc);color:#fff;}
+.filter-row{display:flex;gap:5px;overflow-x:auto;padding:8px 14px;border-bottom:1px solid var(--bdr);flex-shrink:0;background:var(--surf);scrollbar-width:none;}
+.filter-row::-webkit-scrollbar{display:none;}
+.filter-pill{padding:4px 11px;border-radius:0;border:1.5px solid var(--bdr2);background:transparent;color:var(--sub);font-size:9px;font-weight:700;cursor:pointer;font-family:var(--fb);white-space:nowrap;transition:all .2s;text-transform:uppercase;letter-spacing:.3px;}
+.filter-pill.active{border-color:var(--acc);background:var(--acc);color:#fff;}
+.active-order-banner{margin:10px 14px 0;background:rgba(200,75,49,.06);border:1.5px solid rgba(200,75,49,.2);border-left:3px solid var(--acc);border-radius:0;padding:10px 12px;}
+.aob-label{font-size:9px;color:var(--acc);font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.aob-title{font-size:12px;font-weight:700;margin-top:2px;color:var(--ink);}
+.vendor-order-card{background:var(--surf);border-bottom:1px solid var(--bdr);padding:12px 14px;}
+.vo-header{display:flex;justify-content:space-between;margin-bottom:7px;}
+.vo-id{font-size:9px;color:var(--acc);font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.vo-date{font-size:9px;color:var(--sub);}
+.vo-body{display:flex;gap:9px;margin-bottom:8px;}
+.product-modal{display:none;position:absolute;inset:0;background:rgba(250,247,242,.85);z-index:50;align-items:flex-end;backdrop-filter:blur(4px);}
+.product-modal.open{display:flex;}
+.product-modal-inner{background:var(--surf);border-radius:0;width:100%;max-height:88%;overflow-y:auto;border-top:3px solid var(--acc);}
+.modal-product-img{width:100%;aspect-ratio:16/9;object-fit:cover;}
+.modal-body{padding:14px;}
+.modal-title{font-family:var(--fh);font-size:21px;font-weight:900;color:var(--ink);}
+.modal-price{font-family:var(--fh);font-size:28px;color:var(--acc);margin-top:3px;font-weight:900;}
+.modal-chips{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;}
+.vendor-info-row{display:flex;align-items:center;gap:10px;margin-top:13px;padding:10px;background:var(--card2);border:1px solid var(--bdr);}
+.vendor-info-name{font-weight:700;font-size:12px;color:var(--ink);}
+.vendor-info-sub{font-size:10px;color:var(--sub);}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px;}
+.follow-card{background:var(--surf);border-bottom:1px solid var(--bdr);padding:12px 14px;display:flex;gap:9px;align-items:center;}
+.hidden{display:none!important;}
+
+/* ─ SPECIAL VENDOR: Uncle Bode Prints ─ */
+.bode-cover{background:linear-gradient(135deg,#0D1F3C 0%,#1A3A5C 40%,#2E5F8A 70%,#0D1F3C 100%);}
+.bode-badge{background:linear-gradient(135deg,var(--sky),var(--pur));color:#fff;font-weight:800;padding:2px 8px;border-radius:2px;font-size:9px;text-transform:uppercase;letter-spacing:.4px;}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.page.active .post-card,.page.active .trend-card,.page.active .store-card-full,.page.active .order-card{animation:slideUp .25s ease both;}
+.page.active .product-card:nth-child(1){animation-delay:.02s;}
+.page.active .product-card:nth-child(2){animation-delay:.04s;}
+.page.active .product-card:nth-child(3){animation-delay:.06s;}
+.page.active .product-card:nth-child(4){animation-delay:.08s;}
+</style>
+</head>
+<body>
+<div class="desktop">
+
+<!-- HEADER -->
+<div class="top-header">
+  <div class="logo-mark">S</div>
+  <div>
+    <div class="app-title">Suuq</div>
+    <div class="app-sub">African P2P Social Commerce · Vendor + Customer · iOS + Android</div>
+  </div>
+  <div class="view-btns">
+    <button class="vbtn active" onclick="setView('all',this)">All (4)</button>
+    <button class="vbtn" onclick="setView('ios',this)">iOS</button>
+    <button class="vbtn" onclick="setView('android',this)">Android</button>
+    <button class="vbtn" onclick="setView('vendor',this)">Vendor</button>
+    <button class="vbtn" onclick="setView('customer',this)">Customer</button>
+  </div>
+</div>
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot" style="background:var(--acc)"></div>Vendor: Feed · Orders · Add Product · Analytics · Store Profile · Switch Role</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--sky)"></div>Customer: Feed · Trending · Near Me · Stores Follow · Chat+Track · Profile · Switch Role</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--pur)"></div>Uncle Bode Prints — Featured Ankara Vendor</div>
+</div>
+
+<div class="phones-stage">
+
+<!-- ══ PHONE 1: VENDOR iOS (Uncle Bode) ══ -->
+<div class="phone-wrap" data-view="vendor ios" id="phone-vendor-ios">
+  <div class="phone-label">
+    <div class="phone-role-dot" style="background:var(--pur)"></div>
+    <span>Uncle Bode — Vendor iOS</span>
+    <span class="platform-badge" style="background:rgba(107,63,160,.15);color:var(--pur)">iOS</span>
+  </div>
+  <div class="phone-frame ios">
+    <div class="ios-notch"><div class="cam-dot"></div><div class="cam-big"></div></div>
+    <div class="btn-vol1"></div><div class="btn-vol2"></div><div class="btn-vol3"></div><div class="btn-pwr"></div>
+    <div class="phone-screen">
+      <div class="status-bar"><span>9:41</span><div class="status-icons"><span>●●●●</span><span>WiFi</span><span>🔋</span></div></div>
+      <div class="app-screen" id="vas">
+        <div class="page active" id="vas-feed"><div class="top-bar" style="background:var(--ink);"><div style="font-family:var(--fh);font-size:16px;font-weight:900;color:#fff;font-style:italic;flex:1;">Suuq</div><button onclick="navTo('vas','vas-chat')" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:0;width:28px;height:28px;cursor:pointer;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;position:relative;">✉<div class="nav-badge">3</div></button></div><div class="page-scroll"><div class="stories-row" id="vas-stories"></div><div id="vas-feed-posts"></div></div></div>
+        <div class="page" id="vas-orders"><div class="top-bar"><div class="top-bar-title">📦 Orders</div></div><div class="filter-row" id="vas-order-filters"></div><div class="page-scroll"><div id="vas-orders-list"></div></div></div>
+        <div class="page" id="vas-add"><div class="top-bar"><button class="back-btn" onclick="navTo('vas','vas-profile')">‹</button><div class="top-bar-title">List Item</div><button class="btn btn-primary btn-xs" onclick="navTo('vas','vas-profile')">Publish</button></div><div class="page-scroll"><div id="vas-add-form" style="padding:13px;"></div></div></div>
+        <div class="page" id="vas-analytics"><div class="top-bar"><button class="back-btn" onclick="navTo('vas','vas-feed')">‹</button><div class="top-bar-title">Analytics</div></div><div class="page-scroll"><div id="vas-analytics-content"></div></div></div>
+        <div class="page" id="vas-profile"><div class="top-bar"><div class="top-bar-title">My Store</div><div style="display:flex;gap:4px;"><button class="btn btn-card btn-xs" onclick="navTo('vas','vas-analytics')">📊</button><button class="btn btn-primary btn-xs" onclick="navTo('vas','vas-add')">＋ List</button></div></div><div class="page-scroll"><div id="vas-profile-content"></div></div></div>
+        <div class="page" id="vas-chat"><div id="vas-chat-list-view"><div class="top-bar"><div class="top-bar-title">Messages</div></div><div id="vas-aob"></div><div class="page-scroll"><div id="vas-chat-list"></div></div></div><div id="vas-chat-window" class="hidden" style="display:flex;flex-direction:column;height:100%;"></div></div>
+        <div class="page" id="vas-following"><div class="top-bar"><button class="back-btn" onclick="navTo('vas','vas-profile')">‹</button><div class="top-bar-title">Network</div></div><div class="tabs-row" id="vas-ftabs"></div><div class="page-scroll"><div id="vas-fcontent" style="padding:13px;"></div></div></div>
+        <div class="page" id="vas-switchmode"><div class="top-bar"><button class="back-btn" onclick="navTo('vas','vas-profile')">‹</button><div class="top-bar-title">Switch Mode</div></div><div class="page-scroll"><div id="vas-switchmode-content" style="padding:13px;"></div></div></div>
+      </div>
+      <div class="bottom-nav" id="vas-nav">
+        <button class="nav-item active" onclick="navTo('vas','vas-feed')" id="vas-nav-feed"><div class="nav-icon-wrap active">⌂</div><span class="nav-lbl">Feed</span></button>
+        <button class="nav-item" onclick="navTo('vas','vas-orders')" id="vas-nav-orders"><div class="nav-icon-wrap">📦</div><span class="nav-lbl">Orders</span></button>
+        <button class="nav-item" onclick="navTo('vas','vas-add')" id="vas-nav-add"><div class="nav-icon-wrap">＋</div><span class="nav-lbl">List</span></button>
+        <button class="nav-item" onclick="navTo('vas','vas-analytics')" id="vas-nav-analytics"><div class="nav-icon-wrap">📊</div><span class="nav-lbl">Stats</span></button>
+        <button class="nav-item" onclick="navTo('vas','vas-profile')" id="vas-nav-profile"><div class="nav-icon-wrap">👤</div><span class="nav-lbl">Store</span></button>
+      </div>
+      <div class="product-modal" id="vas-modal" onclick="closeModal('vas-modal')"><div class="product-modal-inner" onclick="event.stopPropagation()"><img id="vas-modal-img" class="modal-product-img" src="" alt=""><div class="modal-body"><div id="vas-modal-title" class="modal-title"></div><div id="vas-modal-price" class="modal-price"></div><div id="vas-modal-chips" class="modal-chips"></div><div id="vas-modal-vendor" class="vendor-info-row"></div><div class="modal-actions"><button class="btn btn-primary btn-md btn-full" onclick="closeModal('vas-modal');navTo('vas','vas-chat')">🛒 Buy Now</button><button class="btn btn-outline btn-md btn-full" onclick="closeModal('vas-modal')">♥ Save</button></div><button class="btn btn-ghost btn-xs btn-full" onclick="closeModal('vas-modal')" style="margin-top:5px;color:var(--mut)">✕ Close</button></div></div></div>
+      <div class="home-indicator"><div class="home-bar"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PHONE 2: CUSTOMER Android (Zainab) ══ -->
+<div class="phone-wrap" data-view="customer android" id="phone-customer-android">
+  <div class="phone-label">
+    <div class="phone-role-dot" style="background:var(--sky)"></div>
+    <span>Zainab — Customer Android</span>
+    <span class="platform-badge" style="background:rgba(46,125,82,.15);color:var(--grn)">Android</span>
+  </div>
+  <div class="phone-frame android">
+    <div class="and-cam"></div><div class="btn-pwr"></div><div class="btn-vol"></div>
+    <div class="phone-screen">
+      <div class="status-bar android"><span>9:41</span><div class="status-icons"><span>●●●●</span><span>📶</span><span>🔋</span></div></div>
+      <div class="app-screen" id="cas">
+        <div class="page active" id="cas-feed"><div class="top-bar" style="background:var(--ink);"><div style="font-family:var(--fh);font-size:16px;font-weight:900;color:#fff;font-style:italic;flex:1;">Suuq</div><button onclick="navTo('cas','cas-chat')" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:0;width:28px;height:28px;cursor:pointer;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;position:relative;">✉<div class="nav-badge">3</div></button></div><div class="page-scroll"><div class="stories-row" id="cas-stories"></div><div id="cas-feed-posts"></div></div></div>
+        <div class="page" id="cas-trending"><div class="top-bar"><div class="top-bar-title">Trending</div><div style="display:flex;gap:4px;"><button class="btn btn-primary btn-xs" onclick="setPeriod('cas','t')">Today</button><button class="btn btn-card btn-xs" onclick="setPeriod('cas','w')">Week</button><button class="btn btn-card btn-xs" onclick="setPeriod('cas','m')">Month</button></div></div><div class="page-scroll"><div id="cas-trending-content" style="padding:11px 14px 0;"></div></div></div>
+        <div class="page" id="cas-nearme"><div class="top-bar"><div class="top-bar-title">Near Me</div></div><div class="filter-row" id="cas-map-filters"></div><div class="map-container" id="cas-map-area"></div><div class="map-list" id="cas-map-list"></div></div>
+        <div class="page" id="cas-stores"><div class="top-bar" style="background:var(--ink);padding:0;"><div id="cas-stores-content" style="width:100%;"></div></div></div>
+        <div class="page" id="cas-chat"><div id="cas-chat-list-view"><div class="top-bar"><div class="top-bar-title">Messages</div></div><div id="cas-aob"></div><div class="page-scroll"><div id="cas-chat-list"></div></div></div><div id="cas-chat-window" class="hidden" style="display:flex;flex-direction:column;height:100%;"></div></div>
+        <div class="page" id="cas-profile"><div class="top-bar"><div class="top-bar-title">My Profile</div><button class="btn btn-card btn-xs">⚙</button></div><div class="page-scroll"><div id="cas-profile-content"></div></div></div>
+        <div class="page" id="cas-following"><div class="top-bar"><button class="back-btn" onclick="navTo('cas','cas-profile')">‹</button><div class="top-bar-title">Network</div></div><div class="tabs-row" id="cas-ftabs"></div><div class="page-scroll"><div id="cas-fcontent" style="padding:13px;"></div></div></div>
+        <div class="page" id="cas-switchmode"><div class="top-bar"><button class="back-btn" onclick="navTo('cas','cas-profile')">‹</button><div class="top-bar-title">Switch Mode</div></div><div class="page-scroll"><div id="cas-switchmode-content" style="padding:13px;"></div></div></div>
+        <div class="page" id="cas-storedetail"><div class="top-bar"><button class="back-btn" onclick="navTo('cas','cas-stores')">‹</button><div class="top-bar-title">Store Profile</div><button class="btn btn-card btn-xs" onclick="navTo('cas','cas-chat')">💬</button></div><div class="page-scroll"><div id="cas-storedetail-content"></div></div></div>
+      </div>
+      <div class="bottom-nav" id="cas-nav">
+        <button class="nav-item active" onclick="navTo('cas','cas-feed')" id="cas-nav-feed"><div class="nav-icon-wrap active">⌂</div><span class="nav-lbl">Feed</span></button>
+        <button class="nav-item" onclick="navTo('cas','cas-trending')" id="cas-nav-trending"><div class="nav-icon-wrap">⚡</div><span class="nav-lbl">Trending</span></button>
+        <button class="nav-item" onclick="navTo('cas','cas-nearme')" id="cas-nav-nearme"><div class="nav-icon-wrap">◈</div><span class="nav-lbl">Near</span></button>
+        <button class="nav-item" onclick="navTo('cas','cas-stores')" id="cas-nav-stores"><div class="nav-icon-wrap">🏪</div><span class="nav-lbl">Stores</span></button>
+        <button class="nav-item" onclick="navTo('cas','cas-chat')" id="cas-nav-chat"><div class="nav-icon-wrap">✉</div><span class="nav-lbl">Chat</span><div class="nav-badge">3</div></button>
+        <button class="nav-item" onclick="navTo('cas','cas-profile')" id="cas-nav-profile"><div class="nav-icon-wrap">👤</div><span class="nav-lbl">Me</span></button>
+      </div>
+      <div class="product-modal" id="cas-modal" onclick="closeModal('cas-modal')"><div class="product-modal-inner" onclick="event.stopPropagation()"><img id="cas-modal-img" class="modal-product-img" src="" alt=""><div class="modal-body"><div id="cas-modal-title" class="modal-title"></div><div id="cas-modal-price" class="modal-price"></div><div id="cas-modal-chips" class="modal-chips"></div><div id="cas-modal-vendor" class="vendor-info-row"></div><div class="modal-actions"><button class="btn btn-primary btn-md btn-full" onclick="closeModal('cas-modal');navTo('cas','cas-chat')">🛒 Buy Now</button><button class="btn btn-outline btn-md btn-full" onclick="closeModal('cas-modal')">♥ Save</button></div><button class="btn btn-ghost btn-xs btn-full" onclick="closeModal('cas-modal')" style="margin-top:5px;color:var(--mut)">✕ Close</button></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PHONE 3: VENDOR Android (Uncle Bode) ══ -->
+<div class="phone-wrap" data-view="vendor android" id="phone-vendor-android">
+  <div class="phone-label">
+    <div class="phone-role-dot" style="background:var(--pur)"></div>
+    <span>Uncle Bode — Vendor Android</span>
+    <span class="platform-badge" style="background:rgba(46,125,82,.15);color:var(--grn)">Android</span>
+  </div>
+  <div class="phone-frame android">
+    <div class="and-cam"></div><div class="btn-pwr"></div><div class="btn-vol"></div>
+    <div class="phone-screen">
+      <div class="status-bar android"><span>9:41</span><div class="status-icons"><span>●●●●</span><span>📶</span><span>🔋</span></div></div>
+      <div class="app-screen" id="va2">
+        <div class="page active" id="va2-feed"><div class="top-bar" style="background:var(--ink);"><div style="font-family:var(--fh);font-size:16px;font-weight:900;color:#fff;font-style:italic;flex:1;">Suuq</div><button onclick="navTo('va2','va2-chat')" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:0;width:28px;height:28px;cursor:pointer;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;position:relative;">✉<div class="nav-badge">2</div></button></div><div class="page-scroll"><div class="stories-row" id="va2-stories"></div><div id="va2-feed-posts"></div></div></div>
+        <div class="page" id="va2-orders"><div class="top-bar"><div class="top-bar-title">📦 Orders</div></div><div class="filter-row" id="va2-order-filters"></div><div class="page-scroll"><div id="va2-orders-list"></div></div></div>
+        <div class="page" id="va2-add"><div class="top-bar"><button class="back-btn" onclick="navTo('va2','va2-profile')">‹</button><div class="top-bar-title">List Item</div><button class="btn btn-primary btn-xs" onclick="navTo('va2','va2-profile')">Publish</button></div><div class="page-scroll"><div id="va2-add-form" style="padding:13px;"></div></div></div>
+        <div class="page" id="va2-analytics"><div class="top-bar"><button class="back-btn" onclick="navTo('va2','va2-feed')">‹</button><div class="top-bar-title">Analytics</div></div><div class="page-scroll"><div id="va2-analytics-content"></div></div></div>
+        <div class="page" id="va2-profile"><div class="top-bar"><div class="top-bar-title">My Store</div><div style="display:flex;gap:4px;"><button class="btn btn-card btn-xs" onclick="navTo('va2','va2-analytics')">📊</button><button class="btn btn-primary btn-xs" onclick="navTo('va2','va2-add')">＋ List</button></div></div><div class="page-scroll"><div id="va2-profile-content"></div></div></div>
+        <div class="page" id="va2-chat"><div id="va2-chat-list-view"><div class="top-bar"><div class="top-bar-title">Messages</div></div><div id="va2-aob"></div><div class="page-scroll"><div id="va2-chat-list"></div></div></div><div id="va2-chat-window" class="hidden" style="display:flex;flex-direction:column;height:100%;"></div></div>
+        <div class="page" id="va2-following"><div class="top-bar"><button class="back-btn" onclick="navTo('va2','va2-profile')">‹</button><div class="top-bar-title">Network</div></div><div class="tabs-row" id="va2-ftabs"></div><div class="page-scroll"><div id="va2-fcontent" style="padding:13px;"></div></div></div>
+        <div class="page" id="va2-switchmode"><div class="top-bar"><button class="back-btn" onclick="navTo('va2','va2-profile')">‹</button><div class="top-bar-title">Switch Mode</div></div><div class="page-scroll"><div id="va2-switchmode-content" style="padding:13px;"></div></div></div>
+      </div>
+      <div class="bottom-nav" id="va2-nav">
+        <button class="nav-item active" onclick="navTo('va2','va2-feed')" id="va2-nav-feed"><div class="nav-icon-wrap active">⌂</div><span class="nav-lbl">Feed</span></button>
+        <button class="nav-item" onclick="navTo('va2','va2-orders')" id="va2-nav-orders"><div class="nav-icon-wrap">📦</div><span class="nav-lbl">Orders</span></button>
+        <button class="nav-item" onclick="navTo('va2','va2-add')" id="va2-nav-add"><div class="nav-icon-wrap">＋</div><span class="nav-lbl">List</span></button>
+        <button class="nav-item" onclick="navTo('va2','va2-analytics')" id="va2-nav-analytics"><div class="nav-icon-wrap">📊</div><span class="nav-lbl">Stats</span></button>
+        <button class="nav-item" onclick="navTo('va2','va2-profile')" id="va2-nav-profile"><div class="nav-icon-wrap">👤</div><span class="nav-lbl">Store</span></button>
+      </div>
+      <div class="product-modal" id="va2-modal" onclick="closeModal('va2-modal')"><div class="product-modal-inner" onclick="event.stopPropagation()"><img id="va2-modal-img" class="modal-product-img" src="" alt=""><div class="modal-body"><div id="va2-modal-title" class="modal-title"></div><div id="va2-modal-price" class="modal-price"></div><div id="va2-modal-chips" class="modal-chips"></div><div id="va2-modal-vendor" class="vendor-info-row"></div><div class="modal-actions"><button class="btn btn-primary btn-md btn-full" onclick="closeModal('va2-modal');navTo('va2','va2-chat')">🛒 Buy</button><button class="btn btn-outline btn-md btn-full" onclick="closeModal('va2-modal')">♥ Save</button></div><button class="btn btn-ghost btn-xs btn-full" onclick="closeModal('va2-modal')" style="margin-top:5px;color:var(--mut)">✕ Close</button></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PHONE 4: CUSTOMER iOS (Zainab) ══ -->
+<div class="phone-wrap" data-view="customer ios" id="phone-customer-ios">
+  <div class="phone-label">
+    <div class="phone-role-dot" style="background:var(--sky)"></div>
+    <span>Zainab — Customer iOS</span>
+    <span class="platform-badge" style="background:rgba(107,63,160,.15);color:var(--pur)">iOS</span>
+  </div>
+  <div class="phone-frame ios">
+    <div class="ios-notch"><div class="cam-dot"></div><div class="cam-big"></div></div>
+    <div class="btn-vol1"></div><div class="btn-vol2"></div><div class="btn-vol3"></div><div class="btn-pwr"></div>
+    <div class="phone-screen">
+      <div class="status-bar"><span>9:41</span><div class="status-icons"><span>●●●●</span><span>WiFi</span><span>🔋</span></div></div>
+      <div class="app-screen" id="ca2">
+        <div class="page active" id="ca2-feed"><div class="top-bar" style="background:var(--ink);"><div style="font-family:var(--fh);font-size:16px;font-weight:900;color:#fff;font-style:italic;flex:1;">Suuq</div><button onclick="navTo('ca2','ca2-chat')" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:0;width:28px;height:28px;cursor:pointer;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;position:relative;">✉<div class="nav-badge">2</div></button></div><div class="page-scroll"><div class="stories-row" id="ca2-stories"></div><div id="ca2-feed-posts"></div></div></div>
+        <div class="page" id="ca2-trending"><div class="top-bar"><div class="top-bar-title">Trending</div><div style="display:flex;gap:4px;"><button class="btn btn-primary btn-xs">Today</button><button class="btn btn-card btn-xs">Week</button><button class="btn btn-card btn-xs">Month</button></div></div><div class="page-scroll"><div id="ca2-trending-content" style="padding:11px 14px 0;"></div></div></div>
+        <div class="page" id="ca2-nearme"><div class="top-bar"><div class="top-bar-title">Near Me</div></div><div class="filter-row" id="ca2-map-filters"></div><div class="map-container" id="ca2-map-area"></div><div class="map-list" id="ca2-map-list"></div></div>
+        <div class="page" id="ca2-stores"><div class="top-bar" style="background:var(--ink);padding:0;"><div id="ca2-stores-content" style="width:100%;"></div></div></div>
+        <div class="page" id="ca2-chat"><div id="ca2-chat-list-view"><div class="top-bar"><div class="top-bar-title">Messages</div></div><div id="ca2-aob"></div><div class="page-scroll"><div id="ca2-chat-list"></div></div></div><div id="ca2-chat-window" class="hidden" style="display:flex;flex-direction:column;height:100%;"></div></div>
+        <div class="page" id="ca2-profile"><div class="top-bar"><div class="top-bar-title">My Profile</div><button class="btn btn-card btn-xs">⚙</button></div><div class="page-scroll"><div id="ca2-profile-content"></div></div></div>
+        <div class="page" id="ca2-following"><div class="top-bar"><button class="back-btn" onclick="navTo('ca2','ca2-profile')">‹</button><div class="top-bar-title">Network</div></div><div class="tabs-row" id="ca2-ftabs"></div><div class="page-scroll"><div id="ca2-fcontent" style="padding:13px;"></div></div></div>
+        <div class="page" id="ca2-switchmode"><div class="top-bar"><button class="back-btn" onclick="navTo('ca2','ca2-profile')">‹</button><div class="top-bar-title">Switch Mode</div></div><div class="page-scroll"><div id="ca2-switchmode-content" style="padding:13px;"></div></div></div>
+        <div class="page" id="ca2-storedetail"><div class="top-bar"><button class="back-btn" onclick="navTo('ca2','ca2-stores')">‹</button><div class="top-bar-title">Store Profile</div><button class="btn btn-card btn-xs" onclick="navTo('ca2','ca2-chat')">💬</button></div><div class="page-scroll"><div id="ca2-storedetail-content"></div></div></div>
+      </div>
+      <div class="bottom-nav" id="ca2-nav">
+        <button class="nav-item active" onclick="navTo('ca2','ca2-feed')" id="ca2-nav-feed"><div class="nav-icon-wrap active">⌂</div><span class="nav-lbl">Feed</span></button>
+        <button class="nav-item" onclick="navTo('ca2','ca2-trending')" id="ca2-nav-trending"><div class="nav-icon-wrap">⚡</div><span class="nav-lbl">Trending</span></button>
+        <button class="nav-item" onclick="navTo('ca2','ca2-nearme')" id="ca2-nav-nearme"><div class="nav-icon-wrap">◈</div><span class="nav-lbl">Near</span></button>
+        <button class="nav-item" onclick="navTo('ca2','ca2-stores')" id="ca2-nav-stores"><div class="nav-icon-wrap">🏪</div><span class="nav-lbl">Stores</span></button>
+        <button class="nav-item" onclick="navTo('ca2','ca2-chat')" id="ca2-nav-chat"><div class="nav-icon-wrap">✉</div><span class="nav-lbl">Chat</span><div class="nav-badge">2</div></button>
+        <button class="nav-item" onclick="navTo('ca2','ca2-profile')" id="ca2-nav-profile"><div class="nav-icon-wrap">👤</div><span class="nav-lbl">Me</span></button>
+      </div>
+      <div class="product-modal" id="ca2-modal" onclick="closeModal('ca2-modal')"><div class="product-modal-inner" onclick="event.stopPropagation()"><img id="ca2-modal-img" class="modal-product-img" src="" alt=""><div class="modal-body"><div id="ca2-modal-title" class="modal-title"></div><div id="ca2-modal-price" class="modal-price"></div><div id="ca2-modal-chips" class="modal-chips"></div><div id="ca2-modal-vendor" class="vendor-info-row"></div><div class="modal-actions"><button class="btn btn-primary btn-md btn-full" onclick="closeModal('ca2-modal');navTo('ca2','ca2-chat')">🛒 Buy Now</button><button class="btn btn-outline btn-md btn-full" onclick="closeModal('ca2-modal')">♥ Save</button></div><button class="btn btn-ghost btn-xs btn-full" onclick="closeModal('ca2-modal')" style="margin-top:5px;color:var(--mut)">✕ Close</button></div></div></div>
+      <div class="home-indicator"><div class="home-bar"></div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /phones-stage -->
+</div><!-- /desktop -->
+
+<script>
+// ═══════════════ DATA ═══════════════════════════════════════════
+
+const UNCLE_BODE = {
+  id:"vb1",role:"vendor",
+  name:"Uncle Bode Prints",handle:"@uncle.bode.prints",
+  avatar:"https://i.pravatar.cc/150?img=68",
+  cover:"bode",
+  category:"Ankara & African Prints",location:"Surulere, Lagos",
+  bio:"Lagos finest Ankara tailor since 2008. Custom made-to-measure styles, ready-to-wear pieces & original print fabric. Your style, our craft 🎨✂️",
+  verified:true,online:true,top:true,
+  followers:"14.7K",following:"289",products:312,
+  rating:4.8,sales:"₦18.3M",reviews:1204,
+  badges:["Craft Master","Lagos OG","Custom Orders"]
+};
+
+const CUSTOMER_DATA = {
+  id:"cu1",role:"customer",
+  name:"Zainab Yusuf",handle:"@zainab.y",
+  avatar:"https://i.pravatar.cc/150?img=39",
+  cover:"linear-gradient(135deg,#1A3A5C 0%,#0D2A4A 50%,#1A2E3A 100%)",
+  location:"Kano, Kano State",
+  bio:"Ankara lover & fashion content creator 📸 | Kano girl finding the best Nigerian designers",
+  online:true,followers:"2.4K",following:"143",purchases:18,
+  rating:4.9,spent:"₦142,000",wishlist:22,
+  badges:["Verified Buyer","Style Curator","Top Fan"]
+};
+
+const PRODUCTS = [
+  {id:1,title:"Ankara Bodycon Dress",price:"₦22,000",img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80",likes:1834,comments:142,sold:289,inStock:true,trending:true,cat:"Dresses"},
+  {id:2,title:"Men's Agbada — Navy",price:"₦68,000",img:"https://images.unsplash.com/photo-1590330297626-d7aff25a0431?w=400&q=80",likes:982,comments:74,sold:156,inStock:true,trending:true,cat:"Agbada"},
+  {id:3,title:"Ankara Blazer + Trouser",price:"₦45,000",img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80",likes:756,comments:58,sold:203,inStock:true,trending:false,cat:"Sets"},
+  {id:4,title:"Iro & Buba Set",price:"₦32,000",img:"https://images.unsplash.com/photo-1566479179817-c0a7db70e4a5?w=400&q=80",likes:2108,comments:198,sold:445,inStock:true,trending:true,cat:"Iro & Buba"},
+  {id:5,title:"Kaftaan Dress — Red",price:"₦28,500",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&q=80",likes:644,comments:49,sold:127,inStock:false,trending:false,cat:"Kaftan"},
+  {id:6,title:"Ankara Print Tote",price:"₦9,500",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80",likes:413,comments:32,sold:334,inStock:true,trending:false,cat:"Bags"},
+];
+
+const ALL_VENDORS = [
+  {id:"vb1",name:"Uncle Bode Prints",handle:"@uncle.bode.prints",avatar:"https://i.pravatar.cc/150?img=68",category:"Ankara & Prints",location:"Surulere, Lagos",rating:4.8,followers:"14.7K",online:true,verified:true,isBode:true},
+  {id:"v2",name:"Chisom Couture",handle:"@chisom.couture",avatar:"https://i.pravatar.cc/150?img=47",category:"Luxury Fashion",location:"VI, Lagos",rating:4.9,followers:"21.2K",online:true,verified:true},
+  {id:"v3",name:"Kano Leather Works",handle:"@kano.leather",avatar:"https://i.pravatar.cc/150?img=11",category:"Leather Goods",location:"Kano",rating:4.7,followers:"6.3K",online:false,verified:true},
+  {id:"v4",name:"Abuja Beads",handle:"@abuja.beads",avatar:"https://i.pravatar.cc/150?img=25",category:"Jewellery",location:"Garki, Abuja",rating:5.0,followers:"8.9K",online:true,verified:false},
+  {id:"v5",name:"Leke Wax & Fabric",handle:"@leke.fabric",avatar:"https://i.pravatar.cc/150?img=33",category:"Fabrics",location:"Balogun, Lagos",rating:4.6,followers:"3.8K",online:true,verified:false},
+];
+
+const NEARBY = [
+  {id:1,vendor:ALL_VENDORS[0],dist:"0.5km",open:true,x:36,y:46},
+  {id:2,vendor:ALL_VENDORS[1],dist:"1.1km",open:true,x:60,y:40},
+  {id:3,vendor:ALL_VENDORS[2],dist:"1.8km",open:false,x:22,y:63},
+  {id:4,vendor:ALL_VENDORS[3],dist:"2.4km",open:true,x:70,y:58},
+  {id:5,vendor:ALL_VENDORS[4],dist:"3.0km",open:true,x:64,y:74},
+];
+
+const ORDERS = [
+  {id:"SQ-7821",product:PRODUCTS[0],vendor:UNCLE_BODE,status:2,date:"Mar 26, 2025",total:"₦22,000"},
+  {id:"SQ-7734",product:PRODUCTS[3],vendor:UNCLE_BODE,status:3,date:"Mar 19, 2025",total:"₦32,000"},
+  {id:"SQ-7690",product:PRODUCTS[2],vendor:UNCLE_BODE,status:3,date:"Mar 12, 2025",total:"₦45,000"},
+];
+
+const VENDOR_ORDERS = [
+  {id:"SQ-8021",buyer:"Zainab Yusuf",buyerAva:"https://i.pravatar.cc/40?img=39",product:PRODUCTS[0],status:2,total:"₦22,000",date:"Today"},
+  {id:"SQ-8018",buyer:"Emeka Obi",buyerAva:"https://i.pravatar.cc/40?img=15",product:PRODUCTS[1],status:3,total:"₦68,000",date:"Mar 25"},
+  {id:"SQ-8014",buyer:"Fatima Hassan",buyerAva:"https://i.pravatar.cc/40?img=30",product:PRODUCTS[3],status:1,total:"₦32,000",date:"Mar 24"},
+  {id:"SQ-8008",buyer:"Kolade Adeyemi",buyerAva:"https://i.pravatar.cc/40?img=17",product:PRODUCTS[2],status:3,total:"₦45,000",date:"Mar 23"},
+];
+
+const CHAT_MSGS = {
+  1:[
+    {id:1,from:"vendor",text:"Salam Zainab! 🎨 Your Ankara Bodycon is cut and almost ready — the fabric came out stunning!",time:"10:12 AM"},
+    {id:2,from:"vendor",text:"Here's a preview of your order:",time:"10:13 AM",product:PRODUCTS[0]},
+    {id:3,from:"me",text:"Uncle Bode! I've been waiting for this 😭❤️ When will it ship?",time:"10:22 AM"},
+    {id:4,from:"vendor",text:"Dispatching today! GIG Express — arrives 2 days. I put extra finishing on the hem for you 🙏",time:"10:25 AM"},
+    {id:5,from:"vendor",text:"Shipped! Tracking: GIG-2025-4471 🚚",time:"Just now"},
+  ],
+  2:[
+    {id:1,from:"vendor",text:"Hello! Welcome to Uncle Bode Prints 🎨",time:"9:00 AM"},
+    {id:2,from:"me",text:"Do you do custom Iro & Buba for weddings?",time:"9:05 AM"},
+    {id:3,from:"vendor",text:"Yes absolutely! I've done hundreds of wedding sets. Let me know your date and I'll plan accordingly 👑",time:"9:12 AM"},
+  ]
+};
+
+const CHATS = [
+  {id:1,vendor:UNCLE_BODE,orderId:"SQ-7821",orderStatus:2,unread:3,lastMsg:"Shipped! Tracking: GIG-2025-4471 🚚",time:"5m"},
+  {id:2,vendor:{...ALL_VENDORS[1]},orderId:"SQ-7734",orderStatus:1,unread:1,lastMsg:"Yes, I can do custom for you 👑",time:"2h"},
+];
+
+const STEP_LABELS = ["Confirmed","Tailoring","Dispatched","Delivered"];
+
+// ═══════════════ STATE ═══════════════════════════════════════════
+
+const ST = {
+  liked:{},
+  likeCounts:Object.fromEntries(PRODUCTS.map(p=>[p.id,p.likes])),
+  following:{vas:["vb1","v2"],cas:["vb1","v4"],va2:["vb1","v3"],ca2:["vb1","v2"]},
+  activePins:{cas:null,ca2:null},
+  chatMsgs:{
+    vas:JSON.parse(JSON.stringify(CHAT_MSGS)),
+    cas:JSON.parse(JSON.stringify(CHAT_MSGS)),
+    va2:JSON.parse(JSON.stringify(CHAT_MSGS)),
+    ca2:JSON.parse(JSON.stringify(CHAT_MSGS))
+  },
+  activeChat:{vas:null,cas:null,va2:null,ca2:null},
+  profileTab:{vas:"products",cas:"orders",va2:"products",ca2:"orders"},
+  followTab:{vas:"following",cas:"following",va2:"following",ca2:"following"},
+};
+
+// ═══════════════ NAV ═══════════════════════════════════════════
+
+function navTo(sc, pageId){
+  document.querySelectorAll(`#${sc}>.page`).forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageId)?.classList.add('active');
+  const name=pageId.replace(sc+'-','');
+  document.querySelectorAll(`#${sc}-nav .nav-item`).forEach(b=>{b.classList.remove('active');b.querySelector('.nav-icon-wrap')?.classList.remove('active');});
+  const nb=document.getElementById(`${sc}-nav-${name}`);
+  if(nb){nb.classList.add('active');nb.querySelector('.nav-icon-wrap')?.classList.add('active');}
+  if(name==='chat'){const lv=document.getElementById(`${sc}-chat-list-view`);const wv=document.getElementById(`${sc}-chat-window`);if(lv)lv.style.display='block';if(wv)wv.classList.add('hidden');ST.activeChat[sc]=null;}
+}
+
+function setView(v,btn){
+  document.querySelectorAll('.vbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll('.phone-wrap').forEach(p=>{const dv=p.dataset.view||'';p.style.display=(v==='all'||dv.includes(v))?'flex':'none';});
+}
+
+// ═══════════════ BUILDERS ═══════════════════════════════════════
+
+function buildStories(id){
+  const el=document.getElementById(id);if(!el)return;
+  el.innerHTML=ALL_VENDORS.map(v=>`<div class="story-bubble"><div class="story-ring"><img class="story-img" src="${v.avatar}"></div><div class="story-name">${v.name.split(' ')[0]}</div></div>`).join('');
+}
+
+function buildFeedPosts(id,sc){
+  const el=document.getElementById(id);if(!el)return;
+  el.innerHTML=PRODUCTS.map(p=>`
+  <div class="post-card">
+    <div class="post-header">
+      <div class="ava-wrap"><img src="${UNCLE_BODE.avatar}" class="ava" style="width:33px;height:33px;"><div class="online-dot"></div></div>
+      <div style="flex:1;"><div class="post-vendor-name">${UNCLE_BODE.name} <span style="color:var(--grn);font-size:10px;">✓</span> <span class="chip chip-pur">Prints</span></div><div class="post-vendor-loc">${UNCLE_BODE.location} · ${p.cat}</div></div>
+      <button class="btn btn-xs ${ST.following[sc]?.includes('vb1')?'btn-outline':'btn-primary'}" onclick="toggleFollow('${sc}','vb1',this)">${ST.following[sc]?.includes('vb1')?'✓ Following':'+ Follow'}</button>
+    </div>
+    <div class="post-img-wrap">
+      <img src="${p.img}" class="post-img" onclick="openModal('${sc}',${p.id})">
+      ${p.trending?'<div class="post-trending-badge"><span class="chip chip-acc">🔥 Hot</span></div>':''}
+      ${!p.inStock?'<div class="post-soldout-overlay"><span class="chip chip-mut">Sold Out</span></div>':''}
+    </div>
+    <div class="post-actions">
+      <button class="action-btn" onclick="toggleLike('${sc}',${p.id},this)" style="color:${ST.liked[sc+p.id]?'var(--pink)':'var(--sub)'}"><span class="action-btn-icon">${ST.liked[sc+p.id]?'♥':'♡'}</span><span id="${sc}-lc-${p.id}">${ST.likeCounts[p.id].toLocaleString()}</span></button>
+      <button class="action-btn"><span class="action-btn-icon">💬</span>${p.comments}</button>
+      <div style="flex:1;"></div>
+      <button class="btn btn-primary btn-xs" onclick="openModal('${sc}',${p.id})">${p.price}</button>
+    </div>
+    <div class="post-caption"><strong>${UNCLE_BODE.name}</strong> ${p.title} ${p.inStock?'<span class="chip chip-grn">In Stock</span>':'<span class="chip chip-mut">Sold Out</span>'}</div>
+  </div>`).join('');
+}
+
+function buildStorePage(contentId,sc){
+  const el=document.getElementById(contentId);if(!el)return;
+  el.innerHTML=`
+  <div style="background:var(--ink);padding:12px 14px;">
+    <div style="font-family:var(--fh);font-size:16px;font-weight:900;color:#fff;font-style:italic;">Stores</div>
+    <div style="font-size:10px;color:rgba(255,255,255,.5);margin-top:1px;">Discover & follow African vendors</div>
+    <div class="store-follow-search"><span style="font-size:13px;color:rgba(255,255,255,.4);">⌕</span><input placeholder="Search stores, crafts, cities…" id="${sc}-store-search"></div>
+  </div>
+  <div class="sfc-tabs" id="${sc}-sfc-tabs">
+    ${["All","Ankara","Fashion","Leather","Jewellery","Fabric"].map((c,i)=>`<button class="sfc-pill ${i===0?'active':''}" onclick="setStoreCatFilter('${sc}','${c}',this)">${c}</button>`).join('')}
+  </div>
+  <div class="page-scroll" style="flex:1;background:var(--bg);">
+    <div id="${sc}-store-list">
+      ${buildStoreCards(sc)}
+    </div>
+  </div>`;
+}
+
+function buildStoreCards(sc){
+  return ALL_VENDORS.map(v=>`
+  <div class="store-card-full">
+    <div class="scf-cover ${v.isBode?'bode-cover':''}" style="${!v.isBode?'background:linear-gradient(135deg,#2A1A3A,#4A2A6A,#2A1A3A);':''}">
+      <div class="scf-cover-overlay" style="background:radial-gradient(ellipse at 70% 40%,rgba(${v.isBode?'26,107,138':'200,75,49'},.3),transparent 70%);"></div>
+    </div>
+    <div class="scf-body">
+      <div class="scf-avatar-row">
+        <div class="ava-wrap"><img src="${v.avatar}" class="scf-avatar">${v.online?'<div class="online-dot"></div>':''}</div>
+        <button class="btn ${ST.following[sc]?.includes(v.id)?'btn-outline':'btn-primary'} btn-xs" onclick="toggleFollow('${sc}','${v.id}',this)" style="margin-bottom:4px;">${ST.following[sc]?.includes(v.id)?'✓ Following':'+ Follow'}</button>
+      </div>
+      <div class="scf-name">${v.name} ${v.verified?'<span style="color:var(--grn);font-size:10px;">✓</span>':''} ${v.isBode?'<span class="bode-badge">Master Tailor</span>':''}</div>
+      <div class="scf-handle">${v.handle} · 📍 ${v.location}</div>
+      <div class="scf-bio">${v.isBode?`Lagos finest Ankara tailor since 2008. Custom made-to-measure & ready-to-wear pieces 🎨`:`${v.category} vendor · Premium quality`}</div>
+      <div class="scf-stats">
+        <div><div class="scf-stat-val">${v.followers}</div><div class="scf-stat-lbl">Followers</div></div>
+        <div><div class="scf-stat-val">⭐${v.rating}</div><div class="scf-stat-lbl">Rating</div></div>
+      </div>
+      <div class="scf-actions">
+        ${v.isBode?`<button class="btn btn-primary btn-xs" onclick="navTo('${sc}','${sc}-storedetail');buildBodeStoreDetail('${sc}-storedetail-content','${sc}')">View Store</button>`:`<button class="btn btn-card btn-xs">Browse</button>`}
+        <button class="btn btn-outline btn-xs" onclick="navTo('${sc}','${sc}-chat')">💬 Message</button>
+        <span class="chip ${v.online?'chip-grn':'chip-mut'}">${v.online?'● Open':'○ Away'}</span>
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+function setStoreCatFilter(sc,cat,btn){
+  document.querySelectorAll(`#${sc}-sfc-tabs .sfc-pill`).forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function buildBodeStoreDetail(containerId,sc){
+  const el=document.getElementById(containerId);if(!el)return;
+  el.innerHTML=`
+  <div class="profile-cover bode-cover" style="height:100px;"><div class="profile-cover-overlay" style="background:radial-gradient(ellipse at 70% 30%,rgba(26,107,138,.35),transparent 60%);"></div><div style="position:absolute;bottom:10px;right:12px;font-size:22px;">🎨✂️👗</div></div>
+  <div class="profile-avatar-section">
+    <div class="profile-avatar-row">
+      <div style="position:relative;"><img src="${UNCLE_BODE.avatar}" class="profile-avatar"><div style="position:absolute;bottom:4px;right:0;width:13px;height:13px;border-radius:50%;background:var(--grn);border:2px solid var(--surf);"></div></div>
+      <div style="display:flex;gap:5px;margin-bottom:4px;">
+        <button class="btn ${ST.following[sc]?.includes('vb1')?'btn-outline':'btn-primary'} btn-xs" onclick="toggleFollow('${sc}','vb1',this)">${ST.following[sc]?.includes('vb1')?'✓ Following':'+ Follow Store'}</button>
+        <button class="btn btn-card btn-xs" onclick="navTo('${sc}','${sc}-chat')">💬</button>
+      </div>
+    </div>
+    <div class="profile-name">${UNCLE_BODE.name} <span style="color:var(--grn);font-size:14px;">✓</span></div>
+    <div class="profile-handle">${UNCLE_BODE.handle} · 📍 ${UNCLE_BODE.location}</div>
+    <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;"><span class="chip chip-pur">🎨 Ankara & Prints</span><span class="chip chip-sky">✂️ Custom Orders</span></div>
+    <div class="profile-bio">${UNCLE_BODE.bio}</div>
+    <div style="display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;">${UNCLE_BODE.badges.map(b=>`<span class="chip chip-acc">${b}</span>`).join('')}</div>
+    <div class="profile-stats">
+      <div class="profile-stat"><div class="stat-val">${UNCLE_BODE.followers}</div><div class="stat-lbl">Followers</div></div>
+      <div class="profile-stat"><div class="stat-val">${UNCLE_BODE.products}</div><div class="stat-lbl">Styles</div></div>
+      <div class="profile-stat"><div class="stat-val">⭐${UNCLE_BODE.rating}</div><div class="stat-lbl">Rating</div></div>
+      <div class="profile-stat"><div class="stat-val">${UNCLE_BODE.reviews}</div><div class="stat-lbl">Reviews</div></div>
+    </div>
+  </div>
+  <div class="tabs-row">
+    <button class="tab-btn active" onclick="switchBodeTab('${sc}','styles')">🎨 Styles</button>
+    <button class="tab-btn" onclick="switchBodeTab('${sc}','reviews')">⭐ Reviews</button>
+    <button class="tab-btn" onclick="switchBodeTab('${sc}','about')">About</button>
+  </div>
+  <div id="${sc}-bode-tab">${buildBodeStyles(sc)}</div>`;
+}
+
+function switchBodeTab(sc,tab){
+  document.querySelectorAll(`#${sc}-storedetail .tab-btn`).forEach((b,i)=>{b.classList.toggle('active',['styles','reviews','about'][i]===tab);});
+  const el=document.getElementById(`${sc}-bode-tab`);if(!el)return;
+  if(tab==='styles')el.innerHTML=buildBodeStyles(sc);
+  else if(tab==='reviews')el.innerHTML=buildBodeReviews();
+  else el.innerHTML=buildBodeAbout();
+}
+
+function buildBodeStyles(sc){
+  return `<div class="products-grid">${PRODUCTS.map(p=>`<div class="product-card" onclick="openModal('${sc}',${p.id})"><div class="product-card-img-wrap"><img src="${p.img}" alt="">${!p.inStock?'<div class="post-soldout-overlay"><span class="chip chip-mut" style="font-size:9px;">Sold Out</span></div>':''}${p.trending?'<div style="position:absolute;top:5px;left:5px;"><span class="chip chip-acc">Hot</span></div>':''}</div><div class="product-card-body"><div class="product-card-name">${p.title}</div><div class="product-card-price">${p.price}</div><div class="product-card-meta">🛒 ${p.sold} sold</div></div></div>`).join('')}</div>`;
+}
+
+function buildBodeReviews(){
+  return `<div style="background:var(--bg);">
+  <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--surf);border-bottom:1px solid var(--bdr);">
+    <div style="text-align:center;"><div style="font-family:var(--fh);font-size:38px;font-weight:900;color:var(--acc);">4.8</div><div class="stars">★★★★★</div><div style="font-size:9px;color:var(--sub);margin-top:3px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;">1,204 reviews</div></div>
+    <div style="flex:1;">${[5,4,3].map(s=>`<div style="display:flex;align-items:center;gap:5px;margin-bottom:4px;"><span style="font-size:9px;color:var(--sub);width:6px;font-weight:700;">${s}</span><div style="flex:1;height:5px;background:var(--bdr2);border-radius:0;overflow:hidden;"><div style="height:100%;background:var(--gold);width:${s===5?'79%':s===4?'16%':'3%'};"></div></div></div>`).join('')}</div>
+  </div>
+  ${[{n:"Zainab Y.",a:"https://i.pravatar.cc/40?img=39",r:5,t:"Uncle Bode is a GENIUS. My Ankara dress fit perfectly and arrived beautifully packaged! 🎨",p:"Ankara Bodycon",d:"Mar 26"},
+     {n:"Emeka O.",a:"https://i.pravatar.cc/40?img=15",r:5,t:"Best tailor in Lagos hands down. My Agbada was ready in 5 days, immaculate finishing.",p:"Men's Agbada",d:"Mar 19"},
+     {n:"Fatima H.",a:"https://i.pravatar.cc/40?img=30",r:5,t:"I've ordered 8 times from this store. Quality is always consistent!",p:"Iro & Buba Set",d:"Mar 15"},
+     {n:"Kolade A.",a:"https://i.pravatar.cc/40?img=17",r:4,t:"Great work. The blazer was slightly delayed but quality was worth it.",p:"Ankara Blazer",d:"Mar 10"}].map(r=>`<div class="review-card"><div class="review-header"><img src="${r.a}" class="ava" style="width:28px;height:28px;"><div style="flex:1;"><div style="font-size:11px;font-weight:700;color:var(--ink);">${r.n}</div><div style="font-size:9px;color:var(--sub);">${r.p} · ${r.d}</div></div><div class="stars">${'★'.repeat(r.r)}</div></div><div class="review-text">${r.t}</div></div>`).join('')}
+  </div>`;
+}
+
+function buildBodeAbout(){
+  return `<div style="padding:13px;background:var(--bg);">
+  <div style="background:var(--surf);border:1px solid var(--bdr);padding:13px;margin-bottom:10px;">
+    <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--ink);">🎨 About Uncle Bode Prints</div>
+    <div style="font-size:11px;color:var(--ink2);line-height:1.6;">Operating from Surulere, Lagos since 2008. Uncle Bode personally designs and tailors every piece. Over 5,000 satisfied customers across Nigeria. Specialises in custom Ankara, Agbada, Iro & Buba, and corporate African wear.</div>
+  </div>
+  <div style="background:var(--surf);border:1px solid var(--bdr);padding:13px;margin-bottom:10px;">
+    <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--ink);">✂️ Custom Order Process</div>
+    ${[["Measurements","Send us your measurements via chat"],["Fabric Selection","Choose from 200+ Ankara fabrics"],["Production Time","5–10 working days for custom pieces"],["Nationwide Delivery","GIG Express to all 36 states"]].map(([t,d])=>`<div style="display:flex;gap:8px;margin-bottom:7px;"><span style="color:var(--acc);font-size:14px;font-family:var(--fh);">—</span><div><div style="font-size:11px;font-weight:700;color:var(--ink);">${t}</div><div style="font-size:10px;color:var(--sub);">${d}</div></div></div>`).join('')}
+  </div>
+  <div style="background:var(--surf);border:1px solid var(--bdr);padding:13px;">
+    <div style="font-size:12px;font-weight:700;margin-bottom:7px;color:var(--ink);">📞 Get in Touch</div>
+    <div style="font-size:11px;color:var(--sub);">Instagram: @uncle.bode.prints</div>
+    <div style="font-size:11px;color:var(--sub);margin-top:3px;">Custom orders: Via Suuq Chat</div>
+    <div style="font-size:11px;color:var(--sub);margin-top:3px;">Joined Suuq: January 2021</div>
+  </div>
+  </div>`;
+}
+
+function buildTrending(id,sc){
+  const el=document.getElementById(id);if(!el)return;
+  const trending=PRODUCTS.filter(p=>p.trending);
+  el.innerHTML=`
+  <div style="font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">🏆 Top Styles This Week</div>
+  ${trending.map((p,i)=>`
+  <div class="trend-card" onclick="openModal('${sc}',${p.id})">
+    <div class="trend-bar" style="background:${i===0?'var(--gold)':i===1?'var(--acc)':'var(--bdr2)'}"></div>
+    <div class="trend-rank">#${i+1}</div>
+    <img src="${p.img}" class="trend-img">
+    <div class="trend-body">
+      <div class="trend-title">${p.title}</div>
+      <div class="trend-vendor-row"><img src="${UNCLE_BODE.avatar}" class="trend-vendor-ava"><span class="trend-vendor-name">${UNCLE_BODE.name}</span></div>
+      <div class="trend-stats"><span class="trend-stat">♥ ${p.likes.toLocaleString()}</span><span class="trend-stat">🛒 ${p.sold} sold</span></div>
+      <div class="trend-price">${p.price}</div>
+    </div>
+  </div>`).join('')}
+  <div style="font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin:12px 0 8px;">🏪 Top Vendors</div>
+  ${ALL_VENDORS.slice(0,4).map((v,i)=>`
+  <div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--bdr);">
+    <span style="font-family:var(--fh);font-size:18px;font-weight:900;color:${i===0?'var(--gold)':'var(--bdr2)'};width:22px;">${i+1}</span>
+    <div class="ava-wrap"><img src="${v.avatar}" class="ava" style="width:34px;height:34px;">${v.online?'<div class="online-dot"></div>':''}</div>
+    <div style="flex:1;"><div style="font-size:12px;font-weight:700;color:var(--ink);">${v.name}</div><div class="stars">★★★★★</div></div>
+    ${i===0?'<span>👑</span>':''}
+  </div>`).join('')}
+  <div style="font-size:10px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin:12px 0 8px;">🏷️ Trending Tags</div>
+  <div style="display:flex;flex-wrap:wrap;gap:5px;padding-bottom:14px;">
+    ${["#ankara","#agbada","#ankarafashion","#nigerianbride","#customtailor","#madeinnigeria","#asoebi","#koroba"].map(t=>`<span style="padding:5px 10px;border-radius:0;font-size:10px;background:var(--surf);border:1.5px solid var(--bdr2);color:var(--sub);cursor:pointer;font-weight:600;">${t}</span>`).join('')}
+  </div>`;
+}
+
+function buildMap(areaId,listId,filtersId,sc){
+  const fEl=document.getElementById(filtersId);
+  if(fEl)fEl.innerHTML=["All","Ankara","Fashion","Leather","Jewellery","Fabric"].map((f,i)=>`<button class="filter-pill ${i===0?'active':''}" onclick="setFilterPill(this,'${filtersId}')">${f}</button>`).join('');
+  const mapEl=document.getElementById(areaId);if(!mapEl)return;
+  mapEl.innerHTML=`
+  <svg class="map-grid" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="gm${sc}" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M 35 0 L 0 0 0 35" fill="none" stroke="#C84B31" stroke-width=".5"/></pattern></defs><rect width="100%" height="100%" fill="url(#gm${sc})"/></svg>
+  <div class="map-pulse" style="left:42%;top:48%;">
+    <div class="pulse-ring" style="width:100px;height:100px;"></div>
+    <div class="pulse-ring" style="width:180px;height:180px;"></div>
+    <div class="you-dot"></div><div class="you-label">You</div>
+  </div>
+  ${NEARBY.map(s=>`
+  <div class="map-pin ${s.vendor.isBode?'bode-pin':''}" id="${sc}-pin-${s.id}" style="left:${s.x}%;top:${s.y}%;" onclick="activatePin('${sc}',${s.id})">
+    <div class="pin-bubble ${s.open?'pin-open':'pin-closed'}">
+      <img src="${s.vendor.avatar}" class="pin-ava">
+      <div><div class="pin-name">${s.vendor.name.split(' ')[0]}</div><div class="pin-status" style="color:${s.open?'var(--grn)':'var(--sub)'}">${s.open?'●':'○'} ${s.dist}</div></div>
+    </div>
+    <div class="pin-tail ${s.open?'pin-tail-open':'pin-tail-closed'}"></div>
+  </div>`).join('')}
+  <div class="map-popup hidden" id="${sc}-map-popup"></div>`;
+  const listEl=document.getElementById(listId);
+  if(listEl)listEl.innerHTML=NEARBY.map(s=>`<div class="map-list-item" id="${sc}-mli-${s.id}" onclick="activatePin('${sc}',${s.id})"><img src="${s.vendor.avatar}" class="map-store-ava"><div style="flex:1;"><div style="font-size:11px;font-weight:600;color:var(--ink);">${s.vendor.name}</div><div style="font-size:9px;color:var(--sub);">${s.vendor.category} · ${s.dist}</div></div><span class="chip ${s.open?'chip-grn':'chip-mut'}">${s.open?'Open':'Closed'}</span></div>`).join('');
+}
+
+function activatePin(sc,pinId){
+  document.querySelectorAll(`[id^="${sc}-pin-"]`).forEach(p=>p.classList.remove('active-pin'));
+  document.querySelectorAll(`[id^="${sc}-mli-"]`).forEach(p=>p.classList.remove('active'));
+  document.getElementById(`${sc}-pin-${pinId}`)?.classList.add('active-pin');
+  document.getElementById(`${sc}-mli-${pinId}`)?.classList.add('active');
+  const s=NEARBY.find(x=>x.id===pinId);if(!s)return;
+  const popup=document.getElementById(`${sc}-map-popup`);if(!popup)return;
+  popup.classList.remove('hidden');
+  popup.innerHTML=`
+  <div style="display:flex;gap:10px;margin-bottom:9px;">
+    <img src="${s.vendor.avatar}" style="width:40px;height:40px;border-radius:0;object-fit:cover;">
+    <div><div style="font-weight:700;font-size:12px;color:var(--ink);">${s.vendor.name}</div><div style="font-size:9px;color:var(--sub);">${s.vendor.category}</div><div style="font-size:9px;color:${s.open?'var(--grn)':'var(--sub)'};">${s.open?'● Open':'○ Closed'} · ${s.dist}</div></div>
+    <div style="margin-left:auto;font-size:11px;color:var(--gold);">⭐${s.vendor.rating}</div>
+  </div>
+  <div style="display:flex;gap:7px;">
+    <button class="btn btn-outline btn-xs btn-full" onclick="navTo('${sc}','${sc}-chat')">💬 Message</button>
+    ${s.vendor.isBode?`<button class="btn btn-primary btn-xs btn-full" onclick="navTo('${sc}','${sc}-storedetail');buildBodeStoreDetail('${sc}-storedetail-content','${sc}')">🎨 View Store</button>`:`<button class="btn btn-ink btn-xs btn-full" onclick="navTo('${sc}','${sc}-feed')">Visit</button>`}
+  </div>`;
+}
+
+function setFilterPill(btn,containerId){
+  document.querySelectorAll(`#${containerId} .filter-pill`).forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function buildChatList(containerId,aobId,sc){
+  const aob=document.getElementById(aobId);
+  if(aob)aob.innerHTML=`<div class="active-order-banner"><div class="aob-label">Active Order · #SQ-7821</div><div class="aob-title">Ankara Bodycon Dress — Dispatched Today</div><div class="tracker-steps" style="margin-top:7px;">${STEP_LABELS.map((s,i)=>`<div class="t-step"><div class="t-dot ${i<2?'done':i===2?'current':'pending'}">${i<2?'✓':i===2?'🚚':''}</div><div class="t-label">${s}</div></div>${i<3?`<div class="t-line ${i<2?'done':'pending'}"></div>`:''}`).join('')}</div></div>`;
+  const el=document.getElementById(containerId);if(!el)return;
+  el.innerHTML=CHATS.map(c=>`
+  <div class="chat-item" onclick="openChatWin('${sc}',${c.id})">
+    <div class="ava-wrap"><img src="${c.vendor.avatar}" class="ava" style="width:40px;height:40px;">${c.vendor.online?'<div class="online-dot"></div>':''}</div>
+    <div class="chat-item-info">
+      <div class="chat-item-name">${c.vendor.name} ${c.vendor.isBode?'🎨':''}</div>
+      <div class="chat-item-msg">${c.lastMsg}</div>
+      <span class="order-tag">Order #${c.orderId}</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;">
+      <div class="chat-item-time">${c.time}</div>
+      ${c.unread>0?`<div class="unread-badge">${c.unread}</div>`:''}
+    </div>
+  </div>`).join('');
+}
+
+function openChatWin(sc,chatId){
+  const chat=CHATS.find(c=>c.id===chatId);if(!chat)return;
+  document.getElementById(`${sc}-chat-list-view`).style.display='none';
+  const wv=document.getElementById(`${sc}-chat-window`);
+  wv.classList.remove('hidden');
+  wv.innerHTML=`
+  <div class="top-bar">
+    <button class="back-btn" onclick="closeChatWin('${sc}')">‹</button>
+    <div class="ava-wrap"><img src="${chat.vendor.avatar}" class="ava" style="width:32px;height:32px;">${chat.vendor.online?'<div class="online-dot"></div>':''}</div>
+    <div style="flex:1;margin-left:7px;"><div style="font-size:12px;font-weight:700;color:var(--ink);">${chat.vendor.name}</div><div style="font-size:9px;color:${chat.vendor.online?'var(--grn)':'var(--sub)'};">${chat.vendor.online?'● Available':'Last seen recently'}</div></div>
+    <div style="display:flex;gap:4px;"><button class="icon-btn">📞</button><button class="icon-btn">📹</button></div>
+  </div>
+  <div class="tracker-strip">
+    <div class="tracker-label">Order #${chat.orderId}</div>
+    <div class="tracker-steps">${STEP_LABELS.map((s,i)=>`<div class="t-step"><div class="t-dot ${i<chat.orderStatus?'done':i===chat.orderStatus?'current':'pending'}">${i<chat.orderStatus?'✓':i===chat.orderStatus?'🚚':i+1}</div><div class="t-label">${s}</div></div>${i<3?`<div class="t-line ${i<chat.orderStatus?'done':'pending'}"></div>`:''}`).join('')}</div>
+  </div>
+  <div class="messages-area" id="${sc}-msgs-${chatId}"></div>
+  <div class="chat-input-bar">
+    <button class="icon-btn">📎</button>
+    <textarea class="chat-textarea" id="${sc}-chat-input" placeholder="Type a message…" rows="1" onkeydown="handleKey(event,'${sc}',${chatId})"></textarea>
+    <button class="send-btn" onclick="sendMsg('${sc}',${chatId})">➤</button>
+  </div>`;
+  renderMsgs(sc,chatId);
+}
+
+function renderMsgs(sc,chatId){
+  const area=document.getElementById(`${sc}-msgs-${chatId}`);if(!area)return;
+  const msgs=ST.chatMsgs[sc][chatId]||[];
+  const chat=CHATS.find(c=>c.id===chatId);
+  area.innerHTML=msgs.map(m=>`
+  <div class="msg-row ${m.from==='me'?'mine':'theirs'}">
+    <img src="${m.from==='me'?CUSTOMER_DATA.avatar:chat.vendor.avatar}" class="msg-ava">
+    <div>
+      <div class="msg-bubble">${m.text}</div>
+      ${m.product?`<div class="msg-product-card"><img src="${m.product.img}" class="msg-product-img"><div class="msg-product-body"><div class="msg-product-name">${m.product.title}</div><div class="msg-product-price">${m.product.price}</div></div></div>`:''}
+      <div class="msg-time">${m.time}</div>
+    </div>
+  </div>`).join('');
+  area.scrollTop=area.scrollHeight;
+}
+
+function closeChatWin(sc){
+  document.getElementById(`${sc}-chat-list-view`).style.display='block';
+  document.getElementById(`${sc}-chat-window`).classList.add('hidden');
+}
+
+function handleKey(e,sc,chatId){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg(sc,chatId);}}
+
+function sendMsg(sc,chatId){
+  const inp=document.getElementById(`${sc}-chat-input`);if(!inp||!inp.value.trim())return;
+  const text=inp.value.trim();inp.value='';
+  if(!ST.chatMsgs[sc][chatId])ST.chatMsgs[sc][chatId]=[];
+  ST.chatMsgs[sc][chatId].push({id:Date.now(),from:'me',text,time:'Just now'});
+  renderMsgs(sc,chatId);
+  const replies=["Thank you! Let me check that now 🎨","On it! Will get back to you shortly ✂️","Excellent choice! 🙏","Noted with thanks — will process immediately","That can be done! Send me your measurements 📏"];
+  setTimeout(()=>{ST.chatMsgs[sc][chatId].push({id:Date.now()+1,from:'vendor',text:replies[Math.floor(Math.random()*replies.length)],time:'Just now'});renderMsgs(sc,chatId);},1000);
+}
+
+function buildVendorProfile(containerId,sc){
+  const tab=ST.profileTab[sc]||'products';
+  const el=document.getElementById(containerId);if(!el)return;
+  el.innerHTML=`
+  <div class="profile-cover bode-cover" style="height:100px;"><div class="profile-cover-overlay" style="background:radial-gradient(ellipse at 70% 30%,rgba(26,107,138,.3),transparent 60%);"></div><div style="position:absolute;bottom:8px;right:10px;font-size:20px;">🎨✂️</div></div>
+  <div class="profile-avatar-section">
+    <div class="profile-avatar-row">
+      <div style="position:relative;"><img src="${UNCLE_BODE.avatar}" class="profile-avatar"><div style="position:absolute;bottom:4px;right:0;width:13px;height:13px;border-radius:50%;background:var(--grn);border:2px solid var(--surf);"></div></div>
+      <div style="display:flex;gap:4px;margin-bottom:4px;"><button class="btn btn-card btn-xs" onclick="buildSwitchMode('${sc}-switchmode-content','vendor');navTo('${sc}','${sc}-switchmode')">⇄ Switch Role</button><button class="btn btn-primary btn-xs" onclick="navTo('${sc}','${sc}-add')">＋ List</button></div>
+    </div>
+    <div class="profile-name">${UNCLE_BODE.name} <span style="color:var(--grn);font-size:13px;">✓</span></div>
+    <div class="profile-handle">${UNCLE_BODE.handle} · 📍 ${UNCLE_BODE.location}</div>
+    <div style="margin-top:5px;display:flex;gap:4px;flex-wrap:wrap;"><span class="chip chip-pur">🎨 Ankara</span><span class="chip chip-sky">✂️ Custom</span></div>
+    <div class="profile-bio">${UNCLE_BODE.bio}</div>
+    <div style="display:flex;gap:4px;margin-top:7px;flex-wrap:wrap;">${UNCLE_BODE.badges.map(b=>`<span class="chip chip-acc">${b}</span>`).join('')}<span class="chip chip-pur">Vendor</span></div>
+    <div class="profile-stats">
+      <div class="profile-stat"><div class="stat-val">${UNCLE_BODE.followers}</div><div class="stat-lbl">Followers</div></div>
+      <div class="profile-stat"><div class="stat-val">${UNCLE_BODE.products}</div><div class="stat-lbl">Styles</div></div>
+      <div class="profile-stat"><div class="stat-val">⭐${UNCLE_BODE.rating}</div><div class="stat-lbl">Rating</div></div>
+      <div class="profile-stat"><div class="stat-val">${UNCLE_BODE.sales}</div><div class="stat-lbl">Revenue</div></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--bdr);">
+    ${[{icon:"🎨",v:"312",l:"Styles"},{icon:"⭐",v:"1,204",l:"Reviews"},{icon:"✂️",v:"5,000+",l:"Customers"}].map(s=>`<div style="padding:10px 0;display:flex;flex-direction:column;align-items:center;background:var(--surf);gap:2px;"><span style="font-size:15px;">${s.icon}</span><span style="font-family:var(--fh);font-size:15px;font-weight:800;color:var(--ink);">${s.v}</span><span style="font-size:8px;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;font-weight:600;">${s.l}</span></div>`).join('')}
+  </div>
+  <div class="tabs-row">${[["products","🎨 Styles"],["orders","📦 Orders"],["reviews","⭐ Reviews"],["analytics","📊 Stats"]].map(([t,l])=>`<button class="tab-btn ${tab===t?'active':''}" onclick="switchVendorTab('${sc}','${t}')">${l}</button>`).join('')}</div>
+  <div id="${sc}-vprofile-tab"></div>`;
+  buildVendorTab(sc,tab);
+}
+
+function switchVendorTab(sc,tab){
+  ST.profileTab[sc]=tab;
+  document.querySelectorAll(`#${sc}-profile .tab-btn`).forEach((b,i)=>{b.classList.toggle('active',["products","orders","reviews","analytics"][i]===tab);});
+  buildVendorTab(sc,tab);
+}
+
+function buildVendorTab(sc,tab){
+  const el=document.getElementById(`${sc}-vprofile-tab`);if(!el)return;
+  if(tab==='products')el.innerHTML=`<div class="products-grid">${PRODUCTS.map(p=>`<div class="product-card" onclick="openModal('${sc}',${p.id})"><div class="product-card-img-wrap"><img src="${p.img}" alt="">${!p.inStock?'<div class="post-soldout-overlay"><span class="chip chip-mut" style="font-size:9px;">Sold Out</span></div>':''}${p.trending?'<div style="position:absolute;top:4px;left:4px;"><span class="chip chip-acc">Hot</span></div>':''}</div><div class="product-card-body"><div class="product-card-name">${p.title}</div><div class="product-card-price">${p.price}</div><div class="product-card-meta">🛒 ${p.sold} sold · ♥ ${p.likes}</div><div style="display:flex;gap:3px;margin-top:5px;"><button class="btn btn-card btn-xs btn-full">✏</button><button class="btn btn-primary btn-xs btn-full" onclick="openModal('${sc}',${p.id})">View</button></div></div></div>`).join('')}</div>`;
+  else if(tab==='orders')el.innerHTML=`<div style="background:var(--bg);">${VENDOR_ORDERS.map(o=>`<div class="vendor-order-card"><div class="vo-header"><span class="vo-id">#${o.id}</span><span class="vo-date">${o.date}</span></div><div class="vo-body"><img src="${o.product.img}" class="order-thumb"><div style="flex:1;"><div class="order-info-name">${o.product.title}</div><div style="display:flex;align-items:center;gap:4px;margin-top:2px;"><img src="${o.buyerAva}" style="width:14px;height:14px;border-radius:50%;object-fit:cover;"><span style="font-size:9px;color:var(--sub);">${o.buyer}</span></div><div class="order-info-price">${o.total}</div></div><span class="chip ${o.status===3?'chip-grn':o.status===2?'chip-acc':'chip-gold'}">${STEP_LABELS[o.status]}</span></div><div class="order-steps">${STEP_LABELS.map((s,i)=>`<div class="order-step-dot ${i<=o.status?'done':'pend'}">${i<=o.status?'✓':''}</div>${i<3?`<div class="order-step-line ${i<o.status?'done':'pend'}"></div>`:''}`).join('')}</div><div class="order-actions"><button class="btn btn-outline btn-xs" onclick="navTo('${sc}','${sc}-chat')">💬 Chat</button>${o.status<3?`<button class="btn btn-primary btn-xs">Update</button>`:'<span class="chip chip-grn">✓ Done</span>'}</div></div>`).join('')}</div>`;
+  else if(tab==='reviews')el.innerHTML=buildBodeReviews();
+  else if(tab==='analytics')buildAnalytics(`${sc}-vprofile-tab`);
+}
+
+function buildAnalytics(containerId){
+  const el=document.getElementById(containerId);if(!el)return;
+  el.innerHTML=`
+  <div class="kpi-grid">${[{icon:"💰",v:"₦18.3M",l:"Revenue",d:"+22%",c:"var(--acc)"},{icon:"🛒",v:"2,108",l:"Orders",d:"+14%",c:"var(--grn)"},{icon:"👁",v:"87.4K",l:"Views",d:"+38%",c:"var(--sky)"},{icon:"⭐",v:"4.8",l:"Rating",d:"Stable",c:"var(--gold)"}].map(s=>`<div class="kpi-card"><div class="kpi-icon">${s.icon}</div><div class="kpi-val" style="color:${s.c};">${s.v}</div><div class="kpi-footer"><span class="kpi-lbl">${s.l}</span><span class="kpi-delta">${s.d}</span></div></div>`).join('')}</div>
+  <div style="padding:12px 14px 0;">
+    <div style="background:var(--surf);border:1px solid var(--bdr);padding:12px;margin-bottom:10px;">
+      <div style="font-size:11px;font-weight:700;margin-bottom:8px;color:var(--ink);">Weekly Orders</div>
+      <div class="bars">${[42,58,52,78,94,70,88].map((h,i)=>`<div class="bar-col"><div class="bar-fill" style="height:${h}%;"></div><div class="bar-day">${["M","T","W","T","F","S","S"][i]}</div></div>`).join('')}</div>
+    </div>
+    <div style="background:var(--surf);border:1px solid var(--bdr);padding:12px;margin-bottom:13px;">
+      <div style="font-size:11px;font-weight:700;margin-bottom:8px;color:var(--ink);">Best Selling Styles</div>
+      ${PRODUCTS.sort((a,b)=>b.sold-a.sold).slice(0,4).map((p,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bdr);"><span style="font-family:var(--fh);font-size:16px;font-weight:900;color:${i===0?'var(--gold)':'var(--bdr2)'};width:20px;">${i+1}</span><img src="${p.img}" style="width:30px;height:30px;border-radius:0;object-fit:cover;"><div style="flex:1;"><div style="font-size:11px;font-weight:600;color:var(--ink);">${p.title}</div><div style="font-size:9px;color:var(--sub);">${p.sold} sold</div></div><div style="font-family:var(--fh);font-size:12px;color:var(--acc);font-weight:800;">${p.price}</div></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function buildVendorOrders(listId,filtersId,sc){
+  const fEl=document.getElementById(filtersId);
+  if(fEl)fEl.innerHTML=["All","Confirming","Tailoring","Dispatched","Done"].map((f,i)=>`<button class="filter-pill ${i===0?'active':''}" onclick="setFilterPill(this,'${filtersId}')">${f}</button>`).join('');
+  const el=document.getElementById(listId);if(!el)return;
+  el.innerHTML=`<div style="background:var(--bg);">${VENDOR_ORDERS.map(o=>`<div class="vendor-order-card"><div class="vo-header"><span class="vo-id">#${o.id}</span><span class="vo-date">${o.date}</span></div><div class="vo-body"><img src="${o.product.img}" class="order-thumb"><div style="flex:1;"><div class="order-info-name">${o.product.title}</div><div style="display:flex;align-items:center;gap:4px;margin-top:2px;"><img src="${o.buyerAva}" style="width:14px;height:14px;border-radius:50%;object-fit:cover;"><span style="font-size:9px;color:var(--sub);">${o.buyer}</span></div><div class="order-info-price">${o.total}</div></div><span class="chip ${o.status===3?'chip-grn':o.status===2?'chip-acc':'chip-gold'}">${STEP_LABELS[o.status]}</span></div><div class="order-steps">${STEP_LABELS.map((s,i)=>`<div class="order-step-dot ${i<=o.status?'done':'pend'}">${i<=o.status?'✓':''}</div>${i<3?`<div class="order-step-line ${i<o.status?'done':'pend'}"></div>`:''}`).join('')}</div><div class="order-actions"><button class="btn btn-outline btn-xs" onclick="navTo('${sc}','${sc}-chat')">💬 Chat</button>${o.status<3?`<button class="btn btn-primary btn-xs">📦 Update</button>`:'<span class="chip chip-grn">✓ Delivered</span>'}</div></div>`).join('')}</div>`;
+}
+
+function buildAddForm(containerId){
+  const el=document.getElementById(containerId);if(!el)return;
+  el.innerHTML=`
+  <div class="upload-area"><span style="font-size:28px;">📸</span><span style="font-size:11px;color:var(--sub);font-weight:600;">Add product photos</span><span style="font-size:9px;color:var(--mut);">Up to 8 photos · Include fit shots</span></div>
+  ${[{l:"Style Name",pl:"e.g. Ankara Bodycon Dress"},{l:"Price (₦)",pl:"e.g. 22000"}].map(f=>`<div style="margin-bottom:11px;"><div class="form-label">${f.l}</div><input class="form-input" placeholder="${f.pl}"></div>`).join('')}
+  <div style="margin-bottom:11px;"><div class="form-label">Category</div><div class="cat-pills">${["Dresses","Agbada","Sets","Kaftan","Iro & Buba","Accessories"].map((c,i)=>`<button class="cat-pill ${i===0?'selected':''}" onclick="selCat(this)">${c}</button>`).join('')}</div></div>
+  <div style="margin-bottom:11px;"><div class="form-label">Description</div><textarea class="form-textarea" placeholder="Fabric type, measurements available, care instructions…" rows="3"></textarea></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px;">
+    <div><div class="form-label">Stock</div><input class="form-input" placeholder="e.g. 10 pieces"></div>
+    <div><div class="form-label">Delivery Days</div><input class="form-input" placeholder="e.g. 5-7 days"></div>
+  </div>
+  <div style="margin-bottom:12px;"><div class="form-label">Accept Custom Orders?</div><div class="cat-pills"><button class="cat-pill selected" onclick="selCat(this)">Yes — Custom Made</button><button class="cat-pill" onclick="selCat(this)">Ready to Wear Only</button></div></div>
+  <button class="btn btn-primary btn-md btn-full">🎨 Publish Style</button>`;
+}
+
+function selCat(btn){btn.closest('.cat-pills').querySelectorAll('.cat-pill').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
+
+function buildCustomerProfile(containerId,sc){
+  const tab=ST.profileTab[sc]||'orders';
+  const el=document.getElementById(containerId);if(!el)return;
+  el.innerHTML=`
+  <div class="profile-cover" style="background:${CUSTOMER_DATA.cover};height:100px;"><div class="profile-cover-overlay" style="background:radial-gradient(ellipse at 30% 60%,rgba(26,107,138,.3),transparent 70%);"></div></div>
+  <div class="profile-avatar-section">
+    <div class="profile-avatar-row">
+      <img src="${CUSTOMER_DATA.avatar}" class="profile-avatar">
+      <div style="display:flex;gap:4px;margin-bottom:4px;"><button class="btn btn-card btn-xs" onclick="buildSwitchMode('${sc}-switchmode-content','customer');navTo('${sc}','${sc}-switchmode')">⇄ Become Vendor</button><button class="btn btn-primary btn-xs">✏ Edit</button></div>
+    </div>
+    <div class="profile-name">${CUSTOMER_DATA.name} ${CUSTOMER_DATA.online?'<span style="width:7px;height:7px;border-radius:50%;background:var(--grn);display:inline-block;"></span>':''}</div>
+    <div class="profile-handle">${CUSTOMER_DATA.handle} · 📍 ${CUSTOMER_DATA.location}</div>
+    <div class="profile-bio">${CUSTOMER_DATA.bio}</div>
+    <div style="display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;">${CUSTOMER_DATA.badges.map(b=>`<span class="chip chip-sky">${b}</span>`).join('')}<span class="chip chip-grn">Customer</span></div>
+    <div class="profile-stats">
+      <div class="profile-stat"><div class="stat-val">${CUSTOMER_DATA.followers}</div><div class="stat-lbl">Followers</div></div>
+      <div class="profile-stat"><div class="stat-val">${CUSTOMER_DATA.following}</div><div class="stat-lbl">Following</div></div>
+      <div class="profile-stat"><div class="stat-val">${CUSTOMER_DATA.purchases}</div><div class="stat-lbl">Orders</div></div>
+      <div class="profile-stat"><div class="stat-val">⭐${CUSTOMER_DATA.rating}</div><div class="stat-lbl">Rating</div></div>
+      <div class="profile-stat"><div class="stat-val">${CUSTOMER_DATA.spent}</div><div class="stat-lbl">Spent</div></div>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:9px;"><button class="btn btn-outline btn-xs" onclick="navTo('${sc}','${sc}-following')">👥 Network</button><button class="btn btn-ink btn-xs" onclick="navTo('${sc}','${sc}-stores')">🏪 Browse Stores</button></div>
+  </div>
+  <div class="tabs-row">${[["orders","📦 Orders"],["wishlist","♥ Saved"],["reviews","⭐ Reviews"]].map(([t,l])=>`<button class="tab-btn ${tab===t?'active':''}" onclick="switchCustomerTab('${sc}','${t}')">${l}</button>`).join('')}</div>
+  <div id="${sc}-cprofile-tab"></div>`;
+  buildCustomerTab(sc,tab);
+}
+
+function switchCustomerTab(sc,tab){
+  ST.profileTab[sc]=tab;
+  document.querySelectorAll(`#${sc}-profile .tab-btn`).forEach((b,i)=>{b.classList.toggle('active',["orders","wishlist","reviews"][i]===tab);});
+  buildCustomerTab(sc,tab);
+}
+
+function buildCustomerTab(sc,tab){
+  const el=document.getElementById(`${sc}-cprofile-tab`);if(!el)return;
+  if(tab==='orders')el.innerHTML=`<div style="background:var(--bg);">${ORDERS.map(o=>`<div class="order-card"><div class="order-card-inner"><img src="${o.product.img}" class="order-thumb"><div style="flex:1;"><div class="order-info-name">${o.product.title}</div><div class="order-info-sub">${o.vendor.name} · ${o.date}</div><div class="order-info-price">${o.total}</div></div><span class="chip ${o.status===3?'chip-grn':o.status===2?'chip-acc':'chip-gold'}">${o.status===3?'Delivered':o.status===2?'Dispatched':'Tailoring'}</span></div><div class="order-steps">${STEP_LABELS.map((s,i)=>`<div class="order-step-dot ${i<=o.status?'done':'pend'}">${i<=o.status?'✓':''}</div>${i<3?`<div class="order-step-line ${i<o.status?'done':'pend'}"></div>`:''}`).join('')}</div><div class="order-actions"><button class="btn btn-outline btn-xs" onclick="navTo('${sc}','${sc}-chat')">💬 Tailor</button>${o.status===3?'<button class="btn btn-gold btn-xs">⭐ Review</button>':''}</div></div>`).join('')}</div>`;
+  else if(tab==='wishlist')el.innerHTML=`<div class="products-grid">${PRODUCTS.slice(0,4).map(p=>`<div class="product-card" onclick="openModal('${sc}',${p.id})"><img src="${p.img}" alt=""><div class="product-card-body"><div class="product-card-name">${p.title}</div><div class="product-card-price">${p.price}</div><button class="btn btn-primary btn-xs btn-full" style="margin-top:5px;">Order Now</button></div></div>`).join('')}</div>`;
+  else if(tab==='reviews')el.innerHTML=`<div style="background:var(--bg);">${[{v:UNCLE_BODE,p:"Ankara Bodycon",r:5,t:"Uncle Bode's work is absolutely beautiful. Every stitch is perfect 🎨",d:"Mar 26"},{v:ALL_VENDORS[1],p:"Ankara Blazer Set",r:5,t:"Perfect fit, delivered exactly on time. 10/10 would order again!",d:"Mar 12"}].map(rv=>`<div class="review-card"><div class="review-header"><img src="${rv.v.avatar}" class="ava" style="width:28px;height:28px;"><div style="flex:1;"><div style="font-size:11px;font-weight:700;color:var(--ink);">${rv.v.name}</div><div style="font-size:9px;color:var(--sub);">${rv.p} · ${rv.d}</div></div><div class="stars">${'★'.repeat(rv.r)}</div></div><div class="review-text">${rv.t}</div></div>`).join('')}</div>`;
+}
+
+function buildSwitchMode(containerId,currentRole){
+  const el=document.getElementById(containerId);if(!el)return;
+  const isV=currentRole==='vendor';
+  el.innerHTML=`
+  <div style="text-align:center;padding:20px 0 14px;"><div style="font-size:40px;margin-bottom:8px;">${isV?'👤':'🎨'}</div><div style="font-family:var(--fh);font-size:16px;font-weight:900;color:var(--ink);">Currently a</div><div style="font-family:var(--fh);font-size:22px;font-weight:900;color:${isV?'var(--pur)':'var(--sky)'};">${isV?'🏪 Vendor':'👤 Customer'}</div></div>
+  <div class="role-switch-banner ${isV?'rsb-customer':'rsb-vendor'}" style="margin-bottom:12px;"><div class="rsb-icon">${isV?'👤':'🎨'}</div><div style="flex:1;"><div class="rsb-title">Switch to ${isV?'Customer':'Vendor'} Mode</div><div class="rsb-sub">${isV?'Browse, save items & track orders':'Sell your craft to thousands'}</div></div></div>
+  <div style="background:var(--surf);border:1px solid var(--bdr);padding:13px;margin-bottom:10px;">
+    <div style="font-size:11px;font-weight:700;margin-bottom:8px;color:var(--ink);text-transform:uppercase;letter-spacing:.4px;">As a ${isV?'Customer':'Vendor'} you can:</div>
+    ${(isV?["Browse & save products","Follow your favourite stores","Chat & negotiate with vendors","Track orders in real-time","Leave reviews after purchase"]:["List your styles for sale","Manage orders & tailoring queue","Set custom pricing & timelines","View sales analytics","Receive payments directly"]).map(f=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:11px;color:var(--ink2);"><span style="color:var(--acc);font-family:var(--fh);font-size:14px;font-weight:900;">—</span>${f}</div>`).join('')}
+  </div>
+  <button class="btn ${isV?'btn-primary':'btn-ink'} btn-md btn-full" style="margin-bottom:7px;" onclick="alert('Mode switched! In the live app this reloads your dashboard.')">⇄ Switch to ${isV?'Customer':'Vendor'} Mode</button>
+  <button class="btn btn-outline btn-md btn-full">Stay in ${isV?'Vendor':'Customer'} Mode</button>`;
+}
+
+function buildFollowing(tabsId,contentId,sc){
+  const fEl=document.getElementById(tabsId);if(!fEl)return;
+  const fCount=(ST.following[sc]||[]).length;
+  fEl.innerHTML=[["following",`Following (${fCount})`],["followers","Followers"],["discover","Discover"]].map(([id,lbl])=>`<button class="tab-btn ${ST.followTab[sc]===id?'active':''}" onclick="switchFollowTab('${sc}','${id}')">${lbl}</button>`).join('');
+  buildFollowContent(sc);
+}
+
+function switchFollowTab(sc,tab){ST.followTab[sc]=tab;buildFollowing(`${sc}-ftabs`,`${sc}-fcontent`,sc);}
+
+function buildFollowContent(sc){
+  const el=document.getElementById(`${sc}-fcontent`);if(!el)return;
+  const tab=ST.followTab[sc];
+  let vendors=tab==='following'?ALL_VENDORS.filter(v=>(ST.following[sc]||[]).includes(v.id)):tab==='discover'?ALL_VENDORS:ALL_VENDORS.slice(0,4);
+  if(tab==='following'&&vendors.length===0){el.innerHTML=`<div style="text-align:center;padding:36px;color:var(--mut);"><div style="font-family:var(--fh);font-size:28px;font-weight:900;margin-bottom:7px;color:var(--bdr2);">—</div><div style="margin-bottom:10px;font-size:12px;">Not following anyone yet</div><button class="btn btn-primary btn-sm" onclick="switchFollowTab('${sc}','discover')">Discover Vendors</button></div>`;return;}
+  el.innerHTML=vendors.map(v=>`
+  <div class="follow-card">
+    <div class="ava-wrap"><img src="${v.avatar}" class="ava" style="width:40px;height:40px;">${v.online?'<div class="online-dot"></div>':''}</div>
+    <div style="flex:1;">
+      <div style="display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--ink);">${v.name}${v.verified?'<span style="color:var(--grn);font-size:9px;">✓</span>':''}${v.isBode?'<span style="font-size:9px;">🎨</span>':''}</div>
+      <div style="font-size:10px;color:var(--sub);margin-top:1px;">${v.category} · 📍 ${v.location}</div>
+      <div style="font-size:9px;color:var(--sub);">👥 ${v.followers} · ⭐${v.rating}</div>
+    </div>
+    <button class="btn ${(ST.following[sc]||[]).includes(v.id)?'btn-outline':'btn-primary'} btn-xs" onclick="toggleFollow('${sc}','${v.id}',this)">${(ST.following[sc]||[]).includes(v.id)?'Unfollow':'+ Follow'}</button>
+  </div>`).join('');
+}
+
+function openModal(sc,productId){
+  const p=PRODUCTS.find(x=>x.id===productId);if(!p)return;
+  const modal=document.getElementById(`${sc}-modal`);if(!modal)return;
+  document.getElementById(`${sc}-modal-img`).src=p.img;
+  document.getElementById(`${sc}-modal-title`).textContent=p.title;
+  document.getElementById(`${sc}-modal-price`).textContent=p.price;
+  document.getElementById(`${sc}-modal-chips`).innerHTML=`${p.inStock?'<span class="chip chip-grn">✓ In Stock</span>':'<span class="chip chip-mut">Sold Out</span>'}${p.trending?'<span class="chip chip-acc">🔥 Hot</span>':''}<span class="chip chip-gold">♥ ${p.likes.toLocaleString()}</span><span class="chip chip-sky">🛒 ${p.sold} sold</span>`;
+  document.getElementById(`${sc}-modal-vendor`).innerHTML=`<img src="${UNCLE_BODE.avatar}" class="ava" style="width:32px;height:32px;border-radius:0;"><div style="flex:1;"><div class="vendor-info-name">${UNCLE_BODE.name} 🎨</div><div class="vendor-info-sub">⭐${UNCLE_BODE.rating} · ${UNCLE_BODE.followers} followers · Custom Orders</div></div>`;
+  modal.classList.add('open');
+}
+
+function closeModal(id){document.getElementById(id)?.classList.remove('open');}
+
+function toggleLike(sc,productId,btn){
+  const key=sc+productId;const was=ST.liked[key];ST.liked[key]=!was;
+  ST.likeCounts[productId]=was?ST.likeCounts[productId]-1:ST.likeCounts[productId]+1;
+  btn.style.color=ST.liked[key]?'var(--pink)':'var(--sub)';
+  btn.querySelector('.action-btn-icon').textContent=ST.liked[key]?'♥':'♡';
+  const countEl=document.getElementById(`${sc}-lc-${productId}`);
+  if(countEl)countEl.textContent=ST.likeCounts[productId].toLocaleString();
+}
+
+function toggleFollow(sc,vendorId,btn){
+  if(!ST.following[sc])ST.following[sc]=[];
+  const idx=ST.following[sc].indexOf(vendorId);
+  if(idx>-1){ST.following[sc].splice(idx,1);btn.className=btn.className.replace('btn-primary','btn-outline');btn.textContent='+ Follow';}
+  else{ST.following[sc].push(vendorId);btn.className=btn.className.replace('btn-outline','btn-primary');btn.textContent='✓ Following';}
+}
+
+function setPeriod(sc,p){}
+
+// ─── INIT ─────────────────────────────────────────────────
+
+function initPhone(sc,role){
+  buildStories(`${sc}-stories`);
+  buildFeedPosts(`${sc}-feed-posts`,sc);
+  buildChatList(`${sc}-chat-list`,`${sc}-aob`,sc);
+  buildFollowing(`${sc}-ftabs`,`${sc}-fcontent`,sc);
+  if(role==='vendor'){
+    buildVendorProfile(`${sc}-profile-content`,sc);
+    buildVendorOrders(`${sc}-orders-list`,`${sc}-order-filters`,sc);
+    buildAddForm(`${sc}-add-form`);
+    buildAnalytics(`${sc}-analytics-content`);
+  } else {
+    buildCustomerProfile(`${sc}-profile-content`,sc);
+    buildTrending(`${sc}-trending-content`,sc);
+    buildMap(`${sc}-map-area`,`${sc}-map-list`,`${sc}-map-filters`,sc);
+    // Store page — build inline inside the page div
+    const storePageEl = document.getElementById(`${sc}-stores`);
+    if(storePageEl){
+      storePageEl.style.flexDirection='column';
+      storePageEl.style.height='100%';
+      storePageEl.innerHTML='';
+      const innerDiv = document.createElement('div');
+      innerDiv.id=`${sc}-stores-content`;
+      innerDiv.style.cssText='display:flex;flex-direction:column;height:100%;';
+      storePageEl.appendChild(innerDiv);
+      buildStorePage(`${sc}-stores-content`,sc);
+    }
+    buildBodeStoreDetail(`${sc}-storedetail-content`,sc);
+  }
+}
+
+initPhone('vas','vendor');
+initPhone('cas','customer');
+initPhone('va2','vendor');
+initPhone('ca2','customer');
+</script>
+</body>
+</html>
